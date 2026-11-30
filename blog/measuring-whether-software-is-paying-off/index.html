@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>How to tell if your new software is actually paying off — Xsatori Labs</title>
+<meta name="description" content="How to measure whether new business software is paying off: set a baseline, track adoption and time saved, watch error rates, and decide what to fix or build next." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/measuring-whether-software-is-paying-off/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="How to tell if your new software is actually paying off — Xsatori Labs" />
+<meta property="og:description" content="How to measure whether new business software is paying off: set a baseline, track adoption and time saved, watch error rates, and decide what to fix or build next." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/measuring-whether-software-is-paying-off/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="How to tell if your new software is actually paying off — Xsatori Labs" />
+<meta name="twitter:description" content="How to measure whether new business software is paying off: set a baseline, track adoption and time saved, watch error rates, and decide what to fix or build next." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "How to tell if your new software is actually paying off", "description": "How to measure whether new business software is paying off: set a baseline, track adoption and time saved, watch error rates, and decide what to fix or build next.", "datePublished": "2026-11-30", "dateModified": "2026-11-30", "url": "https://xsatorilabs.net/blog/measuring-whether-software-is-paying-off/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/measuring-whether-software-is-paying-off/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Measurement, Operations, Product Strategy", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "How to tell if your new software is actually paying off", "item": "https://xsatorilabs.net/blog/measuring-whether-software-is-paying-off/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Measurement</span>
+  <h1>How to tell if your new software is actually paying off</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-11-30">November 30, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>A few months after new software launches, most owners have an impression of how it is going. The team seems to like it, or grumbles about it. Things feel faster, or they do not. That impression is worth something, but it is a weak basis for deciding whether to invest more, change direction, or leave things as they are.</p>
+<p>As the year closes and 2027 plans take shape, it is a good moment to look at the software you added this year with a little more rigor. Here is how we help clients measure whether a system is doing its job.</p>
+<h2>Start with why you built it</h2>
+<p>Every software project starts with a reason: hours spent retyping data, orders that slipped through, reports that took days, customers who waited too long. Go back to that reason and write it down as something you can count.</p>
+<ul><li>"Scheduling takes too long" becomes hours per week spent building the schedule.</li><li>"We lose track of jobs" becomes jobs per month that miss a deadline or get billed late.</li><li>"Month-end is a nightmare" becomes days from month-end to closed books.</li><li>"Customers keep calling for updates" becomes status calls per week.</li></ul>
+<p>If you did not measure these before launch, all is not lost. Staff memory, old timesheets, email volume, and records in the old system can usually produce a reasonable estimate. A rough baseline is far better than none.</p>
+<h2>Measure adoption first</h2>
+<p>Software only pays off if people use it. Before looking at results, check whether the system is actually being used the way it was designed.</p>
+<p>Useful signs:</p>
+<ul><li><strong>Are the intended people logging in?</strong> Most systems can show active users by week.</li><li><strong>Is work happening in the system, or around it?</strong> If the old spreadsheet is still open on everyone's screen, the new system has not replaced it.</li><li><strong>Which features are used, and which are ignored?</strong> A feature nobody touches is either unnecessary or hard to find.</li><li><strong>Where do people fall back on workarounds?</strong> Side notes, separate spreadsheets, and "I just call them" are signals of a gap.</li></ul>
+<p>Low adoption is not necessarily the software's fault. It may be a training problem, a missing feature, or a process that was never fully switched over. But it has to be solved before anything else can be measured.</p>
+<h2>Then measure the outcome</h2>
+<p>Once people are using the system, compare the numbers to your baseline. Look at:</p>
+<p><strong>Time.</strong> How long does the task take now? Ask the people who do it, and where possible, use timestamps from the system itself — when a job was created, scheduled, completed, and billed.</p>
+<p><strong>Errors.</strong> Are fewer things going wrong? Billing corrections, missed appointments, duplicate records, and rework are all countable.</p>
+<p><strong>Speed of the business.</strong> How quickly do things move from start to finish? Time from inquiry to quote, order to delivery, job completion to invoice, invoice to payment.</p>
+<p><strong>Capacity.</strong> Can the same team handle more work? This is often the biggest benefit and the one least likely to show up on its own, because it appears as growth that did not require a new hire.</p>
+<h2>Put a dollar figure on it, roughly</h2>
+<p>You do not need a precise return-on-investment calculation. You need a credible range.</p>
+<p>Hours saved multiplied by a loaded hourly cost gives a staff-time figure. Fewer billing errors and faster invoicing affect cash. Fewer missed appointments or lost orders affect revenue. Add those up, compare them to what the software cost to build and what it costs each year to run, and you have a defensible answer to "was it worth it?"</p>
+<p>Be honest about the costs, including hosting, subscriptions, maintenance, and the internal time it took to roll out.</p>
+<h2>Build measurement in from the start</h2>
+<p>The easiest way to measure software is to design it to be measured. On projects we build, we try to agree on the handful of numbers that define success during scoping, and make sure the system records what is needed to report on them: timestamps for key steps, status changes, and who did what.</p>
+<p>That does not mean elaborate dashboards. A short monthly report with five numbers is usually more useful than a screen with fifty charts nobody reads.</p>
+<h2>Listen to the people using it</h2>
+<p>Numbers tell you what is happening. The people using the system tell you why. A short conversation with a few users every quarter — what is easier, what is still annoying, what they wish it did — is the best source of ideas for what to improve next.</p>
+<p>Pay particular attention to small frustrations that happen many times a day. Fixing a slow screen or an extra click that everyone hits fifty times a shift can be worth more than a new feature.</p>
+<h2>Decide what happens next</h2>
+<p>With adoption, outcomes, and user feedback in hand, the decision usually falls into one of four categories:</p>
+<ol><li><strong>It is working. Leave it alone</strong> and keep it maintained.</li><li><strong>It is working, with gaps.</strong> Fix the specific issues users raised.</li><li><strong>It is working, and the next problem is clear.</strong> Use the same approach to tackle the next item on your list.</li><li><strong>It is not working.</strong> Figure out whether the problem is adoption, process, or the software itself before spending more.</li></ol>
+<p>Each of those is a reasonable outcome. The mistake is not making the decision at all and letting the system drift.</p>
+<h2>A year-end exercise</h2>
+<p>For each significant system you added or changed this year, write one paragraph: what it was supposed to fix, what the numbers say now, what users say, and what you will do about it in 2027. That page becomes a useful input to next year's budget.</p>
+<p>If you have software that is live but you are not sure whether it is paying off, or you want the next project designed so you can tell, <a href="mailto:hello@xsatorilabs.net">tell us what you built and why</a>. We will help you figure out what to measure.</p></article>
+<div class="tags"><span class="tag">Measurement</span><span class="tag">Operations</span><span class="tag">Product Strategy</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
