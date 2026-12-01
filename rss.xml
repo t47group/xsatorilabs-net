@@ -3,8 +3,13 @@
 <title>Xsatori Labs — Insights</title>
 <link>https://xsatorilabs.net/blog/</link>
 <description>How we scope, price, and ship software — from the team behind Hookah Royale, Build My Boo, Flat OS, Xsatori, NMWWD, and Credit4Vets.</description>
-<language>en-us</language><lastBuildDate>Mon, 30 Nov 2026 01:50:57 +0000</lastBuildDate>
-<item><title>How to tell if your new software is actually paying off</title>
+<language>en-us</language><lastBuildDate>Tue, 01 Dec 2026 03:25:56 +0000</lastBuildDate>
+<item><title>Deducting software development costs again: what changed with Section 174</title>
+<link>https://xsatorilabs.net/blog/section-174-software-development-expensing/</link>
+<guid isPermaLink="true">https://xsatorilabs.net/blog/section-174-software-development-expensing/</guid>
+<description>The 2025 tax law restored immediate deductions for domestic software development costs. Here is what changed with Section 174A and what to ask your CPA before year-end.</description>
+<pubDate>Tue, 01 Dec 2026 13:00:00 +0000</pubDate>
+</item><item><title>How to tell if your new software is actually paying off</title>
 <link>https://xsatorilabs.net/blog/measuring-whether-software-is-paying-off/</link>
 <guid isPermaLink="true">https://xsatorilabs.net/blog/measuring-whether-software-is-paying-off/</guid>
 <description>How to measure whether new business software is paying off: set a baseline, track adoption and time saved, watch error rates, and decide what to fix or build next.</description>
@@ -149,9 +154,4 @@
 <guid isPermaLink="true">https://xsatorilabs.net/blog/software-on-a-nonprofit-budget/</guid>
 <description>Nonprofits get quoted like enterprises and funded like side projects. Here's how we scope technology work when every dollar is donated.</description>
 <pubDate>Fri, 25 Sep 2026 13:00:00 +0000</pubDate>
-</item><item><title>What an MVP actually is (and what twelve weeks really buys you)</title>
-<link>https://xsatorilabs.net/blog/what-an-mvp-actually-is/</link>
-<guid isPermaLink="true">https://xsatorilabs.net/blog/what-an-mvp-actually-is/</guid>
-<description>"Minimum viable product" has been stretched to mean anything. Here's the definition that's actually useful when you're paying for the build.</description>
-<pubDate>Wed, 23 Sep 2026 13:00:00 +0000</pubDate>
 </item></channel></rss>

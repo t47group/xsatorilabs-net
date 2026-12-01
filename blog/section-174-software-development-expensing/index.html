@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Deducting software development costs again: what changed with Section 174 — Xsatori Labs</title>
+<meta name="description" content="The 2025 tax law restored immediate deductions for domestic software development costs. Here is what changed with Section 174A and what to ask your CPA before year-end." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/section-174-software-development-expensing/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Deducting software development costs again: what changed with Section 174 — Xsatori Labs" />
+<meta property="og:description" content="The 2025 tax law restored immediate deductions for domestic software development costs. Here is what changed with Section 174A and what to ask your CPA before year-end." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/section-174-software-development-expensing/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="Deducting software development costs again: what changed with Section 174 — Xsatori Labs" />
+<meta name="twitter:description" content="The 2025 tax law restored immediate deductions for domestic software development costs. Here is what changed with Section 174A and what to ask your CPA before year-end." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Deducting software development costs again: what changed with Section 174", "description": "The 2025 tax law restored immediate deductions for domestic software development costs. Here is what changed with Section 174A and what to ask your CPA before year-end.", "datePublished": "2026-12-01", "dateModified": "2026-12-01", "url": "https://xsatorilabs.net/blog/section-174-software-development-expensing/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/section-174-software-development-expensing/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Budgeting, Taxes, Planning", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "Deducting software development costs again: what changed with Section 174", "item": "https://xsatorilabs.net/blog/section-174-software-development-expensing/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Budgeting</span>
+  <h1>Deducting software development costs again: what changed with Section 174</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-01">December 1, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>For a few years, building custom software came with an unpleasant tax surprise. Business owners who paid developers to build an app or internal system often found they could not deduct those costs in the year they spent the money. Instead, the costs had to be spread out over five years, or fifteen if the work was done outside the United States.</p>
+<p>That changed in 2025. With December here and year-end planning underway, it is worth understanding what the new rules say, because they affect how a software project shows up on your return.</p>
+<p>This post is general information, not tax advice. The details depend on your business, your accounting method, and how your projects are structured, so treat it as a starting point for a conversation with your CPA.</p>
+<h2>What the old rule did</h2>
+<p>Section 174 of the tax code covers research and experimental expenditures, and the tax code treats software development as one of them. Under the rules that applied to tax years beginning after December 31, 2021, those costs had to be capitalized and amortized rather than deducted right away: five years for research done in the U.S. and fifteen years for research done abroad.</p>
+<p>For a small business that spent heavily on a software build in a single year, that meant paying tax on income that had already gone out the door to developers.</p>
+<h2>What the 2025 law changed</h2>
+<p>The tax law signed in July 2025, Public Law 119-21, added a new Section 174A. According to the IRS guidance that followed, <a href="https://www.irs.gov/pub/irs-drop/rp-25-28.pdf">Rev. Proc. 2025-28</a>, the key points are:</p>
+<ul><li><strong>Domestic research costs can be deducted again.</strong> Section 174A allows a deduction for domestic research or experimental expenditures paid or incurred in tax years beginning after December 31, 2024. For a calendar-year business, that means 2025 and 2026.</li><li><strong>Software development still counts.</strong> The new section treats amounts paid or incurred to develop software as research or experimental expenditures, so custom software work falls under these rules.</li><li><strong>Foreign research is still amortized over 15 years.</strong> Section 174 now covers only foreign research, and those costs are still spread over fifteen years.</li><li><strong>You can still choose to amortize.</strong> A business can elect to capitalize domestic costs and amortize them over at least 60 months instead of deducting them, which can make sense in some situations. Your CPA can tell you whether yours is one.</li></ul>
+<p>The location of the work matters. If part of your project is built by an offshore team, that part may be treated very differently from the part built in the U.S. We covered the broader trade-offs in <a href="/blog/offshore-vs-domestic-development/">offshore vs. domestic development</a>; taxes are now one more line in that comparison.</p>
+<h2>The catch-up options for 2022 through 2024</h2>
+<p>Rev. Proc. 2025-28 also addressed businesses still carrying unamortized costs from the years when the old rule applied.</p>
+<p><strong>Small businesses had a retroactive option.</strong> Businesses that met the small business gross receipts test (the threshold for 2025 was $31 million) could elect to apply the new rules to tax years beginning in 2022 through 2024, generally by amending those returns. The guidance set a deadline of July 6, 2026 for that election, so for most businesses that window has closed. If you think you qualified and are not sure whether anything was filed, ask your CPA now.</p>
+<p><strong>Everyone else could speed up the leftover balance.</strong> Businesses could elect to deduct the remaining unamortized domestic costs from 2022 through 2024 either all at once in their first tax year beginning after December 31, 2024, or spread evenly over that year and the next. For a calendar-year business that chose the two-year route, part of that balance lands on the 2026 return.</p>
+<h2>What this means for a software project now</h2>
+<p>A few practical points for owners planning or paying for development:</p>
+<ul><li><strong>Timing can matter at year-end.</strong> Whether a cost belongs to 2026 or 2027 depends on when it is paid or incurred under your accounting method. If you are deciding whether to start or prepay a phase of work in December, ask your CPA how it would be treated before you sign.</li><li><strong>Keep the paperwork organized.</strong> Invoices that separate development work from hosting, licenses, and support make it much easier for your accountant to classify costs. Ask your studio to break them out.</li><li><strong>Buying software is different from building it.</strong> Subscriptions and licenses for existing software are generally handled under different rules than custom development. A project that mixes both should be invoiced in a way that keeps them apart.</li><li><strong>Know where the work happens.</strong> If your vendor uses subcontractors, ask where the development is performed. Domestic and foreign work are now treated very differently.</li><li><strong>The research credit is a separate question.</strong> Some software projects may also qualify for the research tax credit, and the new rules interact with it. That is a conversation for a CPA who handles research credits.</li></ul>
+<h2>Questions to bring to your CPA</h2>
+<ol><li>Do our 2025 and 2026 software development costs qualify as domestic research expenditures under Section 174A?</li><li>Should we deduct them, or elect to amortize?</li><li>Do we have unamortized costs from 2022 through 2024, and how were they handled on our 2025 return?</li><li>Did we qualify for the small business retroactive election, and was it made?</li><li>How should a project that starts in December be timed?</li><li>Does any of our work qualify for the research credit?</li></ol>
+<p>None of this should drive the decision to build software. A project still has to solve a real problem and pay for itself. But the tax treatment is friendlier than it was, and it is worth knowing before you set your 2027 budget. We wrote more about that planning in <a href="/blog/budgeting-for-2027-software-projects/">your 2027 software budget</a>.</p>
+<p>If there is a project on your list and you want an estimate your accountant can work with, <a href="mailto:hello@xsatorilabs.net">tell us about it</a>. Please confirm the tax treatment with your CPA before year-end.</p></article>
+<div class="tags"><span class="tag">Budgeting</span><span class="tag">Taxes</span><span class="tag">Planning</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
