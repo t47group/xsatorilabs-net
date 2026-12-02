@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Passkeys: should your business app replace passwords? — Xsatori Labs</title>
+<meta name="description" content="What passkeys are, why they resist phishing, and what it takes to add them to a custom business app, including account recovery and a password fallback." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/passkeys-for-business-apps/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Passkeys: should your business app replace passwords? — Xsatori Labs" />
+<meta property="og:description" content="What passkeys are, why they resist phishing, and what it takes to add them to a custom business app, including account recovery and a password fallback." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/passkeys-for-business-apps/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="Passkeys: should your business app replace passwords? — Xsatori Labs" />
+<meta name="twitter:description" content="What passkeys are, why they resist phishing, and what it takes to add them to a custom business app, including account recovery and a password fallback." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Passkeys: should your business app replace passwords?", "description": "What passkeys are, why they resist phishing, and what it takes to add them to a custom business app, including account recovery and a password fallback.", "datePublished": "2026-12-02", "dateModified": "2026-12-02", "url": "https://xsatorilabs.net/blog/passkeys-for-business-apps/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/passkeys-for-business-apps/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Security, Authentication, Web Apps", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "Passkeys: should your business app replace passwords?", "item": "https://xsatorilabs.net/blog/passkeys-for-business-apps/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Security</span>
+  <h1>Passkeys: should your business app replace passwords?</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-02">December 2, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>Passwords cause more trouble than almost any other part of business software. People reuse them, forget them, and type them into convincing fake login pages. Reset requests pile up in the support inbox. And when an account does get taken over, a stolen or reused password is usually how it started.</p>
+<p>Passkeys are the most practical replacement to arrive in years. Apple, Google, and Microsoft now support them across their phones, computers, and browsers, and many of the apps your customers already use offer them. If you are building or updating a custom app, it is reasonable to ask whether yours should too.</p>
+<h2>What a passkey is, in plain English</h2>
+<p>The <a href="https://fidoalliance.org/passkeys/">FIDO Alliance</a>, the industry group behind the standard, describes a passkey as a sign-in credential based on FIDO standards that can be stored on a phone, computer, or hardware security key.</p>
+<p>Instead of a password that both you and the website know, a passkey uses a pair of cryptographic keys:</p>
+<ul><li><strong>A private key</strong> stays with the user, on their device or in their device's password manager.</li><li><strong>A public key</strong> is stored by your app.</li></ul>
+<p>When someone signs in, your app sends a challenge, the user's device signs it with the private key, and your app checks the signature with the public key. The user approves the sign-in the same way they unlock their phone or laptop, with a fingerprint, face scan, PIN, or pattern. FIDO notes that the biometric never leaves the device; your app only learns that the check succeeded.</p>
+<p>Because nothing secret is stored on your server, there is no password database to steal.</p>
+<h2>Why passkeys resist phishing</h2>
+<p>Phishing works by getting someone to type a password into a page that looks real but is not. Passkeys are built so that this does not work. A passkey is tied to the website or app where it was created. A fake site at a lookalike address cannot ask for it, and there is no password for the user to type in by mistake.</p>
+<p>The National Institute of Standards and Technology reflects this in its updated <a href="https://pages.nist.gov/800-63-4/sp800-63b/syncable/">Digital Identity Guidelines</a>. NIST finalized SP 800-63B-4 in 2025, and among its changes, NIST lists the <a href="https://www.nist.gov/blogs/cybersecurity-insights/lets-get-digital-updated-digital-identity-guidelines-are-here">integration of syncable authenticators</a>, such as synced passkeys. Its guidance says syncable authenticators can be offered for applications that need up to its second assurance level, AAL2, and describes properly configured ones as phishing-resistant because they are bound to the site that created them.</p>
+<h2>Synced and device-bound passkeys</h2>
+<p>There are two kinds, and the difference matters for your users:</p>
+<ul><li><strong>Synced passkeys</strong> are copied across a person's devices through their cloud account, such as their Apple or Google account. Lose a phone, and the passkey is still on the laptop or the new phone. This is what most consumers and small-business staff will use.</li><li><strong>Device-bound passkeys</strong> never leave a single device, such as a hardware security key. They are stricter and suit high-risk accounts, but losing the device means losing the credential.</li></ul>
+<p>NIST notes that synced passkeys do not meet its highest assurance level, AAL3, because the keys can be copied. For most business apps, that level is not the target.</p>
+<h2>What adding passkeys to a custom app involves</h2>
+<p>The underlying web standard is called WebAuthn, and browsers and mobile platforms support it. The engineering is well understood, but a good implementation covers more than the sign-in button.</p>
+<p><strong>Use an established library or identity service.</strong> As with passwords, this is not something to write from scratch. Most major authentication providers and open-source libraries support passkeys, and they handle the cryptographic checks correctly.</p>
+<p><strong>Check that the user was actually verified.</strong> NIST's guidance says the app must confirm that the device verified the person with a fingerprint, face, or PIN, not just that someone tapped a button. A good library exposes this; your developers should confirm it is being checked.</p>
+<p><strong>Plan account recovery first.</strong> This is the part that gets skipped. What happens when someone loses every device that held their passkey, or switches from an iPhone to an Android phone? FIDO suggests a backup security key as one option, and treating sign-in from a new device as a recovery case. Your app needs a recovery path that is safer than the passkey it replaces, or an attacker will simply use the recovery path instead. Email-only recovery for an admin account is a weak spot.</p>
+<p><strong>Keep a fallback during the transition.</strong> Most apps add passkeys alongside existing sign-in rather than removing passwords on day one. Let users add a passkey from their account settings, prompt them after a normal login, and measure adoption before making any changes for everyone.</p>
+<p><strong>Let people manage their passkeys.</strong> Users should be able to see which passkeys are on their account, name them, and remove one from a lost device. Admins need a way to help someone who is locked out without simply bypassing security.</p>
+<p><strong>Log it.</strong> Record when passkeys are added, removed, or used, alongside other sensitive account changes.</p>
+<h2>Should your app offer them?</h2>
+<p>Passkeys are a strong fit when:</p>
+<ul><li>Your staff or customers sign in often from phones and laptops they own.</li><li>Accounts hold sensitive data, money, or admin powers.</li><li>Password resets are a meaningful share of your support requests.</li><li>You are already updating your sign-in flow.</li></ul>
+<p>They are less urgent for an app with a handful of users who already sign in through your company's Google Workspace or Microsoft 365 accounts. In that case, single sign-on with two-factor authentication on those accounts may already give you most of the benefit.</p>
+<h2>Questions to ask your developers</h2>
+<ol><li>Does our authentication provider or library support passkeys today?</li><li>How will users recover an account if they lose every device?</li><li>Will we keep passwords as a fallback, and for how long?</li><li>Do we check that the user was verified on their device?</li><li>Can admins see and remove passkeys on an account?</li></ol>
+<p>Passkeys fit well with the <a href="/blog/security-basics-for-small-business-apps/">security basics every small-business app should have</a>. If you want to know what it would take to add them to an app you already have, <a href="mailto:hello@xsatorilabs.net">tell us how your users sign in today</a>.</p></article>
+<div class="tags"><span class="tag">Security</span><span class="tag">Authentication</span><span class="tag">Web Apps</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
