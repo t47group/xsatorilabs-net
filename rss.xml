@@ -3,8 +3,13 @@
 <title>Xsatori Labs — Insights</title>
 <link>https://xsatorilabs.net/blog/</link>
 <description>How we scope, price, and ship software — from the team behind Hookah Royale, Build My Boo, Flat OS, Xsatori, NMWWD, and Credit4Vets.</description>
-<language>en-us</language><lastBuildDate>Wed, 02 Dec 2026 15:58:54 +0000</lastBuildDate>
-<item><title>Passkeys: should your business app replace passwords?</title>
+<language>en-us</language><lastBuildDate>Thu, 03 Dec 2026 15:29:17 +0000</lastBuildDate>
+<item><title>When a customer asks for your SOC 2 report: what it is and what it takes</title>
+<link>https://xsatorilabs.net/blog/when-a-customer-asks-for-a-soc-2-report/</link>
+<guid isPermaLink="true">https://xsatorilabs.net/blog/when-a-customer-asks-for-a-soc-2-report/</guid>
+<description>A customer asked for your SOC 2 report. Here is what SOC 2 Type I and Type II mean, the five Trust Services Criteria, and what a smaller vendor can offer first.</description>
+<pubDate>Thu, 03 Dec 2026 13:00:00 +0000</pubDate>
+</item><item><title>Passkeys: should your business app replace passwords?</title>
 <link>https://xsatorilabs.net/blog/passkeys-for-business-apps/</link>
 <guid isPermaLink="true">https://xsatorilabs.net/blog/passkeys-for-business-apps/</guid>
 <description>What passkeys are, why they resist phishing, and what it takes to add them to a custom business app, including account recovery and a password fallback.</description>
@@ -149,9 +154,4 @@
 <guid isPermaLink="true">https://xsatorilabs.net/blog/when-blockchain-is-the-right-call/</guid>
 <description>We build blockchain products. We also talk most people out of them. Here's the test we apply.</description>
 <pubDate>Wed, 30 Sep 2026 13:00:00 +0000</pubDate>
-</item><item><title>How to choose a software development company in Phoenix</title>
-<link>https://xsatorilabs.net/blog/choosing-a-software-studio-phoenix/</link>
-<guid isPermaLink="true">https://xsatorilabs.net/blog/choosing-a-software-studio-phoenix/</guid>
-<description>Fifteen questions that separate a studio that will finish your project from one that will leave you with a repository nobody can maintain.</description>
-<pubDate>Mon, 28 Sep 2026 13:00:00 +0000</pubDate>
 </item></channel></rss>

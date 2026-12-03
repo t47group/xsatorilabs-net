@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>When a customer asks for your SOC 2 report: what it is and what it takes — Xsatori Labs</title>
+<meta name="description" content="A customer asked for your SOC 2 report. Here is what SOC 2 Type I and Type II mean, the five Trust Services Criteria, and what a smaller vendor can offer first." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/when-a-customer-asks-for-a-soc-2-report/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="When a customer asks for your SOC 2 report: what it is and what it takes — Xsatori Labs" />
+<meta property="og:description" content="A customer asked for your SOC 2 report. Here is what SOC 2 Type I and Type II mean, the five Trust Services Criteria, and what a smaller vendor can offer first." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/when-a-customer-asks-for-a-soc-2-report/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="When a customer asks for your SOC 2 report: what it is and what it takes — Xsatori Labs" />
+<meta name="twitter:description" content="A customer asked for your SOC 2 report. Here is what SOC 2 Type I and Type II mean, the five Trust Services Criteria, and what a smaller vendor can offer first." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "When a customer asks for your SOC 2 report: what it is and what it takes", "description": "A customer asked for your SOC 2 report. Here is what SOC 2 Type I and Type II mean, the five Trust Services Criteria, and what a smaller vendor can offer first.", "datePublished": "2026-12-03", "dateModified": "2026-12-03", "url": "https://xsatorilabs.net/blog/when-a-customer-asks-for-a-soc-2-report/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/when-a-customer-asks-for-a-soc-2-report/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Compliance, Security, Sales", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "When a customer asks for your SOC 2 report: what it is and what it takes", "item": "https://xsatorilabs.net/blog/when-a-customer-asks-for-a-soc-2-report/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Compliance</span>
+  <h1>When a customer asks for your SOC 2 report: what it is and what it takes</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-03">December 3, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>It usually arrives in the middle of a deal. A larger customer likes your product or service, the pricing is agreed, and then someone from their procurement or IT team sends a short email: "Can you send us your SOC 2 report?"</p>
+<p>If you sell software, or a service that touches a customer's data, this request is becoming common. It is also one of the most misunderstood. A SOC 2 report is not a certificate you can buy, and getting one takes months. Knowing what it is helps you decide whether you need one, and what to offer in the meantime.</p>
+<p>This is general information, not professional advice. A CPA firm that performs SOC examinations can tell you what your situation requires.</p>
+<h2>What SOC 2 is</h2>
+<p>SOC stands for System and Organization Controls, a set of reporting frameworks from the American Institute of Certified Public Accountants. A SOC 2 report is the result of an examination of a service organization's system and its controls, covering what the AICPA calls <a href="https://www.aicpa-cima.com/cpe-learning/publication/soc-2-reporting-on-an-examination-of-controls-at-a-service-organization-relevant-to-security-availability-processing-integrity-confidentiality-or-privacy">security, availability, processing integrity, confidentiality, or privacy</a>.</p>
+<p>In plain terms: an independent auditor looks at how your company protects the systems and data you use to serve customers, and writes a detailed report on what they found. The AICPA notes that customers and business partners often request a SOC 2 report when they need information about a provider's controls.</p>
+<h2>Who can issue one</h2>
+<p>Only a licensed CPA firm can perform a SOC 2 examination and issue the report. The AICPA describes SOC as <a href="https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services">services CPAs may provide</a>. Software tools and consultants can help you prepare, collect evidence, and organize policies, but the report itself comes from the auditor.</p>
+<p>Be wary of anyone offering a "SOC 2 certification." There is no such certificate. There is an auditor's report, and its value depends on what it covers and what it found.</p>
+<h2>The five Trust Services Criteria</h2>
+<p>SOC 2 examinations are measured against the AICPA's Trust Services Criteria, which are grouped into five categories:</p>
+<ol><li><strong>Security.</strong> Protecting systems and data against unauthorized access. This category is included in every SOC 2 examination.</li><li><strong>Availability.</strong> Whether the system is available for operation and use as committed.</li><li><strong>Processing integrity.</strong> Whether processing is complete, accurate, timely, and authorized.</li><li><strong>Confidentiality.</strong> Protecting information designated as confidential.</li><li><strong>Privacy.</strong> How personal information is collected, used, kept, disclosed, and disposed of.</li></ol>
+<p>You choose which categories beyond security to include, based on what you promise customers. A payroll processor might include processing integrity. A hosting provider might include availability. Many smaller companies start with security alone.</p>
+<h2>Type I and Type II</h2>
+<p>This is the distinction that matters most when a customer asks.</p>
+<ul><li><strong>A Type I report</strong> looks at a single point in time. The auditor examines whether your description of your system is accurate and whether your controls are suitably designed as of a specific date. It does not test whether those controls actually worked over time.</li><li><strong>A Type II report</strong> covers the same ground and adds whether the controls operated effectively over a period of time, with the auditor's tests and results included.</li></ul>
+<p>A Type I is faster and is sometimes used as a first step. Many larger customers ultimately want a Type II, because it shows the controls work in practice, not just on paper. The examination period for a Type II runs for months, so the earliest you can have one is some time after you start.</p>
+<p>SOC 2 reports are generally intended for a limited audience of customers and partners who understand the service, which is why they are usually shared under a nondisclosure agreement. The AICPA describes a separate SOC 3 report as a general-use report: a shorter summary that can be shared publicly.</p>
+<h2>What it takes to get one</h2>
+<p>The work happens mostly before the auditor arrives:</p>
+<ul><li><strong>Written policies</strong> for access, change management, incident response, vendor management, and data handling.</li><li><strong>Controls that match those policies</strong>, such as two-factor authentication, access reviews, logged changes, backups, and offboarding steps.</li><li><strong>Evidence</strong> that those controls run, collected over time.</li><li><strong>A readiness assessment</strong> to find gaps before the examination starts.</li><li><strong>The examination itself</strong>, and for a Type II, the observation period.</li></ul>
+<p>For a small company, the larger cost is often the internal time, not the audit fee. And the controls need to keep working after the report is issued, because the next year's Type II will test them again.</p>
+<h2>What to offer before you have one</h2>
+<p>A SOC 2 report is not the only way to answer a customer's security concerns, especially early on. Options worth raising:</p>
+<ul><li><strong>Complete their security questionnaire.</strong> Many companies accept a detailed questionnaire from vendors that do not yet have a report. Answer it accurately; overstating your controls creates problems later.</li><li><strong>Write a short statement of your controls.</strong> A two- or three-page document describing how you handle access, encryption, backups, logging, vendor management, and incidents. Keep it factual and keep it current.</li><li><strong>Point to your providers' reports.</strong> If your app runs on a major cloud platform, that provider has its own SOC reports covering the physical infrastructure. They do not cover your application, but they answer part of the question.</li><li><strong>Share a timeline.</strong> If you are planning a SOC 2, telling the customer when you expect a Type I or Type II can keep a deal moving.</li><li><strong>Ask what they actually need.</strong> Sometimes the requirement is in their vendor policy because of a specific risk, and a narrower answer will satisfy it.</li></ul>
+<h2>How software choices make it easier</h2>
+<p>Most SOC 2 controls are easier when the software was built with them in mind: role-based permissions, audit logs of who changed what, enforced two-factor authentication, automated backups, documented deployments, and a staging environment for testing changes. Retrofitting those into an existing system takes longer than designing them in.</p>
+<p>We wrote about the starting point in <a href="/blog/security-basics-for-small-business-apps/">security basics every small-business app should have</a>. If a customer just asked for a SOC 2 report and you want to know how your systems hold up, <a href="mailto:hello@xsatorilabs.net">tell us what you're working with</a> and we will help you see where the gaps are.</p></article>
+<div class="tags"><span class="tag">Compliance</span><span class="tag">Security</span><span class="tag">Sales</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
