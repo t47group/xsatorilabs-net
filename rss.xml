@@ -3,8 +3,13 @@
 <title>Xsatori Labs — Insights</title>
 <link>https://xsatorilabs.net/blog/</link>
 <description>How we scope, price, and ship software — from the team behind Hookah Royale, Build My Boo, Flat OS, Xsatori, NMWWD, and Credit4Vets.</description>
-<language>en-us</language><lastBuildDate>Fri, 04 Dec 2026 21:17:59 +0000</lastBuildDate>
-<item><title>Why your app's emails land in spam: SPF, DKIM, and DMARC explained</title>
+<language>en-us</language><lastBuildDate>Sat, 05 Dec 2026 02:19:30 +0000</lastBuildDate>
+<item><title>Where your app should live: managed platforms vs. running your own cloud</title>
+<link>https://xsatorilabs.net/blog/where-your-app-should-be-hosted/</link>
+<guid isPermaLink="true">https://xsatorilabs.net/blog/where-your-app-should-be-hosted/</guid>
+<description>Managed app platforms or raw cloud infrastructure? How to compare cost predictability, staffing, and control, and what the cloud shared responsibility model leaves to you.</description>
+<pubDate>Sat, 05 Dec 2026 13:00:00 +0000</pubDate>
+</item><item><title>Why your app's emails land in spam: SPF, DKIM, and DMARC explained</title>
 <link>https://xsatorilabs.net/blog/email-deliverability-spf-dkim-dmarc/</link>
 <guid isPermaLink="true">https://xsatorilabs.net/blog/email-deliverability-spf-dkim-dmarc/</guid>
 <description>Password resets and invoices from your app landing in spam? Here is how SPF, DKIM, and DMARC work, and what Google and Yahoo require of senders since 2024.</description>
@@ -149,9 +154,4 @@
 <guid isPermaLink="true">https://xsatorilabs.net/blog/why-we-build-our-own-products/</guid>
 <description>Most studios only ship other people's software. Running our own products changes what we know — and what we're willing to tell clients.</description>
 <pubDate>Mon, 05 Oct 2026 13:00:00 +0000</pubDate>
-</item><item><title>Offshore vs. domestic development: the real cost math</title>
-<link>https://xsatorilabs.net/blog/offshore-vs-domestic-development/</link>
-<guid isPermaLink="true">https://xsatorilabs.net/blog/offshore-vs-domestic-development/</guid>
-<description>The hourly rate difference is real. So are four costs that don't appear on any invoice. Here's how to actually compare.</description>
-<pubDate>Fri, 02 Oct 2026 13:00:00 +0000</pubDate>
 </item></channel></rss>
