@@ -21,7 +21,7 @@
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "@id": "https://xsatorilabs.net/investors/#page", "url": "https://xsatorilabs.net/investors/", "name": "Investment & Partnership Opportunities | Xsatori Labs", "description": "Xsatori Labs is a technology venture studio. Our products are built and live, and we are looking for strategic investors and operating partners to commercialize and scale them.", "isPartOf": {"@id": "https://xsatorilabs.net/#website"}, "about": {"@id": "https://xsatorilabs.net/#org"}}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Xsatori Labs", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Investors", "item": "https://xsatorilabs.net/investors/"}]}]}</script>
 <style>
   :root{
-    --bg:#0a0b10; --bg2:#0f1119; --ink:#eef0f6; --muted:#9aa0b4; --faint:#6a7086;
+    --bg:#0a0b10; --bg2:#0f1119; --ink:#eef0f6; --muted:#b3b8c9; --faint:#959bb0;
     --line:rgba(255,255,255,.08); --card:rgba(255,255,255,.035);
     --a1:#7c5cff; --a2:#31d0c6; --a3:#f0a500;
   }
@@ -163,6 +163,10 @@
 </style>
 <style>
   .opp{display:flex;flex-direction:column}
+  .grid.quad{grid-template-columns:1fr 1fr}
+  @media(max-width:860px){.grid.quad{grid-template-columns:1fr}}
+  .shots{display:flex;gap:10px;margin:2px 0 18px}
+  .shots img{width:calc(50% - 5px);max-width:160px;height:auto;border-radius:16px;border:1px solid var(--line);background:#11131c}
   .opp .meta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 16px}
   .opp .meta div{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
   .opp .meta span{display:block;font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--faint);margin-bottom:3px}
@@ -232,7 +236,7 @@
         <p>Xsatori Labs is our independent technology studio and is not seeking investment. Each product is its own business with its own plan, budget and ownership, so investors and partners back the specific venture they believe in.</p>
       </div>
       <div class="steps">
-        <div class="step"><h4>Build</h4><p>We design, engineer and launch the product in-house, so outside capital goes to growth, not development.</p></div>
+        <div class="step"><h4>Build</h4><p>We design, engineer and launch each product in-house. Outside capital is primarily directed toward commercialization, regulatory readiness where applicable, customer acquisition and growth.</p></div>
         <div class="step"><h4>Commercialize</h4><p>Investors and operating partners bring capital, marketing, distribution and industry relationships.</p></div>
         <div class="step"><h4>Grow</h4><p>Xsatori Labs stays on as the technology partner, shipping features as the business grows.</p></div>
         <div class="step"><h4>Exit</h4><p>Each venture aims to become a successful independent business, with a potential exit in about five years. That is a goal, not a guarantee.</p></div>
@@ -249,8 +253,9 @@
       <div class="feature">
         <div>
           <div class="ic logo-ic" style="width:64px;height:64px;border-radius:14px;overflow:hidden;margin-bottom:16px"><img src="/img/xsatori-icon.png" alt="Xsatori logo" width="64" height="64" loading="lazy" style="width:100%;height:100%"></div>
-          <h3>Own a stake in the teams you follow</h3>
-          <p>The stock market of sports. Fans buy and sell team-linked positions priced by an automated market maker. Positions aren't all-or-nothing: if a team loses, you still own your position and can hold, average in or sell when it recovers.</p>
+          <h3>Take a position on the teams you follow</h3>
+          <p>The stock market of sports. Fans buy and sell team-linked positions priced by an automated market maker. Positions aren't all-or-nothing: if a team loses, you still hold your position and can keep it, average in or sell when it recovers. Positions track teams in the market; they are not ownership of, or equity in, any sports team.</p>
+          <div class="shots"><img src="/img/screens/xsatori-1.jpg" alt="Xsatori app screen" width="276" height="596" loading="lazy"><img src="/img/screens/xsatori-2.jpg" alt="Xsatori app screen" width="276" height="596" loading="lazy"></div>
           <div style="display:flex;gap:14px;flex-wrap:wrap;font-size:13.5px;font-weight:700;margin-bottom:18px">
             <a href="https://xsatori.com" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">xsatori.com &rarr;</a> <a href="https://apps.apple.com/us/app/xsatori/id6818355502" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">App Store &rarr;</a> <a href="https://play.google.com/store/apps/details?id=com.xsatori.app" target="_blank" rel="noopener" style="border-bottom:1px solid var(--line)">Google Play &rarr;</a>
           </div>
@@ -258,7 +263,7 @@
         </div>
         <div class="opp">
           <dl>
-            <dt>Stage</dt><dd>Exchange, pricing engine and apps built and live. Real-money trading is the remaining step, and it is regulatory, not technical.</dd>
+            <dt>Stage</dt><dd>Exchange, pricing engine and apps are built and live on iOS, Android and the web. Launching real-money trading requires licensing or a regulated partner, plus regulated integrations, compliance and operational readiness work.</dd>
             <dt>Market opportunity</dt><dd>Sports fans who want ownership-style engagement with the teams they follow, between fantasy sports, sports betting and investing.</dd>
             <dt>Revenue model</dt><dd><b style="color:var(--ink)">Planned:</b> Transaction fees on trades once real-money trading launches, plus premium analytics, subscriptions, licensing and strategic partnerships, subject to regulatory approval.</dd>
             <dt>Commercialization objectives</dt><dd>Launch real-money trading through a licensed broker, exchange or clearing partner, starting in the jurisdictions where licensing is fastest; then expand market by market and fund launch liquidity and fan marketing.</dd>
@@ -276,35 +281,37 @@
         <h2>Built products, ready to commercialize</h2>
         <p>Each venture's plan, budget and terms are shared privately in its investment package.</p>
       </div>
-      <div class="grid">
+      <div class="grid quad">
         <div class="card opp" id="p-rydehop">
-          <span class="tag live">&#9679; Live on iOS &amp; web</span>
+          <span class="tag live">&#9679; Live on iOS, Android &amp; web</span>
           <div class="ic logo-ic"><img src="/img/rydehop-icon.png" alt="RydeHop logo" width="46" height="46" loading="lazy"></div>
           <h3>RydeHop</h3>
           <p>Book a seat on a long-distance trip a driver is already making: owner-operators, executive vans and everyday commuters, with pickups at cities, towns and truck stops.</p>
+          <div class="shots"><img src="/img/screens/rydehop-1.jpg" alt="RydeHop app screen" width="276" height="596" loading="lazy"><img src="/img/screens/rydehop-2.jpg" alt="RydeHop app screen" width="276" height="596" loading="lazy"></div>
           <dl>
-            <dt>Stage</dt><dd>Built and live on iOS and the web.</dd>
+            <dt>Stage</dt><dd>Built and live on iOS, Android and the web.</dd>
             <dt>Market opportunity</dt><dd>Long-distance travelers between cities and towns that buses, trains and flights serve poorly, and drivers with empty seats on trips they already make.</dd>
             <dt>Revenue model</dt><dd><b style="color:var(--ink)">Planned:</b> Booking fees, transportation partnerships, premium services and B2B agreements.</dd>
             <dt>Commercialization objectives</dt><dd>Recruit and onboard drivers, build rider demand on launch corridors, then expand route by route.</dd>
             <dt>Partnership sought</dt><dd>Capital for growth, plus partners in transportation, fleets, travel centers and truck stops.</dd>
           </dl>
-          <div class="links"><a href="https://www.rydehop.com" target="_blank" rel="noopener">rydehop.com &rarr;</a> <a href="https://apps.apple.com/us/app/rydehop-long-distance-rides/id6831321508" target="_blank" rel="noopener">App Store &rarr;</a></div>
+          <div class="links"><a href="https://www.rydehop.com" target="_blank" rel="noopener">rydehop.com &rarr;</a> <a href="https://apps.apple.com/us/app/rydehop-long-distance-rides/id6831321508" target="_blank" rel="noopener">App Store &rarr;</a> <a href="https://play.google.com/store/apps/details?id=com.rydehop.app" target="_blank" rel="noopener">Google Play &rarr;</a></div>
           <a class="btn cta" href="#request" data-project="rydehop">Request Investment Package</a>
         </div>
         <div class="card opp" id="p-pulcie">
-          <span class="tag live">&#9679; Live on iOS &amp; web</span>
+          <span class="tag live">&#9679; Live on iOS, Android &amp; web</span>
           <div class="ic logo-ic"><img src="/img/pulcie-icon.png" alt="Pulcie logo" width="46" height="46" loading="lazy"></div>
           <h3>Pulcie</h3>
           <p>One life. Live it. Match with people who want the same experiences, from concerts and away games to trips and volunteering, then set a date and go together.</p>
+          <div class="shots"><img src="/img/screens/pulcie-1.jpg" alt="Pulcie app screen" width="276" height="596" loading="lazy"><img src="/img/screens/pulcie-2.jpg" alt="Pulcie app screen" width="276" height="596" loading="lazy"></div>
           <dl>
-            <dt>Stage</dt><dd>Built and live on iOS and the web; launch marketing starting.</dd>
+            <dt>Stage</dt><dd>Built and live on iOS, Android and the web; launch marketing starting.</dd>
             <dt>Market opportunity</dt><dd>Young adults and college students who want real-world experiences with people who share their interests.</dd>
             <dt>Revenue model</dt><dd><b style="color:var(--ink)">Planned:</b> Premium memberships, experience booking commissions, sponsored events, venue partnerships and advertising.</dd>
             <dt>Commercialization objectives</dt><dd>Launch with college and creator influencers, build community in launch cities, and sign experience and venue partners.</dd>
             <dt>Partnership sought</dt><dd>Capital for growth, plus marketing, influencer, events and venue partners.</dd>
           </dl>
-          <div class="links"><a href="https://www.pulcie.com" target="_blank" rel="noopener">pulcie.com &rarr;</a> <a href="https://apps.apple.com/us/app/pulcie-live-your-bucket-list/id6829318251" target="_blank" rel="noopener">App Store &rarr;</a></div>
+          <div class="links"><a href="https://www.pulcie.com" target="_blank" rel="noopener">pulcie.com &rarr;</a> <a href="https://apps.apple.com/us/app/pulcie-live-your-bucket-list/id6829318251" target="_blank" rel="noopener">App Store &rarr;</a> <a href="https://play.google.com/store/apps/details?id=com.pulcie.app" target="_blank" rel="noopener">Google Play &rarr;</a></div>
           <a class="btn cta" href="#request" data-project="pulcie">Request Investment Package</a>
         </div>
         <div class="card opp" id="p-buildmyboo">
@@ -312,6 +319,7 @@
           <div class="ic logo-ic"><img src="/img/buildmyboo-icon.png" alt="Build My Boo logo" width="46" height="46" loading="lazy"></div>
           <h3>Build My Boo</h3>
           <p>A dating app where members design their type with simple sliders, then meet real people ranked by how closely they match, both ways, instead of endless swiping.</p>
+          <div class="shots"><img src="/img/screens/buildmyboo-1.jpg" alt="Build My Boo app screen" width="276" height="596" loading="lazy"><img src="/img/screens/buildmyboo-2.jpg" alt="Build My Boo app screen" width="276" height="596" loading="lazy"></div>
           <dl>
             <dt>Stage</dt><dd>Built and live on iOS, Android and the web.</dd>
             <dt>Market opportunity</dt><dd>Online daters tired of swipe-based apps who want matches built around what they are actually looking for.</dd>
@@ -327,6 +335,7 @@
           <div class="ic logo-ic"><img src="/img/hookahroyale-icon.png" alt="Hookah Royale logo" width="46" height="46" loading="lazy"></div>
           <h3>Hookah Royale</h3>
           <p>A real-time social card-game lounge (Kon Khan, 31, Texas Hold'em, Blackjack) built for playing with friends.</p>
+          <div class="shots"><img src="/img/screens/hookahroyale-1.jpg" alt="Hookah Royale app screen" width="276" height="596" loading="lazy"><img src="/img/screens/hookahroyale-2.jpg" alt="Hookah Royale app screen" width="276" height="596" loading="lazy"></div>
           <dl>
             <dt>Stage</dt><dd>Built and live on iOS, Android and the web.</dd>
             <dt>Market opportunity</dt><dd>Players of social card games, including the Middle Eastern and hookah-lounge favorites that mainstream game apps don't cover.</dd>
