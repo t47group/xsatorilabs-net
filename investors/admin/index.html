@@ -222,7 +222,7 @@
     <h3>Admin sign-in</h3>
     <p class="muted" style="margin-bottom:12px">Enter your admin email and we'll send a sign-in link.</p>
     <form id="loginForm" class="f"><div class="full"><input id="loginEmail" type="email" required placeholder="you@company.com"></div>
-    <div><button class="btn sm" type="submit">Email me a link</button></div></form>
+    <div class="full" id="loginCaptcha" data-action="admin_login"></div><div><button class="btn sm" type="submit">Email me a link</button></div></form>
     <p class="muted" id="loginNote" style="margin-top:10px"></p>
   </div>
   <div id="denied" class="panel hidden"><h3>Not authorized</h3><p class="muted">This account is not on the admin list.</p></div>
@@ -242,6 +242,7 @@
 </main>
 <div class="toast" id="toast"></div>
 <script src="/investors/config.js"></script>
+<script src="/investors/captcha.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="/investors/admin/admin.js" defer></script>
 </body>

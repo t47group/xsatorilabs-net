@@ -8,14 +8,17 @@
   var STATE = { needs_approval: 'Available after review', needs_nda: 'Requires a signed NDA' };
   function esc(t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-  if (!cfg.SUPABASE_URL || !window.supabase) { statusEl.textContent = 'The investor portal is unavailable right now. Please email hello@xsatorilabs.net.'; return; }
+  if (!cfg.SUPABASE_URL || !window.supabase) { statusEl.textContent = 'The investor portal is unavailable right now. Please email investors@xsatorilabs.net.'; return; }
   var sb = window.supabase.createClient(cfg.SUPABASE_URL, cfg.SUPABASE_PUBLISHABLE_KEY, { auth: { flowType: 'implicit', detectSessionInUrl: true } });
 
+  var captcha = window.xlCaptcha(document.getElementById('relinkCaptcha'));
   document.getElementById('relink').addEventListener('submit', function (e) {
     e.preventDefault();
+    var note = document.getElementById('relinkNote');
+    if (captcha.required && !captcha.token()) { note.textContent = 'Please complete the verification check first.'; return; }
     sb.auth.signInWithOtp({ email: document.getElementById('r-email').value.trim(),
-      options: { shouldCreateUser: false, emailRedirectTo: location.origin + '/investors/materials/' } })
-      .finally(function () { document.getElementById('relinkNote').textContent = 'If that email has a request on file, a new link is on its way.'; });
+      options: { shouldCreateUser: false, emailRedirectTo: location.origin + '/investors/materials/', captchaToken: captcha.token() || undefined } })
+      .finally(function () { captcha.reset(); note.textContent = 'If that email has a request on file, a new link is on its way from investors@xsatorilabs.net.'; });
   });
   document.getElementById('signout').addEventListener('click', function (e) { e.preventDefault(); sb.auth.signOut().then(function () { location.href = '/investors/'; }); });
 
@@ -50,7 +53,7 @@
     mine.forEach(function (v) { by[v.slug] = { name: v.name, docs: [] }; order.push(v.slug); });
     rows.forEach(function (r) { if (!by[r.venture]) { by[r.venture] = { name: r.venture_name, docs: [] }; order.push(r.venture); } by[r.venture].docs.push(r); });
     if (!rows.length && !order.length) {
-      statusEl.innerHTML = 'We could not find an investment package request for this email. Please <a href="/investors/#apply" style="text-decoration:underline">submit the request form</a> with this address, or email hello@xsatorilabs.net.';
+      statusEl.innerHTML = 'We could not find an investment package request for this email. Please <a href="/investors/#request" style="text-decoration:underline">submit the request form</a> with this address, or email investors@xsatorilabs.net.';
       portal.innerHTML = ''; return;
     }
     statusEl.textContent = rows.some(function (r) { return r.state === 'available'; })
@@ -92,5 +95,5 @@
     document.getElementById('signout').style.display = 'inline';
     history.replaceState(null, '', location.pathname);
     return load();
-  }).catch(function () { statusEl.textContent = 'Something went wrong loading your portal. Please email hello@xsatorilabs.net.'; });
+  }).catch(function () { statusEl.textContent = 'Something went wrong loading your portal. Please email investors@xsatorilabs.net.'; });
 })();

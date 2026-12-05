@@ -207,7 +207,7 @@
       <div class="contact" style="text-align:left;padding:36px 28px">
         <h2 style="font-size:24px">Get a new sign-in link</h2>
         <p style="margin-left:0">Enter the email you used to request materials. If it matches a request, we'll send a new link.</p>
-        <form class="apply" id="relink"><div class="full"><label for="r-email">Email</label><input id="r-email" type="email" required autocomplete="email"></div>
+        <form class="apply" id="relink"><div class="full"><label for="r-email">Email</label><input id="r-email" type="email" required autocomplete="email"></div><div class="full" id="relinkCaptcha" data-action="portal_link"></div>
         <button class="btn full" type="submit">Email me a link</button></form>
         <p class="fine" id="relinkNote" style="margin-left:0">New here? <a href="/investors/#request" style="text-decoration:underline">Request an investment package</a>.</p>
       </div>
@@ -215,8 +215,9 @@
     <div class="wrap"><p class="fine">Materials are confidential, provided for informational purposes only and subject to eligibility and applicable legal requirements. They are not an offer to sell, or a solicitation of an offer to buy, any security. Links expire after a few minutes; please do not forward them.</p></div>
   </section>
 </main>
-<footer><div class="wrap foot"><div>&copy; 2026 Xsatori Labs LLC &middot; Phoenix, AZ</div><div class="fl"><a href="mailto:hello@xsatorilabs.net">hello@xsatorilabs.net</a></div></div></footer>
+<footer><div class="wrap foot"><div>&copy; 2026 Xsatori Labs LLC &middot; Phoenix, AZ</div><div class="fl"><a href="mailto:investors@xsatorilabs.net">investors@xsatorilabs.net</a></div></div></footer>
 <script src="/investors/config.js"></script>
+<script src="/investors/captcha.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script src="/investors/materials/portal.js" defer></script>
 </body>

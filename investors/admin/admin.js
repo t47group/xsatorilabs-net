@@ -305,10 +305,12 @@
   function loadVentures() { return sb.from('ventures').select('slug,name,sort_order,active').order('sort_order').then(function (r) { ventures = ok(r).filter(function (v) { return v.active; }); }); }
 
   // ---------------------------------------------------------------- auth
+  var captcha = window.xlCaptcha($('#loginCaptcha'));
   $('#loginForm').onsubmit = function (e) {
     e.preventDefault();
-    sb.auth.signInWithOtp({ email: $('#loginEmail').value.trim(), options: { shouldCreateUser: true, emailRedirectTo: location.origin + '/investors/admin/' } })
-      .finally(function () { $('#loginNote').textContent = 'If that email is an admin, a sign-in link is on its way.'; });
+    if (captcha.required && !captcha.token()) { $('#loginNote').textContent = 'Please complete the verification check first.'; return; }
+    sb.auth.signInWithOtp({ email: $('#loginEmail').value.trim(), options: { shouldCreateUser: true, emailRedirectTo: location.origin + '/investors/admin/', captchaToken: captcha.token() || undefined } })
+      .finally(function () { captcha.reset(); $('#loginNote').textContent = 'If that email is an admin, a sign-in link is on its way.'; });
   };
   $('#signout').onclick = function (e) { e.preventDefault(); sb.auth.signOut().then(function () { location.reload(); }); };
   sb.auth.getSession().then(function (r) {
