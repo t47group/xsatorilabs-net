@@ -53,11 +53,10 @@
       });
     }).then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (!r.ok || !j.success) throw new Error(j.message || 'send'); }); })
       .then(function () {
-        var links = d.ventures.map(function (v) { return '<a href="/investors/overview/#' + v + '" style="text-decoration:underline">' + esc(NAMES[v] || v) + '</a>'; }).join(', ');
         var sent = document.getElementById('sent');
         sent.innerHTML = '<b>Thank you, ' + esc(d.name.split(' ')[0]) + '.</b> Your request was received, and our team will follow up personally from ' + CONTACT + '.' +
-          '<br><br>In the meantime, here is our nonconfidential overview: ' + links + '.' +
-          '<br><br><a class="btn" href="/investors/overview/" style="display:inline-block;margin-top:4px">Open the portfolio overview</a>';
+          '<br><br>In the meantime, here is our nonconfidential portfolio overview. Feel free to share it with your investment partners.' +
+          '<br><br><a class="btn" href="/investors/Xsatori-Labs-Portfolio-Overview.pdf" download style="display:inline-block;margin-top:4px">Download the portfolio overview (PDF)</a>';
         sent.style.display = 'block'; form.style.display = 'none';
         sent.scrollIntoView({ behavior: 'smooth', block: 'center' });
       }).catch(function () {
