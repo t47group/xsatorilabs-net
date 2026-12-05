@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Portfolio Overview | Xsatori Labs</title>
+<meta name="robots" content="noindex, nofollow" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<style>
+  :root{
+    --bg:#0a0b10; --bg2:#0f1119; --ink:#eef0f6; --muted:#9aa0b4; --faint:#6a7086;
+    --line:rgba(255,255,255,.08); --card:rgba(255,255,255,.035);
+    --a1:#7c5cff; --a2:#31d0c6; --a3:#f0a500;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,Helvetica,Arial,sans-serif;
+    color:var(--ink); background:var(--bg); line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      radial-gradient(900px 500px at 80% -10%, rgba(124,92,255,.16), transparent 60%),
+      radial-gradient(800px 520px at 0% 10%, rgba(49,208,198,.10), transparent 55%);
+    background-attachment:fixed;
+  }
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+
+  /* header */
+  header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);
+    background:rgba(10,11,16,.72);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;letter-spacing:.2px;font-size:17px}
+  .logo{width:30px;height:30px;border-radius:9px;display:grid;place-items:center;font-weight:900;font-size:15px;color:#0a0b10;
+    background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 6px 20px rgba(124,92,255,.35)}
+  .brand small{color:var(--muted);font-weight:600;font-size:12px;letter-spacing:.6px;text-transform:uppercase}
+  nav.links{display:flex;gap:26px;align-items:center}
+  nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+  nav.links a:hover{color:var(--ink)}
+  nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:11px;font-weight:700;font-size:14px;
+    background:linear-gradient(135deg,var(--a1),var(--a2));color:#0a0b10;transition:transform .15s,box-shadow .15s}
+  .btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.35)}
+  @media(max-width:640px){nav.links{display:none}}
+
+  /* hero */
+  .hero{padding:110px 0 70px;text-align:center}
+  .eyebrow{display:inline-block;font-size:12.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;
+    color:var(--a2);border:1px solid var(--line);border-radius:999px;padding:7px 15px;background:var(--card);margin-bottom:26px}
+  h1{font-size:clamp(34px,6vw,60px);line-height:1.05;font-weight:850;letter-spacing:-1px;max-width:20ch;margin:0 auto 22px}
+  h1 .grad{background:linear-gradient(120deg,var(--a1),var(--a2) 55%,var(--a3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .lede{font-size:clamp(16px,2.3vw,19px);color:var(--muted);max-width:64ch;margin:0 auto 34px}
+  .cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.ghost:hover{background:var(--card);box-shadow:none}
+
+  /* section */
+  section{padding:64px 0}
+  .sec-head{margin-bottom:34px}
+  .sec-head .k{font-size:12.5px;font-weight:700;letter-spacing:1.4px;text-transform:uppercase;color:var(--faint);margin-bottom:10px}
+  .sec-head h2{font-size:clamp(24px,4vw,34px);font-weight:820;letter-spacing:-.5px}
+  .sec-head p{color:var(--muted);margin-top:10px;max-width:62ch}
+
+  /* products */
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px}
+  .card{position:relative;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px;
+    transition:transform .18s,border-color .18s,background .18s;overflow:hidden}
+  .card:hover{transform:translateY(-3px);border-color:rgba(124,92,255,.4);background:rgba(255,255,255,.05)}
+  .card .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.6px;text-transform:uppercase;
+    color:var(--a2);margin-bottom:14px}
+  .card .tag.live{color:#54e39b}
+  .card .tag.soon{color:var(--a3)}
+  .card .ic{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;margin-bottom:16px;
+    background:rgba(255,255,255,.05);border:1px solid var(--line)}
+  .card h3{font-size:20px;font-weight:800;letter-spacing:-.3px;margin-bottom:8px}
+  .card p{color:var(--muted);font-size:14.5px;margin-bottom:16px}
+  .card .link{font-size:13.5px;font-weight:700;color:var(--ink);display:inline-flex;align-items:center;gap:6px}
+  .card .link .u{color:var(--faint);font-weight:600}
+  .card .arrow{transition:transform .15s}
+  .card:hover .arrow{transform:translateX(3px)}
+
+  /* capabilities */
+  .caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:6px}
+  .cap{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px}
+  .cap .ci{font-size:22px;margin-bottom:12px}
+  .cap h4{font-size:16px;font-weight:800;letter-spacing:-.2px;margin-bottom:7px}
+  .cap p{color:var(--muted);font-size:13.8px}
+
+  /* about */
+  .about{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:start}
+  @media(max-width:760px){.about{grid-template-columns:1fr;gap:24px}}
+  .about p{color:var(--muted);font-size:16px;margin-bottom:16px}
+  .facts{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:8px 22px}
+  .facts .row{display:flex;justify-content:space-between;gap:16px;padding:16px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+  .facts .row:last-child{border-bottom:none}
+  .facts .row span{color:var(--faint)}
+  .facts .row b{font-weight:700;text-align:right}
+
+  /* contact */
+  .contact{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.10),transparent);
+    border:1px solid var(--line);border-radius:24px;padding:56px 28px}
+  .contact h2{font-size:clamp(24px,4vw,32px);font-weight:820;letter-spacing:-.5px;margin-bottom:12px}
+  .contact p{color:var(--muted);max-width:52ch;margin:0 auto 26px}
+
+  /* footer */
+  footer{border-top:1px solid var(--line);margin-top:40px;padding:34px 0}
+  .foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px}
+  .foot a{color:var(--muted)}
+  .foot a:hover{color:var(--ink)}
+  .foot .fl{display:flex;gap:20px}
+
+  .steps{counter-reset:s;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px 20px;position:relative}
+  .step:before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:30px;height:30px;border-radius:9px;margin-bottom:12px;
+    font-weight:900;font-size:14px;color:#0a0b10;background:linear-gradient(135deg,var(--a1),var(--a2))}
+  .step h4{font-size:16px;font-weight:800;margin-bottom:7px}
+  .step p{color:var(--muted);font-size:13.8px}
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:760px){.two{grid-template-columns:1fr}}
+  .box{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px 24px}
+  .box h3{font-size:18px;font-weight:800;margin-bottom:12px}
+  .box ul{list-style:none}
+  .box li{color:var(--muted);font-size:14.5px;padding:7px 0 7px 22px;position:relative}
+  .box li:before{content:"";position:absolute;left:2px;top:14px;width:8px;height:8px;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2))}
+  .case{display:grid;grid-template-columns:1fr 1.3fr;gap:28px;align-items:center}
+  @media(max-width:760px){.case{grid-template-columns:1fr}}
+  .case p{color:var(--muted);margin-bottom:14px}
+  details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px 20px;margin-bottom:10px}
+  summary{cursor:pointer;font-weight:700;font-size:15.5px}
+  details p{color:var(--muted);margin-top:10px;font-size:14.5px}
+  .fine{color:var(--faint);font-size:12.5px;margin-top:18px;max-width:80ch}
+
+  form.apply{display:grid;grid-template-columns:1fr 1fr;gap:14px;text-align:left}
+  @media(max-width:760px){form.apply{grid-template-columns:1fr}}
+  form.apply .full{grid-column:1/-1}
+  form.apply label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px}
+  form.apply input,form.apply textarea,form.apply select{width:100%;background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:11px;
+    padding:12px 14px;color:var(--ink);font:inherit;font-size:15px}
+  form.apply select option{color:#0a0b10}
+  form.apply textarea{min-height:96px;resize:vertical}
+  form.apply input:focus,form.apply textarea:focus,form.apply select:focus{outline:none;border-color:rgba(124,92,255,.6)}
+  form.apply button{border:none;cursor:pointer;justify-self:start;font-size:15px;padding:13px 20px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+  @media(max-width:560px){.stats{grid-template-columns:1fr}}
+  .stat{background:rgba(255,255,255,.04);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+  .stat span{display:block;font-size:12px;letter-spacing:1px;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+  .stat b{font-size:15px}
+  .card .ic.logo-ic{padding:0;overflow:hidden;background:#111119}
+  .card .ic.logo-ic img{width:100%;height:100%;display:block}
+</style>
+<style>
+  .ov{max-width:860px;margin:0 auto;padding:40px 20px 60px}
+  .ov h1{font-size:34px;margin-bottom:8px} .ov .lead{color:var(--muted);margin-bottom:22px}
+  .v{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;margin:0 0 18px;page-break-inside:avoid}
+  .vh{display:flex;gap:14px;align-items:center;margin-bottom:12px} .vh img{border-radius:12px}
+  .v h2{font-size:24px;margin:0} .v .tag{color:var(--muted);margin:2px 0 0}
+  .v dl{margin-top:14px} .v dt{font-weight:800;margin-top:10px;font-size:13px;letter-spacing:.5px;text-transform:uppercase;color:var(--faint)} .v dd{margin:2px 0 0;color:var(--muted)}
+  .links a{text-decoration:underline} .bar{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:26px}
+  @media print { header,.bar,.noprint{display:none!important} body{background:#fff!important;color:#000!important} .v{background:#fff!important;border-color:#ccc!important} .v dd,.v .tag,.ov .lead,.fine{color:#333!important} }
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="/"><div class="logo">X</div><div>Xsatori Labs <br><small>Portfolio overview</small></div></a></div></header>
+<main class="ov">
+  <h1>Portfolio Overview</h1>
+  <p class="lead">A nonconfidential overview of five ventures built by Xsatori Labs. Budgets, financial projections and investment terms are shared privately after a conversation with our team.</p>
+  <div class="bar"><button class="btn" onclick="window.print()" style="border:none;cursor:pointer">Save as PDF</button><a class="btn ghost" href="/investors/">Back to investor page</a></div>
+  <section class="v" id="xsatori">
+    <div class="vh"><img src="/img/xsatori-icon.png" alt="" width="56" height="56"><div><h2>Xsatori</h2><p class="tag">Own a stake in the teams you follow</p></div></div>
+    <p>The stock market of sports. Fans buy and sell team-linked positions priced by an automated market maker. Positions aren't all-or-nothing: if a team loses, you still own your position and can hold, average in or sell when it recovers.</p>
+    <dl><dt>Stage</dt><dd>Exchange, pricing engine and apps built and live. Real-money trading is the remaining step, and it is regulatory, not technical.</dd>
+            <dt>Market opportunity</dt><dd>Sports fans who want ownership-style engagement with the teams they follow, between fantasy sports, sports betting and investing.</dd>
+            <dt>Revenue model</dt><dd><b style="color:var(--ink)">Planned:</b> Transaction fees on trades once real-money trading launches, plus premium analytics, subscriptions, licensing and strategic partnerships, subject to regulatory approval.</dd>
+            <dt>Commercialization objectives</dt><dd>Launch real-money trading through a licensed broker, exchange or clearing partner, starting in the jurisdictions where licensing is fastest; then expand market by market and fund launch liquidity and fan marketing.</dd>
+            <dt>Partnership sought</dt><dd>Strategic capital, plus partners with licensing, brokerage, exchange, payments or sports-league relationships.</dd>
+    </dl>
+    <p class="links"><a href="https://xsatori.com" target="_blank" rel="noopener">xsatori.com &rarr;</a> &middot; <a href="https://apps.apple.com/us/app/xsatori/id6818355502" target="_blank" rel="noopener">App Store &rarr;</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.xsatori.app" target="_blank" rel="noopener">Google Play &rarr;</a></p>
+  </section>
+  <section class="v" id="rydehop">
+    <div class="vh"><img src="/img/rydehop-icon.png" alt="" width="56" height="56"><div><h2>RydeHop</h2><p class="tag">RydeHop</p></div></div>
+    <p>Book a seat on a long-distance trip a driver is already making: owner-operators, executive vans and everyday commuters, with pickups at cities, towns and truck stops.</p>
+    <dl><dt>Stage</dt><dd>Built and live on iOS and the web.</dd>
+            <dt>Market opportunity</dt><dd>Long-distance travelers between cities and towns that buses, trains and flights serve poorly, and drivers with empty seats on trips they already make.</dd>
+            <dt>Revenue model</dt><dd><b style="color:var(--ink)">Planned:</b> Booking fees, transportation partnerships, premium services and B2B agreements.</dd>
+            <dt>Commercialization objectives</dt><dd>Recruit and onboard drivers, build rider demand on launch corridors, then expand route by route.</dd>
+            <dt>Partnership sought</dt><dd>Capital for growth, plus partners in transportation, fleets, travel centers and truck stops.</dd>
+          </dl>
+          <div class="links"><a href="https://www.rydehop.com" target="_blank" rel="noopener">rydehop.com &rarr;</a> <a href="https://apps.apple.com/us/app/rydehop-long-distance-rides/id6831321508" target="_blank" rel="noopener">App Store &rarr;</a></div>
+          <a class="btn cta" href="#request" data-project="rydehop">Request Investment Package</a>
+        </div>
+        <div class="card opp" id="p-pulcie">
+          <span class="tag live">&#9679; Live on iOS &amp; web</span>
+          <div class="ic logo-ic"><img src="/img/pulcie-icon.png" alt="Pulcie logo" width="46" height="46" loading="lazy"></div>
+          <h3>Pulcie</h3>
+          <p>One life. Live it. Match with people who want the same experiences, from concerts and away games to trips and volunteering, then set a date and go together.</p>
+          <dl>
+            <dt>Stage</dt><dd>Built and live on iOS and the web; launch marketing starting.</dd>
+            <dt>Market opportunity</dt><dd>Young adults and college students who want real-world experiences with people who share their interests.</dd>
+            <dt>Revenue model</dt><dd><b style="color:var(--ink)">Planned:</b> Premium memberships, experience booking commissions, sponsored events, venue partnerships and advertising.</dd>
+            <dt>Commercialization objectives</dt><dd>Launch with college and creator influencers, build community in launch cities, and sign experience and venue partners.</dd>
+            <dt>Partnership sought</dt><dd>Capital for growth, plus marketing, influencer, events and venue partners.</dd>
+    </dl>
+    <p class="links"><a href="https://www.rydehop.com" target="_blank" rel="noopener">rydehop.com &rarr;</a> &middot; <a href="https://apps.apple.com/us/app/rydehop-long-distance-rides/id6831321508" target="_blank" rel="noopener">App Store &rarr;</a></p>
+  </section>
+  <section class="v" id="pulcie">
+    <div class="vh"><img src="/img/pulcie-icon.png" alt="" width="56" height="56"><div><h2>Pulcie</h2><p class="tag">Pulcie</p></div></div>
+    <p>One life. Live it. Match with people who want the same experiences, from concerts and away games to trips and volunteering, then set a date and go together.</p>
+    <dl><dt>Stage</dt><dd>Built and live on iOS and the web; launch marketing starting.</dd>
+            <dt>Market opportunity</dt><dd>Young adults and college students who want real-world experiences with people who share their interests.</dd>
+            <dt>Revenue model</dt><dd><b style="color:var(--ink)">Planned:</b> Premium memberships, experience booking commissions, sponsored events, venue partnerships and advertising.</dd>
+            <dt>Commercialization objectives</dt><dd>Launch with college and creator influencers, build community in launch cities, and sign experience and venue partners.</dd>
+            <dt>Partnership sought</dt><dd>Capital for growth, plus marketing, influencer, events and venue partners.</dd>
+          </dl>
+          <div class="links"><a href="https://www.pulcie.com" target="_blank" rel="noopener">pulcie.com &rarr;</a> <a href="https://apps.apple.com/us/app/pulcie-live-your-bucket-list/id6829318251" target="_blank" rel="noopener">App Store &rarr;</a></div>
+          <a class="btn cta" href="#request" data-project="pulcie">Request Investment Package</a>
+        </div>
+        <div class="card opp" id="p-buildmyboo">
+          <span class="tag live">&#9679; Live on iOS, Android &amp; web</span>
+          <div class="ic logo-ic"><img src="/img/buildmyboo-icon.png" alt="Build My Boo logo" width="46" height="46" loading="lazy"></div>
+          <h3>Build My Boo</h3>
+          <p>A dating app where members design their type with simple sliders, then meet real people ranked by how closely they match, both ways, instead of endless swiping.</p>
+          <dl>
+            <dt>Stage</dt><dd>Built and live on iOS, Android and the web.</dd>
+            <dt>Market opportunity</dt><dd>Online daters tired of swipe-based apps who want matches built around what they are actually looking for.</dd>
+            <dt>Revenue model</dt><dd><b style="color:var(--ink)">In the product:</b> Premium subscription (first month free).<br><b style="color:var(--ink)">Planned:</b> Premium matchmaking features and strategic partnerships.</dd>
+            <dt>Commercialization objectives</dt><dd>Build member density in launch markets through paid acquisition and app-store growth, and convert members to premium.</dd>
+            <dt>Partnership sought</dt><dd>Capital for growth, plus marketing and distribution partners.</dd>
+    </dl>
+    <p class="links"><a href="https://www.pulcie.com" target="_blank" rel="noopener">pulcie.com &rarr;</a> &middot; <a href="https://apps.apple.com/us/app/pulcie-live-your-bucket-list/id6829318251" target="_blank" rel="noopener">App Store &rarr;</a></p>
+  </section>
+  <section class="v" id="buildmyboo">
+    <div class="vh"><img src="/img/buildmyboo-icon.png" alt="" width="56" height="56"><div><h2>Build My Boo</h2><p class="tag">Build My Boo</p></div></div>
+    <p>A dating app where members design their type with simple sliders, then meet real people ranked by how closely they match, both ways, instead of endless swiping.</p>
+    <dl><dt>Stage</dt><dd>Built and live on iOS, Android and the web.</dd>
+            <dt>Market opportunity</dt><dd>Online daters tired of swipe-based apps who want matches built around what they are actually looking for.</dd>
+            <dt>Revenue model</dt><dd><b style="color:var(--ink)">In the product:</b> Premium subscription (first month free).<br><b style="color:var(--ink)">Planned:</b> Premium matchmaking features and strategic partnerships.</dd>
+            <dt>Commercialization objectives</dt><dd>Build member density in launch markets through paid acquisition and app-store growth, and convert members to premium.</dd>
+            <dt>Partnership sought</dt><dd>Capital for growth, plus marketing and distribution partners.</dd>
+          </dl>
+          <div class="links"><a href="https://buildmyboo.com" target="_blank" rel="noopener">buildmyboo.com &rarr;</a> <a href="https://apps.apple.com/us/app/build-my-boo/id6822445379" target="_blank" rel="noopener">App Store &rarr;</a> <a href="https://play.google.com/store/apps/details?id=com.buildmyboo.app" target="_blank" rel="noopener">Google Play &rarr;</a></div>
+          <a class="btn cta" href="#request" data-project="buildmyboo">Request Investment Package</a>
+        </div>
+        <div class="card opp" id="p-hookahroyale">
+          <span class="tag live">&#9679; Live on iOS, Android &amp; web</span>
+          <div class="ic logo-ic"><img src="/img/hookahroyale-icon.png" alt="Hookah Royale logo" width="46" height="46" loading="lazy"></div>
+          <h3>Hookah Royale</h3>
+          <p>A real-time social card-game lounge (Kon Khan, 31, Texas Hold'em, Blackjack) built for playing with friends.</p>
+          <dl>
+            <dt>Stage</dt><dd>Built and live on iOS, Android and the web.</dd>
+            <dt>Market opportunity</dt><dd>Players of social card games, including the Middle Eastern and hookah-lounge favorites that mainstream game apps don't cover.</dd>
+            <dt>Revenue model</dt><dd><b style="color:var(--ink)">Planned:</b> In-app purchases, premium memberships, advertising, sponsored events and lounge partnerships.</dd>
+            <dt>Commercialization objectives</dt><dd>Launch advertising and player acquisition, lounge partnerships, and live events and tournaments.</dd>
+            <dt>Partnership sought</dt><dd>Capital for growth, plus gaming, lounge and community partners.</dd>
+    </dl>
+    <p class="links"><a href="https://buildmyboo.com" target="_blank" rel="noopener">buildmyboo.com &rarr;</a> &middot; <a href="https://apps.apple.com/us/app/build-my-boo/id6822445379" target="_blank" rel="noopener">App Store &rarr;</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.buildmyboo.app" target="_blank" rel="noopener">Google Play &rarr;</a></p>
+  </section>
+  <section class="v" id="hookahroyale">
+    <div class="vh"><img src="/img/hookahroyale-icon.png" alt="" width="56" height="56"><div><h2>Hookah Royale</h2><p class="tag">Hookah Royale</p></div></div>
+    <p>A real-time social card-game lounge (Kon Khan, 31, Texas Hold'em, Blackjack) built for playing with friends.</p>
+    <dl><dt>Stage</dt><dd>Built and live on iOS, Android and the web.</dd>
+            <dt>Market opportunity</dt><dd>Players of social card games, including the Middle Eastern and hookah-lounge favorites that mainstream game apps don't cover.</dd>
+            <dt>Revenue model</dt><dd><b style="color:var(--ink)">Planned:</b> In-app purchases, premium memberships, advertising, sponsored events and lounge partnerships.</dd>
+            <dt>Commercialization objectives</dt><dd>Launch advertising and player acquisition, lounge partnerships, and live events and tournaments.</dd>
+            <dt>Partnership sought</dt><dd>Capital for growth, plus gaming, lounge and community partners.</dd>
+          </dl>
+          <div class="links"><a href="https://hookahroyale.com" target="_blank" rel="noopener">hookahroyale.com &rarr;</a> <a href="https://apps.apple.com/us/app/hookah-royale/id6808051526" target="_blank" rel="noopener">App Store &rarr;</a> <a href="https://play.google.com/store/apps/details?id=com.xsatori.hookahroyale" target="_blank" rel="noopener">Google Play &rarr;</a></div>
+          <a class="btn cta" href="#request" data-project="hookahroyale">Request Investment Package</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k">More than capital</div>
+        <h2>The right partner can be worth as much as cash</h2>
+        <p>A marketing agency that contributes services, an operator with transportation relationships, a brand with an audience: we welcome partners who bring what a venture needs to grow.</p>
+      </div>
+      <div class="two">
+        <div class="box">
+          <h3>Investors</h3>
+          <ul>
+            <li>Angel investors and angel groups</li>
+            <li>Venture funds and family offices</li>
+            <li>US and international investors</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Strategic partners</h3>
+          <ul>
+            <li>Marketing, growth and distribution partners</li>
+            <li>Brands, venues, leagues and industry operators</li>
+            <li>Licensing, brokerage, exchange and payments firms</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="how">
+    <div class="wrap">
+      <div class="sec-head">
+        <div class="k">Process</div>
+        <h2>How it works</h2>
+      </div>
+      <div class="steps">
+        <div class="step"><h4>Request a package</h4><p>Choose the ventures you're interested in and tell us about yourself.</p></div>
+        <div class="step"><h4>Verify your email</h4><p>Confirm your email to open your investor portal with each venture's overview materials.</p></div>
+        <div class="step"><h4>Detailed materials</h4><p>Financial and investment materials are released after review, subject to eligibility.</p></div>
+        <div class="step"><h4>Meet the team</h4><p>We walk you through the product live and discuss funding, partnership and growth.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="request">
+    <div class="wrap">
+      <div class="contact" style="text-align:left;padding:44px 32px">
+        <div class="sec-head" style="margin-bottom:20px">
+          <div class="k">Request materials</div>
+          <h2>Request Investment Package</h2>
+          <p style="margin-left:0">Tell us which ventures interest you. We'll send a link to verify your email and open your investor portal, which also includes an Xsatori Labs portfolio overview. Want to build a new business with us instead? See <a href="/partners/" style="text-decoration:underline">Venture Partnerships</a>.</p>
+        </div>
+        <div class="sent" id="sent"></div>
+        <form class="apply" id="investorForm" novalidate>
+          <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+          <div><label for="i-name">Full name *</label><input id="i-name" name="full_name" required autocomplete="name" placeholder="First and last name"></div>
+          <div><label for="i-email">Email *</label><input id="i-email" name="email" type="email" required autocomplete="email" placeholder="you@company.com"></div>
+          <div><label for="i-phone">Phone (optional)</label><input id="i-phone" name="phone" type="tel" autocomplete="tel"></div>
+          <div><label for="i-org">Company or investment firm</label><input id="i-org" name="company" autocomplete="organization"></div>
+          <div><label for="i-country">Country *</label><input id="i-country" name="country" required autocomplete="country-name"></div>
+          <div><label for="i-type">Investor type *</label><select id="i-type" name="investor_type" required><option value="">Select investor type</option><option>Angel investor</option><option>Angel group</option><option>Venture fund</option><option>Family office</option><option>Corporate or strategic investor</option><option>Marketing or operating partner</option><option>Industry partner</option><option>Other</option></select></div>
+          <div><label for="i-acc">Accredited investor status</label><select id="i-acc" name="accredited"><option value="">Select one</option><option>Accredited investor</option><option>Not accredited</option><option>Not sure</option><option>Not applicable (partner, not investing capital)</option><option>Non-US investor</option></select></div>
+          <div></div>
+          <div class="full"><label>Which opportunities interest you? *</label>
+            <div class="checks" id="projects">
+              <label><input type="checkbox" name="projects" value="xsatori"> Xsatori</label>
+              <label><input type="checkbox" name="projects" value="rydehop"> RydeHop</label>
+              <label><input type="checkbox" name="projects" value="pulcie"> Pulcie</label>
+              <label><input type="checkbox" name="projects" value="buildmyboo"> Build My Boo</label>
+              <label><input type="checkbox" name="projects" value="hookahroyale"> Hookah Royale</label>
+            </div>
+          </div>
+          <div class="full"><label>Areas of interest</label>
+            <div class="checks">
+              <label><input type="checkbox" name="areas" value="capital_investment"> Capital investment</label>
+              <label><input type="checkbox" name="areas" value="marketing_distribution"> Marketing and distribution</label>
+              <label><input type="checkbox" name="areas" value="strategic_partnership"> Strategic partnership</label>
+              <label><input type="checkbox" name="areas" value="acquisition_licensing"> Acquisition or licensing</label>
+            </div>
+          </div>
+          <div class="full"><label for="i-msg">Message (optional)</label><textarea id="i-msg" name="message"></textarea></div>
+          <div class="full"><label class="consent"><input type="checkbox" id="i-consent" name="consent" value="yes" required> <span>I agree that Xsatori Labs may store my information and contact me about these opportunities, as described in the privacy notice below. *</span></label></div>
+          <div class="full" id="captcha"></div>
+          <p class="err full" id="formErr"></p>
+          <button class="btn full" type="submit" id="submitBtn">Request Investment Package</button>
+        </form>
+        <div class="notice"><b>Privacy notice.</b> We collect the information in this form to respond to your request, verify your email, provide investment materials and follow up with you. We record which ventures you select and which materials you open. We do not sell your information. To see, correct or delete it, email <a href="mailto:investors@xsatorilabs.net" style="text-decoration:underline">investors@xsatorilabs.net</a>.</div>
+      </div>
+      <p class="fine">This page is for information only. It is not an offer to sell, or a solicitation of an offer to buy, any security. Investment materials are provided for informational purposes and are subject to eligibility and applicable legal requirements; any offering will be made only through definitive documents for a specific venture, in compliance with applicable securities laws. Statements about future plans, including licensing, launches and exits, are forward-looking and may change. Real-money features of Xsatori depend on obtaining the required licenses or regulated partners.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>&copy; 2026 Xsatori Labs LLC &middot; Phoenix, AZ &middot; All rights reserved.</div>
+    <div class="fl">
+      <a href="/apps/">Apps</a>
+      <a href="/partners/">Venture Partnerships</a>
+      <a href="/investors/">Investors</a>
+      <a href="/blog/">Insights</a>
+      <a href="mailto:hello@xsatorilabs.net">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="/investors/config.js"></script>
+<script src="/investors/captcha.js"></script>
+<script src="/investors/funnel.js" defer></script>
+</body>
+</html>
+    </dl>
+    <p class="links"><a href="https://hookahroyale.com" target="_blank" rel="noopener">hookahroyale.com &rarr;</a> &middot; <a href="https://apps.apple.com/us/app/hookah-royale/id6808051526" target="_blank" rel="noopener">App Store &rarr;</a> &middot; <a href="https://play.google.com/store/apps/details?id=com.xsatori.hookahroyale" target="_blank" rel="noopener">Google Play &rarr;</a></p>
+  </section>
+  <div class="v noprint" style="text-align:center"><h2 style="font-size:20px">Next step</h2><p style="margin:8px 0 0;color:var(--muted)">Our team reviews every request personally. To talk sooner, email <a href="mailto:investors@xsatorilabs.net" style="text-decoration:underline">investors@xsatorilabs.net</a>.</p></div>
+  <p class="fine" style="margin-top:20px">This overview is for information only. It is not an offer to sell, or a solicitation of an offer to buy, any security; any offering will be made only through definitive documents in compliance with applicable securities laws. Statements about future plans, launches, revenue models and exits are forward-looking and may change. Real-money features of Xsatori depend on obtaining the required licenses or regulated partners.</p>
+</main>
+</body>
+</html>
