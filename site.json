@@ -21,6 +21,10 @@
       "https://xsatorilabs.net/partners/"
     ],
     [
+      "Investors",
+      "https://xsatorilabs.net/investors/"
+    ],
+    [
       "About",
       "https://xsatorilabs.net/#about"
     ]
@@ -44,6 +48,10 @@
     [
       "Venture Partnerships",
       "https://xsatorilabs.net/partners/"
+    ],
+    [
+      "Investors",
+      "https://xsatorilabs.net/investors/"
     ],
     [
       "Insights",
@@ -122,6 +130,7 @@
   },
   "extra_pages": [
     "/partners/",
-    "/apps/"
+    "/apps/",
+    "/investors/"
   ]
 }
