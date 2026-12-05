@@ -1,0 +1,2 @@
+Confirm signup subject:  Verify your email for Xsatori Labs investor materials
+Magic Link subject:      Your Xsatori Labs investor portal sign-in link
