@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The FTC Safeguards Rule: what it means for dealerships, tax preparers, and their software — Xsatori Labs</title>
+<meta name="description" content="Who the FTC Safeguards Rule covers, what it requires, and the 30-day FTC breach notice in effect since May 2024, explained for dealerships, tax preparers, and their software." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/ftc-safeguards-rule-and-your-software/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The FTC Safeguards Rule: what it means for dealerships, tax preparers, and their software — Xsatori Labs" />
+<meta property="og:description" content="Who the FTC Safeguards Rule covers, what it requires, and the 30-day FTC breach notice in effect since May 2024, explained for dealerships, tax preparers, and their software." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/ftc-safeguards-rule-and-your-software/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="The FTC Safeguards Rule: what it means for dealerships, tax preparers, and their software — Xsatori Labs" />
+<meta name="twitter:description" content="Who the FTC Safeguards Rule covers, what it requires, and the 30-day FTC breach notice in effect since May 2024, explained for dealerships, tax preparers, and their software." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "The FTC Safeguards Rule: what it means for dealerships, tax preparers, and their software", "description": "Who the FTC Safeguards Rule covers, what it requires, and the 30-day FTC breach notice in effect since May 2024, explained for dealerships, tax preparers, and their software.", "datePublished": "2026-12-08", "dateModified": "2026-12-08", "url": "https://xsatorilabs.net/blog/ftc-safeguards-rule-and-your-software/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/ftc-safeguards-rule-and-your-software/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Compliance, Security, Financial Services", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "The FTC Safeguards Rule: what it means for dealerships, tax preparers, and their software", "item": "https://xsatorilabs.net/blog/ftc-safeguards-rule-and-your-software/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Compliance</span>
+  <h1>The FTC Safeguards Rule: what it means for dealerships, tax preparers, and their software</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-08">December 8, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>Many business owners do not think of themselves as financial institutions. A car dealership that arranges financing, a tax preparation office, a mortgage broker, a collection agency: to the owner, these are a sales floor, a busy season, a phone that rings all day. To the Federal Trade Commission, many of them are financial institutions, and they are covered by a federal rule about protecting customer information.</p>
+<p>That rule is the FTC's Safeguards Rule. It was substantially updated in recent years, and its requirements reach directly into the software these businesses use. With tax season approaching and dealerships closing out the year, it is a good time to look at what it asks for.</p>
+<p>This post is general information, not legal advice. Whether and how the rule applies to your business is a question for your attorney.</p>
+<h2>Who is covered</h2>
+<p>The Safeguards Rule, at 16 CFR Part 314, comes from the Gramm-Leach-Bliley Act and applies to non-bank financial institutions under the FTC's jurisdiction. The FTC's guide, <a href="https://www.ftc.gov/business-guidance/resources/ftc-safeguards-rule-what-your-business-needs-know">FTC Safeguards Rule: What Your Business Needs to Know</a>, lists examples including mortgage lenders and brokers, payday lenders, finance companies, account servicers, check cashers, wire transferors, collection agencies, credit counselors and other financial advisors, tax preparation firms, and non-federally insured credit unions.</p>
+<p>For dealerships, the FTC's <a href="https://www.ftc.gov/business-guidance/resources/automobile-dealers-ftcs-safeguards-rule-frequently-asked-questions">auto dealer FAQ</a> says that most dealers who finance or lease vehicles are covered. That includes dealers who arrange financing for consumers and dealers who lease vehicles for more than 90 days. The test is whether the business is significantly engaged in financial activities, not what it calls itself.</p>
+<h2>What the rule requires</h2>
+<p>At its core, the rule requires a written information security program. The FTC's guide lays out its elements. Among them:</p>
+<ul><li><strong>A Qualified Individual</strong> to oversee the program. This can be an employee, or someone at an affiliate or service provider, in which case a senior employee must supervise them.</li><li><strong>A written risk assessment</strong>, periodically updated.</li><li><strong>Access controls</strong>, so people can reach only the customer information they need, reviewed periodically.</li><li><strong>A data inventory</strong> of what customer information you hold and where it is stored, transmitted, and collected.</li><li><strong>Encryption</strong> of customer information on your systems and in transit, or alternative controls approved by the Qualified Individual.</li><li><strong>Multi-factor authentication</strong> for anyone accessing customer information on your systems, unless the Qualified Individual approves equivalent controls in writing.</li><li><strong>Secure disposal</strong> of customer information within two years after it was last used, with some exceptions.</li><li><strong>Change management</strong> for changes to your systems.</li><li><strong>Logging and monitoring</strong> of authorized users' activity, and detection of unauthorized access.</li><li><strong>Testing</strong>, through continuous monitoring or annual penetration testing plus vulnerability assessments every six months.</li><li><strong>Security awareness training</strong> for staff.</li><li><strong>Oversight of service providers</strong>, including contract requirements and periodic assessment.</li><li><strong>A written incident response plan.</strong></li><li><strong>A written report</strong> from the Qualified Individual to the board, or a senior officer if there is no board, at least once a year.</li></ul>
+<p>Under <a href="https://www.law.cornell.edu/cfr/text/16/314.6">16 CFR 314.6</a>, institutions that maintain customer information on fewer than 5,000 consumers are exempt from a few of these: the written risk assessment, the continuous monitoring or testing requirement, the written incident response plan, and the annual written report. The rest still apply.</p>
+<h2>The 30-day FTC notice</h2>
+<p>An amendment to the rule added a reporting requirement that <a href="https://www.ftc.gov/business-guidance/blog/2024/05/safeguards-rule-notification-requirement-now-effect">took effect May 13, 2024</a>. Covered businesses must notify the FTC as soon as possible, and no later than 30 days after discovery, of a "notification event" involving the information of at least 500 consumers.</p>
+<p>According to the FTC's <a href="https://www.federalregister.gov/documents/2023/11/13/2023-24412/standards-for-safeguarding-customer-information">final rule</a>, a notification event is the unauthorized acquisition of unencrypted customer information. A few details matter:</p>
+<ul><li><strong>Encrypted data is not exempt if the key was also taken.</strong> Information counts as unencrypted if the encryption key was accessed without authorization.</li><li><strong>Access is presumed to be acquisition</strong> unless you have reliable evidence that the information was not, and could not reasonably have been, acquired.</li><li><strong>The clock starts at discovery</strong>, which is the first day the event is known to the business, including to an employee or agent.</li><li><strong>Notice is filed through an online form</strong> on the FTC's website. It includes the types of information involved, the number of consumers affected, a description of the event, and the date or date range if known. The FTC has said it intends to make these reports public.</li></ul>
+<p>This federal notice is separate from state breach laws. In Arizona, the state law has its own requirements for notifying affected people, which we covered in <a href="/blog/arizona-data-breach-law-for-software/">Arizona's data breach law</a>.</p>
+<h2>Where software comes in</h2>
+<p>Most of the rule's technical requirements are about your systems: the dealer management system, the tax software, the customer portal, the document storage, the email accounts. Some practical questions:</p>
+<ul><li><strong>Is multi-factor authentication on</strong> for every system that holds customer information, including vendor portals?</li><li><strong>Is customer data encrypted</strong> where it is stored and when it moves?</li><li><strong>Do your systems log</strong> who viewed, exported, or changed customer records?</li><li><strong>Can you produce a data inventory</strong> showing where customer information lives?</li><li><strong>Does old data get deleted</strong> on a schedule, rather than kept forever?</li><li><strong>Do your vendors' contracts</strong> require them to protect customer information, and to tell you quickly about incidents?</li><li><strong>Could you answer, within days</strong>, whether an incident involved 500 or more consumers and whether the data was encrypted?</li></ul>
+<p>That last question is where well-built software helps most. If your systems can tell you which records were in an affected system and whose they were, the 30-day deadline is manageable. If they cannot, much of that time goes to reconstructing facts.</p>
+<h2>If you build or buy software for a covered business</h2>
+<p>If you are a dealership or tax office commissioning custom software, the Safeguards Rule belongs in the requirements from the first week: MFA, encryption, role-based access, audit logs, retention rules, and an export that supports your data inventory. If you are a software vendor serving these businesses, expect customers to ask how your product supports their compliance.</p>
+<p>If your business is covered and you want to know how your systems measure up, <a href="mailto:hello@xsatorilabs.net">tell us what you're running</a> and we will help you find the gaps. Please confirm your specific obligations with your attorney.</p></article>
+<div class="tags"><span class="tag">Compliance</span><span class="tag">Security</span><span class="tag">Financial Services</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
