@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>99.9% vs. 99.99%: what uptime promises actually mean — Xsatori Labs</title>
+<meta name="description" content="What 99.9% and 99.99% uptime really allow in downtime per month and year, how SLA credits work, and why your app&#x27;s uptime depends on every service it uses." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/what-uptime-percentages-really-mean/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="99.9% vs. 99.99%: what uptime promises actually mean — Xsatori Labs" />
+<meta property="og:description" content="What 99.9% and 99.99% uptime really allow in downtime per month and year, how SLA credits work, and why your app&#x27;s uptime depends on every service it uses." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/what-uptime-percentages-really-mean/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="99.9% vs. 99.99%: what uptime promises actually mean — Xsatori Labs" />
+<meta name="twitter:description" content="What 99.9% and 99.99% uptime really allow in downtime per month and year, how SLA credits work, and why your app&#x27;s uptime depends on every service it uses." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "99.9% vs. 99.99%: what uptime promises actually mean", "description": "What 99.9% and 99.99% uptime really allow in downtime per month and year, how SLA credits work, and why your app's uptime depends on every service it uses.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "url": "https://xsatorilabs.net/blog/what-uptime-percentages-really-mean/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/what-uptime-percentages-really-mean/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Reliability, Hosting, Vendors", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "99.9% vs. 99.99%: what uptime promises actually mean", "item": "https://xsatorilabs.net/blog/what-uptime-percentages-really-mean/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Reliability</span>
+  <h1>99.9% vs. 99.99%: what uptime promises actually mean</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-09">December 9, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>Every hosting provider, software vendor, and development studio eventually puts a percentage in front of you. "Three nines." "Four nines." "99.9% uptime guaranteed." The numbers look almost identical, and that is the problem: the gap between them is the difference between a lunch-hour outage and a few minutes you would never notice.</p>
+<p>This post translates the percentages into time, explains what an uptime guarantee actually pays you when it is missed, and shows why the number on your hosting contract is not the number your customers experience.</p>
+<h2>Turning percentages into minutes</h2>
+<p>The math is simple. A 30-day month has 43,200 minutes, and a 365-day year has 525,600. Multiply by the share of time a service is allowed to be down and you get the downtime budget.</p>
+<ul><li><strong>99%:</strong> about 7.2 hours a month, or about 87.6 hours (3.65 days) a year.</li><li><strong>99.5%:</strong> about 3.6 hours a month, or about 43.8 hours a year.</li><li><strong>99.9%:</strong> about 43 minutes a month, or about 8.8 hours a year.</li><li><strong>99.95%:</strong> about 22 minutes a month, or about 4.4 hours a year.</li><li><strong>99.99%:</strong> about 4.3 minutes a month, or about 53 minutes a year.</li></ul>
+<p>Read the list this way: each extra nine cuts allowed downtime by a factor of ten. Going from 99.9% to 99.99% is not a 0.09% improvement. It is the difference between losing most of an hour every month and losing a few minutes.</p>
+<p>It also matters when the downtime happens. Forty minutes at 3am on a Sunday and forty minutes at 10am on a Monday count the same against the percentage. They do not count the same for your business.</p>
+<h2>What an SLA actually promises</h2>
+<p>An uptime figure usually lives in a service level agreement, or SLA. It is worth reading one closely, because it rarely says what people assume.</p>
+<p>Take Amazon Web Services' <a href="https://aws.amazon.com/ec2-sla/">Amazon Compute SLA</a> for EC2, one of the most widely used cloud services. It makes two separate commitments:</p>
+<ul><li><strong>Region-level: 99.99%</strong> monthly uptime, but only for workloads deployed across two or more availability zones in the same region.</li><li><strong>Instance-level: 99.5%</strong> for each individual server.</li></ul>
+<p>That distinction is easy to miss. A single server running your app on its own is covered by the 99.5% commitment, which allows hours of downtime a month. The 99.99% figure applies only if the system is designed to run in more than one place at once.</p>
+<p>And if AWS misses the target, the remedy is a service credit, not a payment. Under the region-level commitment, the published credits are 10% of the monthly charge if uptime falls below 99.99% but stays at or above 99.0%, 30% if it falls below 99.0% but stays at or above 95.0%, and 100% below 95.0%. You have to request the credit yourself through AWS Support, by the end of the second billing cycle after the incident. The SLA states that these credits are your sole and exclusive remedy for unavailability.</p>
+<p>That structure is typical. An SLA credit refunds part of what you paid the provider. It does not cover the sales you lost, the overtime your staff worked, or the customers who went elsewhere.</p>
+<h2>Questions to ask about any uptime promise</h2>
+<p>When a vendor or provider quotes a number, ask:</p>
+<ol><li><strong>What counts as "down"?</strong> Some SLAs only count total outages, not slow responses or a single feature failing.</li><li><strong>What is excluded?</strong> Scheduled maintenance, problems caused by your own code, and issues outside the provider's network are commonly carved out.</li><li><strong>Over what period is it measured?</strong> Monthly is standard. A yearly measure lets a long outage hide inside a good average.</li><li><strong>What do I get if it is missed, and how do I claim it?</strong> Credits often require a request within a fixed window.</li><li><strong>Does the number depend on how the system is built?</strong> As with EC2, the higher figure may only apply to a redundant setup you have to design and pay for.</li></ol>
+<h2>Your uptime is a chain, not a single number</h2>
+<p>Here is the part that matters most for owners. Your application does not run on one service. A typical business app depends on a hosting platform, a database, a login provider, a payment processor, an email service, maybe a text messaging service and an AI provider. If any one of those is required for a customer to finish a task, its downtime becomes your downtime.</p>
+<p>When services are chained together, their availability multiplies. Three required services, each at 99.9%, give you roughly 0.999 × 0.999 × 0.999, or about 99.7%. That is close to 2.2 hours of possible downtime a month, even though every individual vendor met its promise.</p>
+<p>This is why the uptime figure in your hosting contract is the ceiling on your app's reliability, not the floor.</p>
+<h2>How software is built to stay up</h2>
+<p>You cannot buy your way to high uptime with a contract alone. It comes from design choices:</p>
+<ul><li><strong>Remove single points of failure</strong> for the parts that matter most, such as running more than one server behind a load balancer and using a managed database with automatic failover.</li><li><strong>Decide what can degrade gracefully.</strong> If the email service is down, the order should still go through and the confirmation can send later. If the AI summary fails, show the record without it.</li><li><strong>Retry and queue</strong> calls to outside services rather than failing the whole request.</li><li><strong>Monitor from the outside.</strong> A simple external check that loads your login page every minute will tell you about an outage before your customers do.</li><li><strong>Keep a status page</strong> so customers know you are aware and working on it.</li></ul>
+<p>Each of these adds cost. A small internal tool used by ten staff during business hours rarely needs four nines. A checkout page during the holiday rush might be worth more effort. The right target is a business decision, not a technical one.</p>
+<h2>A sensible way to set your target</h2>
+<p>Start with the cost of an hour of downtime: lost orders, idle staff, missed appointments. Compare that with what it costs to reduce the risk. For most small-business software, a well-run managed platform with good monitoring and graceful handling of outside services gets you most of the benefit for a fraction of the cost of chasing another nine.</p>
+<p>We also talked about <a href="/blog/software-maintenance-and-hosting-costs/">what software costs after launch</a>, and reliability is a big part of that line. If you want to know what uptime your current system can realistically deliver, or what a higher target would take, <a href="mailto:hello@xsatorilabs.net">tell us what your app depends on</a> and we will map the chain with you.</p></article>
+<div class="tags"><span class="tag">Reliability</span><span class="tag">Hosting</span><span class="tag">Vendors</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>

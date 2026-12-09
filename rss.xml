@@ -3,8 +3,13 @@
 <title>Xsatori Labs — Insights</title>
 <link>https://xsatorilabs.net/blog/</link>
 <description>How we scope, price, and ship software — from the team behind Hookah Royale, Build My Boo, Flat OS, Xsatori, NMWWD, and Credit4Vets.</description>
-<language>en-us</language><lastBuildDate>Tue, 08 Dec 2026 23:52:12 +0000</lastBuildDate>
-<item><title>The FTC Safeguards Rule: what it means for dealerships, tax preparers, and their software</title>
+<language>en-us</language><lastBuildDate>Wed, 09 Dec 2026 04:36:55 +0000</lastBuildDate>
+<item><title>99.9% vs. 99.99%: what uptime promises actually mean</title>
+<link>https://xsatorilabs.net/blog/what-uptime-percentages-really-mean/</link>
+<guid isPermaLink="true">https://xsatorilabs.net/blog/what-uptime-percentages-really-mean/</guid>
+<description>What 99.9% and 99.99% uptime really allow in downtime per month and year, how SLA credits work, and why your app's uptime depends on every service it uses.</description>
+<pubDate>Wed, 09 Dec 2026 13:00:00 +0000</pubDate>
+</item><item><title>The FTC Safeguards Rule: what it means for dealerships, tax preparers, and their software</title>
 <link>https://xsatorilabs.net/blog/ftc-safeguards-rule-and-your-software/</link>
 <guid isPermaLink="true">https://xsatorilabs.net/blog/ftc-safeguards-rule-and-your-software/</guid>
 <description>Who the FTC Safeguards Rule covers, what it requires, and the 30-day FTC breach notice in effect since May 2024, explained for dealerships, tax preparers, and their software.</description>
@@ -149,9 +154,4 @@
 <guid isPermaLink="true">https://xsatorilabs.net/blog/how-to-write-a-software-project-brief/</guid>
 <description>How to write a software project brief that gets you an accurate quote: what to include, what to leave out, and a simple outline you can copy.</description>
 <pubDate>Wed, 14 Oct 2026 13:00:00 +0000</pubDate>
-</item><item><title>Mobile app vs. web app: how to decide what to build first</title>
-<link>https://xsatorilabs.net/blog/mobile-app-vs-web-app/</link>
-<guid isPermaLink="true">https://xsatorilabs.net/blog/mobile-app-vs-web-app/</guid>
-<description>Deciding between a mobile app vs. web app for your business comes down to a few practical questions. Here is how we help clients make the call.</description>
-<pubDate>Mon, 12 Oct 2026 13:00:00 +0000</pubDate>
 </item></channel></rss>
