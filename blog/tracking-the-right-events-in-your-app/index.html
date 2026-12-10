@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Which events to track in your app or website, and which to skip — Xsatori Labs</title>
+<meta name="description" content="How to pick a short list of analytics events tied to business outcomes, using Google Analytics 4&#x27;s event model and key events, instead of tracking everything." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/tracking-the-right-events-in-your-app/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Which events to track in your app or website, and which to skip — Xsatori Labs" />
+<meta property="og:description" content="How to pick a short list of analytics events tied to business outcomes, using Google Analytics 4&#x27;s event model and key events, instead of tracking everything." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/tracking-the-right-events-in-your-app/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="Which events to track in your app or website, and which to skip — Xsatori Labs" />
+<meta name="twitter:description" content="How to pick a short list of analytics events tied to business outcomes, using Google Analytics 4&#x27;s event model and key events, instead of tracking everything." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Which events to track in your app or website, and which to skip", "description": "How to pick a short list of analytics events tied to business outcomes, using Google Analytics 4's event model and key events, instead of tracking everything.", "datePublished": "2026-12-10", "dateModified": "2026-12-10", "url": "https://xsatorilabs.net/blog/tracking-the-right-events-in-your-app/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/tracking-the-right-events-in-your-app/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Analytics, Measurement, Product Strategy", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "Which events to track in your app or website, and which to skip", "item": "https://xsatorilabs.net/blog/tracking-the-right-events-in-your-app/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Measurement</span>
+  <h1>Which events to track in your app or website, and which to skip</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-10">December 10, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>When a new app or website is being built, someone usually asks for "full analytics." It sounds responsible. In practice it tends to produce a dashboard with two hundred event names, nobody sure which ones matter, and no clear answer to the only question the owner actually has: is this thing bringing in business?</p>
+<p>Good measurement starts with a short list. This post explains how to choose it, using the event model in Google Analytics 4 as the example because it is what most small businesses already have installed.</p>
+<h2>How GA4 thinks about events</h2>
+<p>In Google Analytics 4, almost everything is an event. Google's <a href="https://support.google.com/analytics/answer/9322688">help documentation on events</a> describes an event as something that lets you measure a specific interaction or occurrence on your website or app, and groups them into four kinds:</p>
+<ul><li><strong>Automatically collected events</strong>, recorded by default once Analytics is set up.</li><li><strong>Enhanced measurement events</strong>, such as scrolls and outbound clicks, recorded when that setting is on.</li><li><strong>Recommended events</strong>, which you implement yourself but which have names and parameters Google has already defined, like <code>sign_up</code>, <code>login</code>, <code>search</code>, <code>generate_lead</code>, and <code>purchase</code>.</li><li><strong>Custom events</strong>, which you name yourself. Google's own advice is to create these only when no other event works for your use case.</li></ul>
+<p>On top of that, you can mark the events that matter most as <strong>key events</strong>. Google <a href="https://support.google.com/analytics/answer/9267568">defines a key event</a> as one that measures an action that is particularly important to the success of your business. Key events are what you would call conversions, and you can create Google Ads conversions from them so your ad reporting and your analytics count the same thing.</p>
+<p>Two details from Google's documentation on <a href="https://support.google.com/analytics/answer/13128484">marking key events</a> are worth knowing before you start. A standard property can have up to 30 key events. And marking an event as a key event does not change historic data; it only counts from the time you mark it. If you forget to set it up before launch, you lose the early numbers.</p>
+<h2>Start from the business, not the screen</h2>
+<p>The right list comes from asking what has to happen for the business to make money or save time. For most of the software we build, that is a handful of moments:</p>
+<ul><li><strong>Someone becomes a lead.</strong> A quote request, a contact form, a booking request, a call button tapped on mobile.</li><li><strong>Someone becomes a customer.</strong> An account created, a first order, a signed agreement, a completed checkout.</li><li><strong>Someone gets value.</strong> The one or two features that, if a customer uses them, mean they are likely to stay. In a scheduling app, that might be the first shift filled. In a customer portal, the first invoice paid online.</li><li><strong>Someone is stuck.</strong> An error on a payment step, a search with no results, a form abandoned halfway through.</li></ul>
+<p>That is usually somewhere between five and fifteen events. Mark the two or three that represent real revenue or real leads as key events. Leave the rest as supporting detail.</p>
+<h2>What to skip</h2>
+<p>Most of the noise comes from tracking things because they can be tracked:</p>
+<ul><li><strong>Every button click.</strong> Unless a click leads somewhere that matters, its count will never change a decision.</li><li><strong>Duplicates of what GA4 already records.</strong> Page views, first visits, and session starts are collected automatically. Building them again creates confusion about which number is right.</li><li><strong>Events with no owner.</strong> If nobody can say what they would do differently if the number went up or down, it does not need to be tracked.</li><li><strong>Anything with personal information in it.</strong> Names, email addresses, and phone numbers do not belong in analytics event parameters. Google publishes <a href="https://support.google.com/analytics/answer/6366371">guidance on avoiding personally identifiable information</a> in Analytics data, and keeping it out is simply less risk to manage.</li></ul>
+<h2>Name things once and write it down</h2>
+<p>The quiet failure in analytics is inconsistency. One developer names an event <code>quote_request</code>, another uses <code>requestQuote</code>, and the mobile app sends <code>Quote Submitted</code>. Now you have three numbers for one action.</p>
+<p>Before anything is built, write a one-page tracking plan:</p>
+<ol><li>The event name, using Google's recommended name where one exists.</li><li>When exactly it fires: on button press, or only when the server confirms success?</li><li>The parameters it carries, such as service type or order value.</li><li>Whether it is a key event.</li><li>Who on your team looks at it.</li></ol>
+<p>That plan becomes part of the project's acceptance criteria. "When a quote request is saved, a <code>generate_lead</code> event fires with the service type" is something a tester can check.</p>
+<h2>Fire on success, not on intent</h2>
+<p>One practical rule saves a lot of misleading reports. Record the important events when the thing actually happened, not when someone tried. A checkout button pressed is not a purchase; a payment confirmed by the processor is. Counting the button press makes your conversion rate look better than it is and hides the failures you most need to see.</p>
+<p>For a web app, that often means sending the key event after the server responds, or from the server itself. For a mobile app, it means waiting for the confirmation screen.</p>
+<h2>Check it, then review it monthly</h2>
+<p>After launch, test each key event yourself in GA4's real-time or debug views and confirm the numbers roughly match what your own records say. If your system shows forty quote requests this week and Analytics shows twelve, something is broken.</p>
+<p>Then put a short review on the calendar. Once a month, look at the key events, the drop-off points, and the "stuck" events. That review is where measurement pays for itself, and it ties directly into <a href="/blog/measuring-whether-software-is-paying-off/">measuring whether software is paying off</a>.</p>
+<p>If your current analytics is a wall of numbers nobody trusts, or you are about to launch and want it set up properly, <a href="mailto:hello@xsatorilabs.net">tell us what your business needs to know</a> and we will help you pick the short list.</p></article>
+<div class="tags"><span class="tag">Analytics</span><span class="tag">Measurement</span><span class="tag">Product Strategy</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
