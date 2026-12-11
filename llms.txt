@@ -25,6 +25,7 @@
 - [Flat OS](https://www.flatstaffing.com): Internal operations software for FLAT Staffing, including its GPS time clock.
 - [Xsatori](https://xsatori.com): Sports-investing marketplace.
 - [Pulcie](https://www.pulcie.com): Social app for matching people around shared experiences.
+- [SportsView](https://sportsview.tech): Sports market intelligence for NBA and NFL lines (charts, book comparisons, indicators). Research and analytics only, no wagering. Android app on Google Play; iOS in review.
 
 ## Pages
 
