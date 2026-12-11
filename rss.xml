@@ -3,8 +3,13 @@
 <title>Xsatori Labs — Insights</title>
 <link>https://xsatorilabs.net/blog/</link>
 <description>How we scope, price, and ship software — from the team behind Hookah Royale, Build My Boo, Flat OS, Xsatori, NMWWD, and Credit4Vets.</description>
-<language>en-us</language><lastBuildDate>Thu, 10 Dec 2026 08:44:43 +0000</lastBuildDate>
-<item><title>Which events to track in your app or website, and which to skip</title>
+<language>en-us</language><lastBuildDate>Fri, 11 Dec 2026 06:19:18 +0000</lastBuildDate>
+<item><title>A one-page incident response plan for a small business app</title>
+<link>https://xsatorilabs.net/blog/incident-response-plan-small-business/</link>
+<guid isPermaLink="true">https://xsatorilabs.net/blog/incident-response-plan-small-business/</guid>
+<description>A one-page incident response plan for a small business app, built on NIST SP 800-61 Rev. 3 and CISA guidance: who leads, who to call, what to preserve, and how to recover.</description>
+<pubDate>Fri, 11 Dec 2026 13:00:00 +0000</pubDate>
+</item><item><title>Which events to track in your app or website, and which to skip</title>
 <link>https://xsatorilabs.net/blog/tracking-the-right-events-in-your-app/</link>
 <guid isPermaLink="true">https://xsatorilabs.net/blog/tracking-the-right-events-in-your-app/</guid>
 <description>How to pick a short list of analytics events tied to business outcomes, using Google Analytics 4's event model and key events, instead of tracking everything.</description>
@@ -149,9 +154,4 @@
 <guid isPermaLink="true">https://xsatorilabs.net/blog/software-maintenance-and-hosting-costs/</guid>
 <description>Software maintenance and hosting costs after launch are never zero. Here is what you will pay for each year and how to budget for it without surprises.</description>
 <pubDate>Mon, 19 Oct 2026 13:00:00 +0000</pubDate>
-</item><item><title>Who owns your code? IP, accounts, and source escrow explained</title>
-<link>https://xsatorilabs.net/blog/owning-your-code-and-source-escrow/</link>
-<guid isPermaLink="true">https://xsatorilabs.net/blog/owning-your-code-and-source-escrow/</guid>
-<description>Who owns your code after a custom software project? A plain guide to IP assignment, account ownership, licenses, and when source code escrow helps.</description>
-<pubDate>Fri, 16 Oct 2026 13:00:00 +0000</pubDate>
 </item></channel></rss>

@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>A one-page incident response plan for a small business app — Xsatori Labs</title>
+<meta name="description" content="A one-page incident response plan for a small business app, built on NIST SP 800-61 Rev. 3 and CISA guidance: who leads, who to call, what to preserve, and how to recover." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/incident-response-plan-small-business/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="A one-page incident response plan for a small business app — Xsatori Labs" />
+<meta property="og:description" content="A one-page incident response plan for a small business app, built on NIST SP 800-61 Rev. 3 and CISA guidance: who leads, who to call, what to preserve, and how to recover." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/incident-response-plan-small-business/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="A one-page incident response plan for a small business app — Xsatori Labs" />
+<meta name="twitter:description" content="A one-page incident response plan for a small business app, built on NIST SP 800-61 Rev. 3 and CISA guidance: who leads, who to call, what to preserve, and how to recover." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "A one-page incident response plan for a small business app", "description": "A one-page incident response plan for a small business app, built on NIST SP 800-61 Rev. 3 and CISA guidance: who leads, who to call, what to preserve, and how to recover.", "datePublished": "2026-12-11", "dateModified": "2026-12-11", "url": "https://xsatorilabs.net/blog/incident-response-plan-small-business/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/incident-response-plan-small-business/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Security, Incident Response, Small Business", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "A one-page incident response plan for a small business app", "item": "https://xsatorilabs.net/blog/incident-response-plan-small-business/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Security</span>
+  <h1>A one-page incident response plan for a small business app</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-11">December 11, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>Most small businesses do not have an incident response plan. They have a vague sense that "IT would handle it." Then something happens on a Saturday night — a customer reports a strange email from your system, the app is suddenly sending data somewhere it should not, an employee's account is logging in from another country — and nobody knows who decides what.</p>
+<p>You do not need a binder. You need one page, written before you need it, that answers a few questions in order. This post lays out that page, based on two free government resources, and explains why each part is there.</p>
+<p>This is general information, not legal advice. If you are in the middle of an incident, call your attorney and your insurer before you do much else.</p>
+<h2>The two sources worth knowing</h2>
+<p><strong>NIST SP 800-61 Revision 3</strong>, published in April 2025, is the federal government's current guidance on incident response. It replaced the 2012 Revision 2 and reorganized the topic around the six functions of the NIST Cybersecurity Framework 2.0: Govern, Identify, Protect, Detect, Respond, and Recover. The <a href="https://csrc.nist.gov/pubs/sp/800/61/r3/final">publication</a> treats the first three as preparation and the last three as the response itself, with lessons learned feeding back into everything.</p>
+<p><strong>CISA's <a href="https://www.cisa.gov/small-business">Cyber Guidance for Small Businesses</a></strong> is written for organizations without a security team. One of its core tips is to develop a cyber incident response plan and conduct an exercise so employees know their roles. CISA also publishes a short <a href="https://www.cisa.gov/resources-tools/resources/incident-response-plan-irp-basics">Incident Response Plan (IRP) Basics</a> fact sheet covering what to do before, during, and after an incident.</p>
+<p>The page below borrows from both.</p>
+<h2>Section 1: Who is in charge</h2>
+<p>Write down three roles and a name for each:</p>
+<ul><li><strong>Incident manager.</strong> Leads the response, keeps the timeline, updates stakeholders, and delegates. This person should not also be doing the technical work.</li><li><strong>Technical lead.</strong> Your developer, studio, or IT provider. Investigates and fixes, and can bring in outside experts.</li><li><strong>Communications lead.</strong> Handles customers, staff, and anyone else who asks. In a small business this may be the owner.</li></ul>
+<p>One person can hold two roles in a very small company, but the incident manager and the technical lead should be different people if at all possible. Someone needs to be watching the clock while someone else is heads-down in the logs.</p>
+<h2>Section 2: Who to call</h2>
+<p>List names and phone numbers for:</p>
+<ul><li>Your attorney</li><li>Your cyber insurance carrier's claims line, if you have a policy (many policies require prompt notice and may have a preferred response firm)</li><li>Your developer or software studio</li><li>Your hosting provider's support line</li><li>Your payment processor, if card data could be involved</li><li>Your bank, if money could be moved</li></ul>
+<p>Print it. During an incident your email, chat, and document storage may be down or off-limits. A list that only exists in a shared drive you cannot reach is not a list.</p>
+<p>CISA also accepts incident reports and requests for help at <a href="https://www.cisa.gov/report">cisa.gov/report</a>.</p>
+<h2>Section 3: First moves — contain, do not destroy</h2>
+<p>The instinct after finding a problem is to wipe the server and start fresh. Resist it. NIST's guidance calls for collecting and preserving evidence and for protecting incident records so only authorized people can see them. That evidence is what lets you answer, later, what was taken and from whom.</p>
+<p>The first hour is about stopping the damage without erasing the trail:</p>
+<ol><li><strong>Disable, do not delete.</strong> Lock compromised accounts, revoke exposed API keys and passwords, and take an affected server off the network rather than wiping it.</li><li><strong>Take snapshots.</strong> Most cloud platforms let you capture a copy of a server or database as it stands. Do that before changing anything.</li><li><strong>Save the logs.</strong> Export application, hosting, and login logs to a safe place. Some platforms only keep them for a limited time.</li><li><strong>Write down everything.</strong> What was noticed, when, by whom, and every action taken since. A shared, timestamped note is enough.</li><li><strong>Keep the circle small</strong> until you know what happened. Use phone calls or a channel you trust if you suspect email is compromised.</li></ol>
+<h2>Section 4: Decide whether it is a breach</h2>
+<p>Not every incident is a reportable breach. Whether you must notify people depends on what kind of information was involved, whether it was encrypted, and which laws apply. For Arizona businesses, we walked through the state's notification rules, including the 45-day deadline, in <a href="/blog/arizona-data-breach-law-for-software/">Arizona's data breach law and what your software should be ready for</a>.</p>
+<p>Your attorney makes this call, not your developer. The technical lead's job is to provide the facts: which systems, which records, which dates.</p>
+<h2>Section 5: Recover carefully</h2>
+<p>Bring systems back only after the hole is closed. That usually means patching whatever was exploited, rotating every credential that could have been seen, restoring from a backup taken before the incident, and watching closely for a few weeks. CISA's small-business guidance recommends backing up critical data and testing backups so it can be restored quickly, and restores almost always take longer than people expect if they have never been practiced.</p>
+<h2>Section 6: Learn from it</h2>
+<p>Once things are stable, hold a short review. NIST's guidance treats lessons learned as an input to improving every part of the program. Keep the review blameless: the point is to find what made the incident possible, not who to punish. Update the plan, the software, and the training based on what you learn.</p>
+<h2>Keep it alive</h2>
+<p>A plan that was written once and never opened will be wrong when you need it. Review the plan at least a few times a year and after every incident or near miss, and practice it with a tabletop exercise, where the team talks through a made-up scenario. Thirty minutes walking through "a staff member's login was stolen — what do we do?" will surface the missing phone number or the account nobody can disable.</p>
+<h2>What your software should make easy</h2>
+<p>A good plan relies on the software being built to support it: logs that record who did what, the ability to lock a single account instantly, keys stored in a secrets manager so they can be rotated, and backups that have actually been restored once. We covered those fundamentals in <a href="/blog/security-basics-for-small-business-apps/">security basics every small-business app should have</a>.</p>
+<p>If you want help writing your page, or you are not sure your app could answer "what happened?" after an incident, <a href="mailto:hello@xsatorilabs.net">tell us how your system is set up</a> and we will help you close the gaps before you need them.</p></article>
+<div class="tags"><span class="tag">Security</span><span class="tag">Incident Response</span><span class="tag">Small Business</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
