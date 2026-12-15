@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Adding Spanish to your app or website: what translation and localization involve — Xsatori Labs</title>
+<meta name="description" content="What it takes to add Spanish to your app or website: translation vs. localization, language files, human review, and setting language correctly for accessibility and search." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/adding-spanish-to-your-app/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Adding Spanish to your app or website: what translation and localization involve — Xsatori Labs" />
+<meta property="og:description" content="What it takes to add Spanish to your app or website: translation vs. localization, language files, human review, and setting language correctly for accessibility and search." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/adding-spanish-to-your-app/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="Adding Spanish to your app or website: what translation and localization involve — Xsatori Labs" />
+<meta name="twitter:description" content="What it takes to add Spanish to your app or website: translation vs. localization, language files, human review, and setting language correctly for accessibility and search." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Adding Spanish to your app or website: what translation and localization involve", "description": "What it takes to add Spanish to your app or website: translation vs. localization, language files, human review, and setting language correctly for accessibility and search.", "datePublished": "2026-12-15", "dateModified": "2026-12-15", "url": "https://xsatorilabs.net/blog/adding-spanish-to-your-app/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/adding-spanish-to-your-app/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Localization, Web Apps, Arizona", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "Adding Spanish to your app or website: what translation and localization involve", "item": "https://xsatorilabs.net/blog/adding-spanish-to-your-app/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Product Strategy</span>
+  <h1>Adding Spanish to your app or website: what translation and localization involve</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-15">December 15, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>For a lot of Arizona businesses, a Spanish version is not a nice-to-have. Customers, applicants, patients, and employees are more comfortable in Spanish, and a form they can read is a form they finish. So the request comes in: "Can we add Spanish?"</p>
+<p>The honest answer is yes, and that how much work it takes depends almost entirely on how the software was built. This post explains what is actually involved, why the earliest decisions matter most, and what to ask before anyone starts translating.</p>
+<h2>Translation is not localization</h2>
+<p><strong>Translation</strong> is converting the words. "Submit" becomes "Enviar." "Your appointment is confirmed" becomes "Su cita está confirmada."</p>
+<p><strong>Localization</strong> is making the whole experience work for people in that language. It includes the words, but also:</p>
+<ul><li><strong>Dates.</strong> 03/04/2027 means March 4 to most U.S. English speakers and April 3 to many Spanish speakers, including in Mexico. Spelling out the month, or formatting dates according to the user's language setting, avoids the ambiguity.</li><li><strong>Numbers and currency.</strong> Some Spanish-speaking countries use a comma as the decimal separator. If your customers are in Arizona paying in dollars, you may keep U.S. formatting, but it should be a deliberate choice.</li><li><strong>Names and addresses.</strong> Many Spanish speakers use two surnames. A form with one short "Last name" field truncates them or forces people to choose.</li><li><strong>Grammar that depends on numbers or gender.</strong> "1 item" and "3 items" work in English with a simple rule. Building sentences by gluing fragments together usually breaks in other languages.</li><li><strong>Tone.</strong> Whether you address customers as "tú" or "usted" is a brand decision, not a translation detail.</li><li><strong>Everything outside the screen.</strong> Confirmation emails, text messages, PDF receipts, error messages, and the voicemail greeting all need a Spanish version too, or the experience falls apart one step after signup.</li></ul>
+<h2>Spanish takes more room</h2>
+<p>Text almost always gets longer in translation, and short labels grow the most. The W3C's article on <a href="https://www.w3.org/International/articles/article-text-size">text size in translation</a>, citing IBM's guidelines, gives average expansion from English into European languages of roughly 200 to 300 percent for strings up to ten characters, falling to about 130 percent for strings over seventy characters.</p>
+<p>That is what breaks interfaces. A button sized for "Save" may not fit "Guardar cambios." A navigation bar that fits five English words may wrap to two lines. The W3C's advice is to use flexible layouts that let text reflow, avoid tight fixed-width containers, and allow for longer values in database fields. Designers should test layouts with real Spanish text, not with English placeholders.</p>
+<h2>Build with language files from the start</h2>
+<p>The single biggest factor in what Spanish costs is whether the words are written directly into the code or kept in separate language files. Developers call the second approach internationalization.</p>
+<p>In an internationalized app, every piece of visible text is stored once, by key, in a file for each language. The screen asks for "appointment.confirmed" and gets the English or Spanish version depending on the user. Adding a language is mostly a matter of filling in a new file and testing.</p>
+<p>In an app where the English words are typed directly into hundreds of screens, adding Spanish means finding and extracting every string first, then fixing every layout that breaks. That can cost more than the translation itself.</p>
+<p>If there is any chance you will want Spanish, ask for internationalization from day one. It adds very little to a new build and saves a great deal later.</p>
+<h2>Machine translation, human review</h2>
+<p>Machine translation has become genuinely useful, and it is a reasonable way to produce a first draft quickly. But it does not know your industry's terms, it does not know whether you use "tú" or "usted," and it can turn a short, ambiguous English label into something that reads oddly out of context.</p>
+<p>Our recommendation:</p>
+<ul><li><strong>Use machine translation for drafts</strong>, if it helps.</li><li><strong>Have a fluent human review everything customers see</strong>, in context, on the actual screens.</li><li><strong>Use a professional for anything with legal or financial weight</strong>: terms of service, consent forms, payment disclosures, safety instructions. If English is the controlling version of a contract, say so, and have your attorney confirm the approach.</li><li><strong>Keep a glossary</strong> of your key terms and their approved Spanish versions so the translation stays consistent as the product grows.</li></ul>
+<h2>Tell browsers and assistive technology the language</h2>
+<p>Every page should declare its language in code, with the HTML <code>lang</code> attribute: <code>lang="en"</code> for English pages and <code>lang="es"</code> for Spanish ones. A passage in the other language inside a page can be marked the same way.</p>
+<p>The W3C explains <a href="https://www.w3.org/International/questions/qa-lang-why">why the language attribute matters</a>: it helps speech synthesizers and braille translators produce usable results, lets browsers choose suitable fonts and hyphenation, and lets tools check spelling in the right language. A screen reader reading Spanish text with English pronunciation is close to unusable. Declaring the page language is also part of the WCAG accessibility guidelines we discussed in <a href="/blog/web-accessibility-for-business-apps/">what the ADA means for business software</a>.</p>
+<h2>Help search engines find the Spanish pages</h2>
+<p>For public websites, Google Search Central's guidance on <a href="https://developers.google.com/search/docs/specialty/international/managing-multi-regional-sites">managing multilingual sites</a> is clear on a few points:</p>
+<ul><li><strong>Give each language version its own URL</strong>, such as <code>/es/</code> pages, rather than switching language with a cookie or browser setting on the same address.</li><li><strong>Link the versions together</strong> with <code>hreflang</code> annotations so Google knows which pages are translations of each other.</li><li><strong>Do not automatically redirect</strong> visitors based on their perceived language. Offer a visible language switcher instead, so people and search engines can reach every version.</li><li><strong>Translate the whole page</strong>, not just the menu and footer.</li></ul>
+<p>One detail surprises people: Google says it does not use code-level language information such as <code>lang</code> attributes to determine a page's language. It looks at the visible content. So the <code>lang</code> attribute is for accessibility and browsers, and <code>hreflang</code> plus real translated content is what helps search.</p>
+<h2>What to ask before you start</h2>
+<ol><li>Is our app built with language files, or is the text written into the code?</li><li>Which parts need Spanish first: the public site, signup, the customer portal, emails, texts?</li><li>Who reviews translations, and who maintains them when features change?</li><li>How will users choose a language, and will the system remember it?</li><li>Do our layouts hold up with longer text?</li></ol>
+<p>If you serve bilingual customers and want your software to work as well in Spanish as it does in English, <a href="mailto:hello@xsatorilabs.net">tell us what you have today</a> and we will tell you what adding Spanish would take.</p></article>
+<div class="tags"><span class="tag">Localization</span><span class="tag">Web Apps</span><span class="tag">Arizona</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
