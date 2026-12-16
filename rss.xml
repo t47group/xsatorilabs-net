@@ -3,8 +3,13 @@
 <title>Xsatori Labs — Insights</title>
 <link>https://xsatorilabs.net/blog/</link>
 <description>How we scope, price, and ship software — from the team behind Hookah Royale, Build My Boo, Flat OS, Xsatori, NMWWD, and Credit4Vets.</description>
-<language>en-us</language><lastBuildDate>Tue, 15 Dec 2026 14:55:38 +0000</lastBuildDate>
-<item><title>Adding Spanish to your app or website: what translation and localization involve</title>
+<language>en-us</language><lastBuildDate>Wed, 16 Dec 2026 06:15:48 +0000</lastBuildDate>
+<item><title>What an AI feature costs to run each month, and how to estimate it</title>
+<link>https://xsatorilabs.net/blog/estimating-the-running-cost-of-an-ai-feature/</link>
+<guid isPermaLink="true">https://xsatorilabs.net/blog/estimating-the-running-cost-of-an-ai-feature/</guid>
+<description>How per-token AI pricing turns into a monthly bill, with a worked example from published rates and the levers that cut cost: model choice, prompt caching, and batching.</description>
+<pubDate>Wed, 16 Dec 2026 13:00:00 +0000</pubDate>
+</item><item><title>Adding Spanish to your app or website: what translation and localization involve</title>
 <link>https://xsatorilabs.net/blog/adding-spanish-to-your-app/</link>
 <guid isPermaLink="true">https://xsatorilabs.net/blog/adding-spanish-to-your-app/</guid>
 <description>What it takes to add Spanish to your app or website: translation vs. localization, language files, human review, and setting language correctly for accessibility and search.</description>
@@ -149,9 +154,4 @@
 <guid isPermaLink="true">https://xsatorilabs.net/blog/budgeting-for-2027-software-projects/</guid>
 <description>How Arizona business owners can use Q4 to plan a 2027 software budget: what to scope now, what to fund in phases, and how to avoid a slow first quarter.</description>
 <pubDate>Fri, 30 Oct 2026 13:00:00 +0000</pubDate>
-</item><item><title>Eight signs your software project is going off the rails</title>
-<link>https://xsatorilabs.net/blog/signs-your-software-project-is-off-track/</link>
-<guid isPermaLink="true">https://xsatorilabs.net/blog/signs-your-software-project-is-off-track/</guid>
-<description>The early warning signs your software project is going off track, what each one usually means, and what to do before a small slip becomes a failed build.</description>
-<pubDate>Wed, 28 Oct 2026 13:00:00 +0000</pubDate>
 </item></channel></rss>
