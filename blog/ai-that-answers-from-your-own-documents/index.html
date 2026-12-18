@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Getting AI to answer from your own documents: retrieval explained for owners — Xsatori Labs</title>
+<meta name="description" content="How retrieval-augmented generation lets an AI tool answer from your own policies, manuals, and records with citations, and why your documents matter most." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/ai-that-answers-from-your-own-documents/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Getting AI to answer from your own documents: retrieval explained for owners — Xsatori Labs" />
+<meta property="og:description" content="How retrieval-augmented generation lets an AI tool answer from your own policies, manuals, and records with citations, and why your documents matter most." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/ai-that-answers-from-your-own-documents/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="Getting AI to answer from your own documents: retrieval explained for owners — Xsatori Labs" />
+<meta name="twitter:description" content="How retrieval-augmented generation lets an AI tool answer from your own policies, manuals, and records with citations, and why your documents matter most." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Getting AI to answer from your own documents: retrieval explained for owners", "description": "How retrieval-augmented generation lets an AI tool answer from your own policies, manuals, and records with citations, and why your documents matter most.", "datePublished": "2026-12-18", "dateModified": "2026-12-18", "url": "https://xsatorilabs.net/blog/ai-that-answers-from-your-own-documents/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/ai-that-answers-from-your-own-documents/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "AI, Knowledge Base, Product Strategy", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "Getting AI to answer from your own documents: retrieval explained for owners", "item": "https://xsatorilabs.net/blog/ai-that-answers-from-your-own-documents/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">AI</span>
+  <h1>Getting AI to answer from your own documents: retrieval explained for owners</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-18">December 18, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>The first thing most owners want from AI is simple: "I want it to answer questions about our business." How do we handle a return? What is the warranty on this model? What does the employee handbook say about overtime? Which form does a new client need to sign?</p>
+<p>A general-purpose AI model does not know any of that. It knows a great deal about the world, but nothing about your price list, your policies, or the job you quoted last week. Ask it anyway and it will often give a confident, plausible, wrong answer.</p>
+<p>The standard way to fix this is called retrieval-augmented generation, usually shortened to RAG. It sounds technical, but the idea is something you already do every day.</p>
+<h2>The idea in one paragraph</h2>
+<p>When an employee gets a question they are not sure about, they look it up. They find the right page in the manual, read it, and answer based on what it says. RAG does the same thing. Before the AI answers, the system searches your documents for the passages most likely to contain the answer, hands those passages to the model along with the question, and asks it to answer using that material.</p>
+<p>The term comes from a <a href="https://arxiv.org/abs/2005.11401">2020 research paper by Patrick Lewis and colleagues</a>, presented at NeurIPS 2020. The authors pointed out that knowledge stored inside a model is hard to inspect or update, and that pairing a model with a searchable index of documents can help with two problems: showing where an answer came from, and updating what the system knows without retraining the model. Those two benefits are exactly why businesses use it.</p>
+<h2>How it works, step by step</h2>
+<p><strong>1. Gather and clean your documents.</strong> Policies, manuals, FAQs, product sheets, contracts, past support answers. This is the step that decides how good the system will be, and we will come back to it.</p>
+<p><strong>2. Split them into passages.</strong> Long documents are broken into smaller chunks, often a few paragraphs each, so the system can pull out just the relevant part instead of a whole 40-page handbook.</p>
+<p><strong>3. Index them.</strong> Each passage is turned into an embedding. <a href="https://developers.openai.com/api/docs/guides/embeddings">OpenAI's documentation</a> describes an embedding as a list of numbers that measures how related pieces of text are; passages about similar things end up close together. This lets the system find a passage about "returning a damaged item" even when the customer typed "my package arrived broken."</p>
+<p>Meaning-based search is not perfect on its own. It can miss exact terms like part numbers or error codes. Anthropic's <a href="https://www.anthropic.com/engineering/contextual-retrieval">write-up on contextual retrieval</a> describes combining embeddings with traditional keyword search for that reason, and many production systems do both.</p>
+<p><strong>4. Retrieve at question time.</strong> When someone asks a question, the system searches the index and pulls the handful of passages that best match.</p>
+<p><strong>5. Answer with citations.</strong> The model receives the question and those passages, with instructions to answer only from what it was given, to say so when the answer is not there, and to cite which document each part of the answer came from.</p>
+<p>That last step is what makes the system trustworthy. A cited answer can be checked in seconds. An uncited one has to be taken on faith.</p>
+<h2>Your documents matter more than the model</h2>
+<p>When a RAG system gives a bad answer, the cause is usually not the AI model. It is one of these:</p>
+<ul><li><strong>The answer is not written down anywhere.</strong> Much of what a business knows lives in people's heads. If your return policy for special orders is "ask whoever has been here longest," no system can retrieve it.</li><li><strong>Two documents disagree.</strong> An old price sheet and a new one are both in the folder. The system finds the old one first and answers confidently.</li><li><strong>The documents are out of date.</strong> Holiday hours from last year, a discontinued product, a policy that changed in the spring.</li><li><strong>The documents are hard to read.</strong> Scanned PDFs with no text layer, spreadsheets with meaning hidden in colors, or slide decks that only make sense with someone talking over them.</li></ul>
+<p>Before building anything, we usually spend time on the source material: picking one authoritative version of each document, retiring old ones, and writing down the answers that only exist in someone's head. That work improves the AI system, and it usually helps your staff too.</p>
+<h2>When you might not need retrieval at all</h2>
+<p>If your entire knowledge base is small, retrieval may be unnecessary. Anthropic's write-up notes that a knowledge base under about 200,000 tokens, roughly 500 pages, can simply be included in the prompt in full. For a business with a short FAQ and a few policy documents, that can be simpler and cheaper to build. Retrieval earns its keep as the document set grows.</p>
+<h2>Decisions to make before you build</h2>
+<ul><li><strong>Who is it for?</strong> Staff-facing tools can tolerate more rough edges than customer-facing ones. We covered the customer side in <a href="/blog/ai-assistant-for-customers/">putting an AI assistant in front of customers</a>.</li><li><strong>Who sees what?</strong> If some documents are for managers only, the system has to respect that. Retrieval should only search what the person asking is allowed to read.</li><li><strong>Who keeps it current?</strong> Someone has to own adding new documents and removing old ones. Without that, accuracy drifts.</li><li><strong>What does it cost to run?</strong> Each question involves a search and a model call. We wrote about <a href="/blog/estimating-the-running-cost-of-an-ai-feature/">estimating the running cost of an AI feature</a> separately.</li><li><strong>How will you test it?</strong> Collect 50 to 100 real questions your team gets, with the correct answers, and check the system against them before launch and after every change.</li></ul>
+<h2>A sensible first project</h2>
+<p>Pick one body of knowledge that is already reasonably well written, such as an employee handbook or a product FAQ, and one group of users. Build it, measure how often it answers correctly with the right citation, and fix the documents where it fails. Then expand.</p>
+<p>If you have a pile of documents your team keeps searching through by hand, <a href="mailto:hello@xsatorilabs.net">tell us what's in it</a> and we will help you decide whether retrieval is the right fit, and what the documents need first.</p></article>
+<div class="tags"><span class="tag">AI</span><span class="tag">Knowledge Base</span><span class="tag">Product Strategy</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
