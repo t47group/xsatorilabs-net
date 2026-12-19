@@ -3,8 +3,13 @@
 <title>Xsatori Labs — Insights</title>
 <link>https://xsatorilabs.net/blog/</link>
 <description>How we scope, price, and ship software — from the team behind Hookah Royale, Build My Boo, Flat OS, Xsatori, NMWWD, and Credit4Vets.</description>
-<language>en-us</language><lastBuildDate>Fri, 18 Dec 2026 23:26:14 +0000</lastBuildDate>
-<item><title>Getting AI to answer from your own documents: retrieval explained for owners</title>
+<language>en-us</language><lastBuildDate>Sat, 19 Dec 2026 17:25:10 +0000</lastBuildDate>
+<item><title>Core Web Vitals: the three speed numbers Google uses, and how to fix them</title>
+<link>https://xsatorilabs.net/blog/core-web-vitals-for-business-sites/</link>
+<guid isPermaLink="true">https://xsatorilabs.net/blog/core-web-vitals-for-business-sites/</guid>
+<description>What LCP, INP, and CLS measure, the thresholds Google calls good, and the usual reasons a business website fails them, with practical fixes for each.</description>
+<pubDate>Sat, 19 Dec 2026 13:00:00 +0000</pubDate>
+</item><item><title>Getting AI to answer from your own documents: retrieval explained for owners</title>
 <link>https://xsatorilabs.net/blog/ai-that-answers-from-your-own-documents/</link>
 <guid isPermaLink="true">https://xsatorilabs.net/blog/ai-that-answers-from-your-own-documents/</guid>
 <description>How retrieval-augmented generation lets an AI tool answer from your own policies, manuals, and records with citations, and why your documents matter most.</description>
@@ -149,9 +154,4 @@
 <guid isPermaLink="true">https://xsatorilabs.net/blog/holiday-traffic-readiness-checklist/</guid>
 <description>A practical checklist for making sure your website, booking system, or app holds up during the holiday rush, from load testing to a code freeze and on-call plan.</description>
 <pubDate>Fri, 06 Nov 2026 13:00:00 +0000</pubDate>
-</item><item><title>Is your website or app accessible? What the ADA means for business software</title>
-<link>https://xsatorilabs.net/blog/web-accessibility-for-business-apps/</link>
-<guid isPermaLink="true">https://xsatorilabs.net/blog/web-accessibility-for-business-apps/</guid>
-<description>What the ADA means for your business website and app, which accessibility standards matter, and how to build accessibility in without an expensive retrofit.</description>
-<pubDate>Wed, 04 Nov 2026 13:00:00 +0000</pubDate>
 </item></channel></rss>
