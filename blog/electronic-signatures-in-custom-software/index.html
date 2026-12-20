@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Building e-signatures into your software: what makes them legally valid — Xsatori Labs</title>
+<meta name="description" content="What federal ESIGN and Arizona&#x27;s Electronic Transactions Act require for valid e-signatures in your software, and when to embed a signature provider instead." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/electronic-signatures-in-custom-software/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Building e-signatures into your software: what makes them legally valid — Xsatori Labs" />
+<meta property="og:description" content="What federal ESIGN and Arizona&#x27;s Electronic Transactions Act require for valid e-signatures in your software, and when to embed a signature provider instead." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/electronic-signatures-in-custom-software/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="Building e-signatures into your software: what makes them legally valid — Xsatori Labs" />
+<meta name="twitter:description" content="What federal ESIGN and Arizona&#x27;s Electronic Transactions Act require for valid e-signatures in your software, and when to embed a signature provider instead." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Building e-signatures into your software: what makes them legally valid", "description": "What federal ESIGN and Arizona's Electronic Transactions Act require for valid e-signatures in your software, and when to embed a signature provider instead.", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "url": "https://xsatorilabs.net/blog/electronic-signatures-in-custom-software/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/electronic-signatures-in-custom-software/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Integrations, Contracts, Compliance", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "Building e-signatures into your software: what makes them legally valid", "item": "https://xsatorilabs.net/blog/electronic-signatures-in-custom-software/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Integrations</span>
+  <h1>Building e-signatures into your software: what makes them legally valid</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-20">December 20, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>Sooner or later, most business software needs someone to sign something. A customer approves a quote. A new hire signs onboarding forms. A tenant signs a lease, a client signs a service agreement, a parent signs a permission slip. Printing, signing, and scanning is slow, and owners reasonably ask whether the app can just handle it.</p>
+<p>It usually can. Electronic signatures have been broadly valid in the United States for more than 25 years. But a signature that will hold up when it matters takes more than a box where someone draws their name with a finger. Here is what the law looks for, in plain terms, and how that translates into software.</p>
+<p>This is general information, not legal advice. Signing rules vary by document type and industry, so confirm your specific use with an attorney.</p>
+<h2>The two laws that matter</h2>
+<p><strong>The federal ESIGN Act.</strong> The Electronic Signatures in Global and National Commerce Act was signed into law on June 30, 2000, and its main provisions took effect on October 1, 2000, according to the <a href="https://www.fdic.gov/consumer-compliance-examination-manual/x-3-electronic-signatures-global-and-national-commerce-act-e">FDIC's examination manual summary</a>. Its basic rule is that a signature, contract, or record in a transaction affecting interstate commerce cannot be denied legal effect just because it is electronic.</p>
+<p><strong>Arizona's Electronic Transactions Act.</strong> Arizona's version of the Uniform Electronic Transactions Act starts at <a href="https://www.azleg.gov/ars/44/07001.htm">A.R.S. § 44-7001</a>. Section <a href="https://www.azleg.gov/ars/44/07007.htm">44-7007</a> says an electronic record or signature cannot be denied legal effect and enforceability solely because it is in electronic form, and that an electronic signature satisfies a law requiring a signature.</p>
+<p>Most states have adopted similar laws, so the principles below apply broadly. The details are where a lawyer earns their fee.</p>
+<h2>What makes an e-signature hold up</h2>
+<p>Across both laws, a few requirements show up again and again. Each one becomes a feature in your software.</p>
+<h3>1. Both sides agreed to do business electronically</h3>
+<p>Arizona's act applies only to transactions where each party has agreed to conduct them electronically, according to <a href="https://azleg.gov/ars/44/07005.htm">§ 44-7005</a>. That agreement can be shown by context and the parties' conduct, and a person who agreed once can still refuse for another transaction.</p>
+<p><strong>In software:</strong> a clear step where the signer agrees to use electronic records and signatures, saved with a timestamp, and a way to request paper instead.</p>
+<h3>2. Consumers get extra protections</h3>
+<p>When a law requires that information be given to a consumer in writing, ESIGN adds specific consent steps before you can deliver it electronically. The FDIC summary lists them: before consenting, the consumer must be told they can get paper records, how to withdraw consent and whether that has consequences or fees, what the consent covers, how to request a paper copy, and what hardware and software they need. The consent must also be given in a way that reasonably demonstrates the consumer can access the electronic format.</p>
+<p>A <a href="https://www.ftc.gov/sites/default/files/documents/public_statements/prepared-statement-federal-trade-commission-esign/esign7.pdf">2001 report by the FTC and the Commerce Department's NTIA</a> looked at that last requirement and tentatively concluded that, so far, its benefits outweighed its burdens.</p>
+<p><strong>In software:</strong> if you sign documents with consumers, the consent screen needs those disclosures, and the consent step should require the person to open or interact with something in the same format the documents will use.</p>
+<h3>3. The person intended to sign</h3>
+<p>Arizona defines an electronic signature, in <a href="https://www.azleg.gov/ars/44/07002.htm">§ 44-7002</a>, as an electronic sound, symbol, or process attached to or logically associated with a record and executed or adopted by an individual with the intent to sign the record.</p>
+<p><strong>In software:</strong> make signing a deliberate act. Clear labels like "Sign and agree," the document visible before signing, and no pre-checked boxes. A signature that happens by accident is hard to defend.</p>
+<h3>4. You can tie the signature to the person</h3>
+<p>The law does not require a particular technology, but if a signature is ever disputed, you will need to show who signed.</p>
+<p><strong>In software:</strong> sign-in or a one-time code sent to the signer's email or phone, plus a record of the account, timestamp, and other details of the signing session.</p>
+<h3>5. You keep an accurate record</h3>
+<p>ESIGN's record-retention rules, summarized by the FDIC, require electronic records that accurately reflect the agreement and remain accessible and reproducible for as long as the law requires. Arizona's <a href="https://www.azleg.gov/ars/44/07012.htm">§ 44-7012</a> similarly says an electronic record satisfies a retention requirement if it accurately reflects the information and remains accessible for later reference.</p>
+<p><strong>In software:</strong> lock the signed document so it cannot be edited, store a final copy (usually a PDF) with an audit trail of every step, send the signer a copy, and keep backups for your full retention period.</p>
+<h2>Documents that need special care</h2>
+<p>Federal law lists exceptions in <a href="https://www.law.cornell.edu/uscode/text/15/7003">15 U.S.C. § 7003</a>. They include wills, codicils, and testamentary trusts; adoption, divorce, and other family law matters; court documents; and certain notices, such as utility shutoffs, foreclosure or eviction on a primary residence, health or life insurance cancellation, and product recalls. Arizona's act has its own exclusions in <a href="https://www.azleg.gov/ars/44/07003.htm">§ 44-7003</a>. Industry rules can add more. If your software touches any of these, talk to counsel before building.</p>
+<h2>Build it or embed a provider?</h2>
+<p>For most businesses, we recommend embedding an established e-signature provider rather than building signing from scratch. Providers handle consent screens, identity checks, tamper-evident documents, and audit trails, and they keep those features up to date. Your app sends the document, the signer completes it inside your interface, and the signed copy and audit trail come back to your system.</p>
+<p>Building your own can make sense when signing is a simple, internal step, such as an employee acknowledging a policy, or when per-document fees add up at very high volume. Even then, the five requirements above still apply.</p>
+<p>Either way, the integration questions are the same: where documents are generated, how signer data flows in, where signed copies are stored, and how your system knows a document is complete. We cover similar ground in <a href="/blog/integrating-quickbooks-and-legacy-systems/">integrating QuickBooks and legacy systems</a>.</p>
+<p>If your team is still printing, signing, and scanning, <a href="mailto:hello@xsatorilabs.net">tell us what gets signed</a> and we will help you decide how to bring it into your software. Please confirm the legal requirements for your documents with your attorney.</p></article>
+<div class="tags"><span class="tag">Integrations</span><span class="tag">Contracts</span><span class="tag">Compliance</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
