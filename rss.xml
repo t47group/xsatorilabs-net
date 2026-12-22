@@ -3,8 +3,13 @@
 <title>Xsatori Labs — Insights</title>
 <link>https://xsatorilabs.net/blog/</link>
 <description>How we scope, price, and ship software — from the team behind Hookah Royale, Build My Boo, Flat OS, Xsatori, NMWWD, and Credit4Vets.</description>
-<language>en-us</language><lastBuildDate>Mon, 21 Dec 2026 21:24:05 +0000</lastBuildDate>
-<item><title>Apps that work without a signal: offline mode for field teams</title>
+<language>en-us</language><lastBuildDate>Tue, 22 Dec 2026 01:59:32 +0000</lastBuildDate>
+<item><title>Sales tax in a custom checkout: Arizona TPT and selling across state lines</title>
+<link>https://xsatorilabs.net/blog/sales-tax-in-a-custom-checkout-arizona/</link>
+<guid isPermaLink="true">https://xsatorilabs.net/blog/sales-tax-in-a-custom-checkout-arizona/</guid>
+<description>How Arizona's transaction privilege tax differs from a typical sales tax, what economic nexus means for remote sellers, and why your checkout shouldn't hard-code rates.</description>
+<pubDate>Tue, 22 Dec 2026 13:00:00 +0000</pubDate>
+</item><item><title>Apps that work without a signal: offline mode for field teams</title>
 <link>https://xsatorilabs.net/blog/offline-mode-for-field-apps/</link>
 <guid isPermaLink="true">https://xsatorilabs.net/blog/offline-mode-for-field-apps/</guid>
 <description>How offline mode works in field apps, from storing data on the device to syncing and handling conflicting edits, and what it adds to the cost of a build.</description>
@@ -149,9 +154,4 @@
 <guid isPermaLink="true">https://xsatorilabs.net/blog/ai-assistant-for-customers/</guid>
 <description>Before you add an AI chat or phone assistant for customers, set its limits, sources, handoffs, and review process. A practical setup guide for business owners.</description>
 <pubDate>Fri, 13 Nov 2026 13:00:00 +0000</pubDate>
-</item><item><title>When a customer portal is worth building</title>
-<link>https://xsatorilabs.net/blog/when-to-build-a-customer-portal/</link>
-<guid isPermaLink="true">https://xsatorilabs.net/blog/when-to-build-a-customer-portal/</guid>
-<description>How to tell whether your business needs a customer portal, what a useful first version includes, and the questions to answer before you pay to build one.</description>
-<pubDate>Wed, 11 Nov 2026 13:00:00 +0000</pubDate>
 </item></channel></rss>
