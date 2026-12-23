@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>What a paid discovery phase buys you before a software build — Xsatori Labs</title>
+<meta name="description" content="What a paid discovery phase should deliver before a software build, why it makes a fixed bid less risky, and how to tell whether the money was well spent." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/what-a-paid-discovery-phase-buys-you/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="What a paid discovery phase buys you before a software build — Xsatori Labs" />
+<meta property="og:description" content="What a paid discovery phase should deliver before a software build, why it makes a fixed bid less risky, and how to tell whether the money was well spent." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/what-a-paid-discovery-phase-buys-you/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="What a paid discovery phase buys you before a software build — Xsatori Labs" />
+<meta name="twitter:description" content="What a paid discovery phase should deliver before a software build, why it makes a fixed bid less risky, and how to tell whether the money was well spent." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "What a paid discovery phase buys you before a software build", "description": "What a paid discovery phase should deliver before a software build, why it makes a fixed bid less risky, and how to tell whether the money was well spent.", "datePublished": "2026-12-23", "dateModified": "2026-12-23", "url": "https://xsatorilabs.net/blog/what-a-paid-discovery-phase-buys-you/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/what-a-paid-discovery-phase-buys-you/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Working With Studios, Scoping, Budgeting", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "What a paid discovery phase buys you before a software build", "item": "https://xsatorilabs.net/blog/what-a-paid-discovery-phase-buys-you/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Working Together</span>
+  <h1>What a paid discovery phase buys you before a software build</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-23">December 23, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>When a studio suggests a paid discovery phase before quoting the full build, some owners hear a sales tactic. You came for a price, and instead you are being asked to pay for weeks of meetings and documents before anyone writes code.</p>
+<p>We understand the reaction. We also recommend discovery on most new projects, because it is the cheapest point in the whole project to find out you are wrong. Here is what a discovery phase should actually produce, why it changes the math on a fixed bid, and how to judge afterward whether it was worth the money.</p>
+<h2>The problem discovery solves</h2>
+<p>At the start of a project, nobody fully understands it. Not the studio, and often not the owner either. The process you described in the first meeting has exceptions nobody mentioned. The system you need to connect to may or may not have a usable way in. The feature that sounded simple touches three other things.</p>
+<p>A studio quoting a fixed price at that point has two choices: pad the estimate heavily to cover what it cannot see, or quote low and fight over change orders later. We wrote about that dynamic in <a href="/blog/fixed-bid-vs-time-and-materials/">fixed bid vs. time and materials</a>. Neither is good for you.</p>
+<p>Discovery is the step that replaces guesses with facts before the big money is committed.</p>
+<h2>What a discovery phase should produce</h2>
+<p>A discovery engagement should end with concrete deliverables you own, whether or not you continue with the same studio. At a minimum:</p>
+<h3>1. Workflow maps</h3>
+<p>A clear picture of how the work happens today and how it will happen with the new system, step by step, including who does each step and where the exceptions are. This is often the first time anyone has written the whole process down, and owners regularly find it useful on its own.</p>
+<h3>2. A prioritized scope</h3>
+<p>A list of what the system will do, split into what must be in the first release and what can wait. Each item should be specific enough that two people would agree on whether it is done. "Customer management" is not a scope item. "Office staff can search customers by name, phone, or address and see their last five jobs" is.</p>
+<h3>3. Wireframes</h3>
+<p>Simple sketches of the key screens. They do not need to be pretty. Their job is to let you and your team react to something concrete. It is much cheaper to discover that a screen is missing a field on a wireframe than after it has been built.</p>
+<h3>4. A risk list</h3>
+<p>An honest list of what could go wrong or cost more than expected, and what is being done about each item. Common entries are an integration with an undocumented system, data that needs to be cleaned before it can move, a regulatory requirement, or a decision that has not been made yet. Some risks get resolved during discovery; for example, a short technical test against a vendor's system can turn "we think this will work" into "we know."</p>
+<h3>5. A firm estimate</h3>
+<p>A price and timeline for the build, based on everything above. Because the scope is defined and the biggest risks have been looked at, the estimate can be firm rather than padded. That is the point of the whole exercise.</p>
+<p>Depending on the project, discovery may also include a technical approach, a data migration plan, and a list of decisions that you, the owner, need to make.</p>
+<h2>Why it makes a fixed bid safer for both sides</h2>
+<p>The padding in a fixed bid exists to cover uncertainty. Discovery reduces the uncertainty, so the padding can shrink. You end up paying for the work, not for the studio's fear of the unknown.</p>
+<p>It also changes the conversation about changes. When the scope is written down at the level of detail above, it is clear what is included and what is new. Change requests become simple decisions instead of arguments over what someone meant months ago.</p>
+<p>And it gives you an exit. If the firm estimate comes back larger than the project is worth to you, you have learned that for the cost of discovery, not the cost of half a build. You can shrink the scope, phase it, or decide not to build at all. That is a good outcome too.</p>
+<h2>How to judge whether it was worth it</h2>
+<p>When discovery ends, ask yourself:</p>
+<ul><li><strong>Could another studio quote from these documents?</strong> If the deliverables are specific enough that a different team could price the build, they are good. If they only make sense with the original studio in the room, they are thin.</li><li><strong>Did it change anything?</strong> Good discovery almost always moves the plan. A feature gets cut, a risk turns out to be bigger than expected, a simpler approach appears. If everything you believed on day one is unchanged, ask what was actually examined.</li><li><strong>Do you understand the estimate?</strong> You should be able to see which parts of the scope drive the cost, so you can make informed trade-offs.</li><li><strong>Were the hard questions answered?</strong> Look at the risk list. The scariest items should either be resolved or have a clear plan.</li><li><strong>Did your team recognize their work in the workflow maps?</strong> If the people who do the job read them and say "yes, that's how it works," discovery listened.</li></ul>
+<h2>How to get the most out of it</h2>
+<p>Discovery depends on access. Make the people who do the work available, not just managers. Share real examples: the spreadsheets, forms, reports, and screenshots of the tools you use today. Name one person who can make decisions quickly. If you already have a written brief, bring it; our guide to <a href="/blog/how-to-write-a-software-project-brief/">writing a project brief</a> covers what to include, and a good brief makes discovery faster.</p>
+<p>The new year is a natural time to start one. Budgets are fresh, and a discovery phase in January can put a firm plan and price in front of you before spring.</p>
+<p>If you have a project in mind and want to know whether discovery makes sense for it, <a href="mailto:hello@xsatorilabs.net">tell us what you're planning</a>. We will tell you honestly if the project is small enough to quote without it.</p></article>
+<div class="tags"><span class="tag">Working With Studios</span><span class="tag">Scoping</span><span class="tag">Budgeting</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
