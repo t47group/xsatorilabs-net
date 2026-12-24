@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Use the quiet week to clean up your business data — Xsatori Labs</title>
+<meta name="description" content="A practical list of data cleanup jobs for the slow days between the holidays, from merging duplicate customers to setting rules that keep the mess from coming back." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/cleaning-up-business-data-over-the-holidays/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Use the quiet week to clean up your business data — Xsatori Labs" />
+<meta property="og:description" content="A practical list of data cleanup jobs for the slow days between the holidays, from merging duplicate customers to setting rules that keep the mess from coming back." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/cleaning-up-business-data-over-the-holidays/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="Use the quiet week to clean up your business data — Xsatori Labs" />
+<meta name="twitter:description" content="A practical list of data cleanup jobs for the slow days between the holidays, from merging duplicate customers to setting rules that keep the mess from coming back." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Use the quiet week to clean up your business data", "description": "A practical list of data cleanup jobs for the slow days between the holidays, from merging duplicate customers to setting rules that keep the mess from coming back.", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "url": "https://xsatorilabs.net/blog/cleaning-up-business-data-over-the-holidays/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/cleaning-up-business-data-over-the-holidays/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Operations, Data, Small Business", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "Use the quiet week to clean up your business data", "item": "https://xsatorilabs.net/blog/cleaning-up-business-data-over-the-holidays/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Operations</span>
+  <h1>Use the quiet week to clean up your business data</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-24">December 24, 2026</time>
+  <span class="dot">·</span><span>4 min read</span></div>
+</div>
+<div class="wrap"><article><p>For many businesses, the days between Christmas and New Year's are the quietest of the year. Customers are traveling, phones ring less, and the people who are working have a little room to breathe.</p>
+<p>That makes it a good time for a job that never gets done when things are busy: cleaning up your business data. Duplicate customers, half-filled records, and contacts who left years ago slow down your team every day. A few focused hours now make January's reports more accurate, your mailing lists cleaner, and any software project you are planning for next year much easier.</p>
+<p>Here is a practical list. You do not need to do all of it. Pick the items that hurt the most.</p>
+<h2>Before you start: make a copy</h2>
+<p>Export a full backup of whatever system you are cleaning, whether that is your CRM, accounting software, scheduling tool, or the shared spreadsheet. Confirm the export opens and looks complete. If a merge or bulk edit goes wrong, you want a way back.</p>
+<p>Also check whether your system keeps a history of changes or lets you undo a merge. Some do, many do not.</p>
+<h2>1. Merge duplicate customers</h2>
+<p>Duplicates are the most common problem and the most expensive one. The same customer appears as "Smith Plumbing," "Smith Plumbing LLC," and "smith plumbing" with three different phone numbers. Their history is split across three records, nobody can see the full picture, and they may get three copies of every email.</p>
+<p>How to approach it:</p>
+<ul><li><strong>Sort or search by the fields most likely to match:</strong> email, phone, tax ID, or address. Names alone are unreliable.</li><li><strong>Decide which record survives</strong> before merging. Usually it is the one with the most history or the most recent activity.</li><li><strong>Check what a merge does in your system.</strong> Some tools combine histories cleanly. Others keep only one record's details and discard the rest.</li><li><strong>Start with your most active customers.</strong> Fixing your top 50 accounts gives more value than fixing the oldest 500.</li></ul>
+<h2>2. Fix inconsistent fields</h2>
+<p>Look for fields where the same thing is written several ways:</p>
+<ul><li>States as "AZ," "Az.," and "Arizona."</li><li>Phone numbers with and without dashes, parentheses, or country codes.</li><li>Status fields where one person writes "Active," another "current," and a third leaves it blank.</li><li>Dates typed as text in different formats.</li></ul>
+<p>Pick one format for each field, write it down, and convert the existing records. Most systems and spreadsheets can do this in bulk with find-and-replace or a filtered edit. Consistent fields are what make reports and filters work.</p>
+<h2>3. Fill in or flag what is missing</h2>
+<p>Run a filter for records missing key information: no email, no phone, no billing address, no assigned salesperson. You may not be able to fill them all in this week, but you can sort them into three groups: fix now, ask the customer, or archive.</p>
+<h2>4. Archive dead records</h2>
+<p>Customers who have not bought in years, vendors you stopped using, leads that never responded, and employees who left. These records clutter searches and skew counts.</p>
+<p>Archiving is usually better than deleting. Most systems let you mark a record inactive so it disappears from day-to-day views but stays available for history. Before deleting anything, check with your accountant or attorney about how long you need to keep financial, payroll, and customer records, and keep in mind that holding personal information you no longer need has its own risk. We covered that side in our post on <a href="/blog/arizona-data-breach-law-for-software/">Arizona's data breach law</a>.</p>
+<h2>5. Clean up your lists and tags</h2>
+<p>Tags and categories tend to multiply. Look at the full list and combine the ones that mean the same thing ("VIP," "vip-customer," "Top Client"). Remove tags nobody uses. Do the same for email lists and customer segments.</p>
+<h2>6. Set rules so the mess does not come back</h2>
+<p>Cleaning is only half the job. Without a few guardrails, the duplicates and inconsistencies will be back by spring.</p>
+<ul><li><strong>Required fields.</strong> Make the essentials mandatory when a new record is created.</li><li><strong>Dropdowns instead of free text.</strong> For status, state, category, and similar fields, give people a list to pick from.</li><li><strong>Format checks.</strong> Many systems can validate that an email looks like an email and a phone number has the right number of digits.</li><li><strong>Duplicate warnings.</strong> Turn on duplicate detection if your system has it, so staff are warned before creating a second record for an existing customer.</li><li><strong>A short written standard.</strong> One page that says how names, addresses, and statuses should be entered. Share it with anyone who adds data.</li></ul>
+<p>If your current software cannot do these things, that is useful to know too. It belongs on your list of requirements for whatever you use next.</p>
+<h2>Why this pays off next year</h2>
+<p>Clean data makes everything downstream better: reports you can trust, marketing that reaches the right people, and fewer mistakes on invoices. It also makes software projects cheaper. When we <a href="/blog/moving-data-off-an-old-system/">move data off an old system</a>, cleanup is one of the parts that most often takes longer than expected. Doing some of it now, while things are quiet, is time well spent. It pairs well with the rest of our <a href="/blog/year-end-tech-housekeeping-checklist/">year-end tech housekeeping checklist</a>.</p>
+<p>Merry Christmas to everyone celebrating tomorrow, and we hope the quiet week gives you a little rest as well as a cleaner database.</p>
+<p>If your data is in worse shape than a few afternoons can fix, or you are planning a new system and want to start clean, <a href="mailto:hello@xsatorilabs.net">tell us what you're working with</a> and we will help you figure out where to begin.</p></article>
+<div class="tags"><span class="tag">Operations</span><span class="tag">Data</span><span class="tag">Small Business</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
