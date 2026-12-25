@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your support inbox is your best product roadmap — Xsatori Labs</title>
+<meta name="description" content="How to tag and count a year of support requests and complaints to find the software features worth building next, and the ones that only need better onboarding." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/turning-support-requests-into-your-next-feature/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Your support inbox is your best product roadmap — Xsatori Labs" />
+<meta property="og:description" content="How to tag and count a year of support requests and complaints to find the software features worth building next, and the ones that only need better onboarding." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/turning-support-requests-into-your-next-feature/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="Your support inbox is your best product roadmap — Xsatori Labs" />
+<meta name="twitter:description" content="How to tag and count a year of support requests and complaints to find the software features worth building next, and the ones that only need better onboarding." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Your support inbox is your best product roadmap", "description": "How to tag and count a year of support requests and complaints to find the software features worth building next, and the ones that only need better onboarding.", "datePublished": "2026-12-25", "dateModified": "2026-12-25", "url": "https://xsatorilabs.net/blog/turning-support-requests-into-your-next-feature/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/turning-support-requests-into-your-next-feature/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Product Strategy, Planning, Customer Support", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "Your support inbox is your best product roadmap", "item": "https://xsatorilabs.net/blog/turning-support-requests-into-your-next-feature/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Product Strategy</span>
+  <h1>Your support inbox is your best product roadmap</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-25">December 25, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>Merry Christmas. If you are reading this today, you are either avoiding the dishes or you are the kind of owner who cannot stop thinking about next year. Either way, here is a light, useful project for the quiet days between now and January.</p>
+<p>Somewhere in your business there is a year's worth of support emails, help-desk tickets, chat transcripts, voicemails, and complaints. Most owners treat that pile as a cost: something to answer and close. It is also the most honest feedback you will ever get about your software, because nobody writes to support about features they never think about. They write when something got in their way.</p>
+<p>Before you plan what to build in 2027, spend a few hours reading what your customers and staff already told you.</p>
+<h2>Gather everything in one place</h2>
+<p>Support requests tend to be scattered. Pull them together from wherever they live:</p>
+<ul><li>Your help desk or shared support inbox</li><li>Emails sent directly to staff, not just the support address</li><li>Chat and text message threads</li><li>Notes from phone calls, if anyone keeps them</li><li>App store reviews and public reviews that mention the software</li><li>Internal requests from your own team ("the system won't let me...")</li></ul>
+<p>You do not need every message from every channel. A representative sample is enough: a few hundred requests, spread across the year, will show you the patterns. If you have thousands, take a month from each quarter.</p>
+<h2>Tag each one with a short list of labels</h2>
+<p>Read each request and give it a few tags. Keep the list short so the tagging stays consistent. A set like this works for most businesses:</p>
+<ul><li><strong>Area of the product.</strong> Billing, scheduling, login, reports, mobile app, notifications. Whatever the main sections of your system are.</li><li><strong>Type of problem.</strong> Use four: <em>bug</em> (something is broken or behaves differently than designed), <em>confusion</em> (the feature works, but the person could not figure out how), <em>missing</em> (they wanted to do something the software does not do), and <em>policy</em> (the complaint is about a business rule, not the software).</li><li><strong>Who asked.</strong> Customer, staff member, or partner. If you have different customer types, note which.</li><li><strong>How much it hurt.</strong> A simple low, medium, or high. "Could not pay an invoice" is high. "Wishes the button were blue" is low.</li></ul>
+<p>A spreadsheet with one row per request and a column for each tag is all you need. This is not a software project. It is an afternoon with a cup of coffee.</p>
+<h2>Count, then sort</h2>
+<p>Once the tagging is done, count. How many requests per area? How many of each type? Which combinations show up again and again?</p>
+<p>You are looking for clusters. A handful of things will account for a surprisingly large share of the pile. These are usually where your attention should go.</p>
+<h2>Read the clusters by type</h2>
+<p>The type tag is what turns a list of complaints into a plan, because each type calls for a different response.</p>
+<h3>Confusion: fix with onboarding, not code</h3>
+<p>When many people cannot find or understand a feature that already exists, the first fix is usually not new development. Try, in rough order of cost:</p>
+<ol><li>Clearer labels and wording on the screen</li><li>A short help article or video linked from the place people get stuck</li><li>A change to the welcome emails or first-time walkthrough</li><li>Training for the staff who answer support questions</li></ol>
+<p>These are cheap and fast. If confusion requests in that area drop after the change, you saved yourself a build. If they do not, the design itself may need work, which is a smaller and better-defined project than a new feature.</p>
+<h3>Missing: candidates for the roadmap</h3>
+<p>Requests for something the software cannot do are your feature candidates. But do not build the request exactly as written. Customers describe the solution they imagine, not always the problem underneath. Five people asking for "an export to Excel" may really need one report that does not exist yet.</p>
+<p>For each cluster, write the underlying need in one sentence. Then ask:</p>
+<ul><li>How many people asked, and who are they?</li><li>What do they do today instead? A painful workaround is a strong signal.</li><li>Does it connect to revenue, retention, or staff hours?</li></ul>
+<h3>Bugs: fix them before adding anything</h3>
+<p>A cluster of bug reports in one area is a quality problem, and it belongs ahead of new features. Adding to a part of the system that already breaks tends to make it break more. Ask your developer whether the area needs a cleanup, better tests, or both.</p>
+<h3>Policy: not a software question</h3>
+<p>Some complaints are about prices, deadlines, or rules. The software is just where people bump into them. Those go to whoever owns the policy, not the developer.</p>
+<h2>Turn it into a short list</h2>
+<p>From the clusters, pick three to five items for next year. For each, write:</p>
+<ul><li>The problem in one sentence</li><li>How many requests point to it</li><li>The type: onboarding fix, design change, bug cleanup, or new feature</li><li>A rough sense of effort, from your developer</li></ul>
+<p>That list is far more grounded than one built from what the loudest person in the last meeting wanted. It also gives you a way to check your work later: if you fix something, the requests about it should go down. We wrote more about measuring results in <a href="/blog/measuring-whether-software-is-paying-off/">how to tell if your new software is actually paying off</a>.</p>
+<h2>Make it a habit</h2>
+<p>Once you have done this once, it gets easier. Many help desks let you tag tickets as they come in, so next December the counting is already done. Even without that, a quarterly half-day of reading support requests will keep your roadmap tied to what people actually need.</p>
+<p>Enjoy the holiday. The pile will still be there on Monday.</p>
+<p>If you want help turning a year of support requests into a short, realistic plan for 2027, <a href="mailto:hello@xsatorilabs.net">send us what you are seeing</a> and we will help you sort what to build from what to explain better.</p></article>
+<div class="tags"><span class="tag">Product Strategy</span><span class="tag">Planning</span><span class="tag">Customer Support</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>

@@ -3,8 +3,13 @@
 <title>Xsatori Labs — Insights</title>
 <link>https://xsatorilabs.net/blog/</link>
 <description>How we scope, price, and ship software — from the team behind Hookah Royale, Build My Boo, Flat OS, Xsatori, NMWWD, and Credit4Vets.</description>
-<language>en-us</language><lastBuildDate>Thu, 24 Dec 2026 23:58:33 +0000</lastBuildDate>
-<item><title>Use the quiet week to clean up your business data</title>
+<language>en-us</language><lastBuildDate>Fri, 25 Dec 2026 19:09:10 +0000</lastBuildDate>
+<item><title>Your support inbox is your best product roadmap</title>
+<link>https://xsatorilabs.net/blog/turning-support-requests-into-your-next-feature/</link>
+<guid isPermaLink="true">https://xsatorilabs.net/blog/turning-support-requests-into-your-next-feature/</guid>
+<description>How to tag and count a year of support requests and complaints to find the software features worth building next, and the ones that only need better onboarding.</description>
+<pubDate>Fri, 25 Dec 2026 13:00:00 +0000</pubDate>
+</item><item><title>Use the quiet week to clean up your business data</title>
 <link>https://xsatorilabs.net/blog/cleaning-up-business-data-over-the-holidays/</link>
 <guid isPermaLink="true">https://xsatorilabs.net/blog/cleaning-up-business-data-over-the-holidays/</guid>
 <description>A practical list of data cleanup jobs for the slow days between the holidays, from merging duplicate customers to setting rules that keep the mess from coming back.</description>
@@ -149,9 +154,4 @@
 <guid isPermaLink="true">https://xsatorilabs.net/blog/adding-text-messaging-to-your-software/</guid>
 <description>Adding SMS reminders or alerts to your business software? Here is what to know about carrier registration, customer consent, opt-outs, and per-message costs first.</description>
 <pubDate>Fri, 20 Nov 2026 13:00:00 +0000</pubDate>
-</item><item><title>Arizona's data breach law and what your software should be ready for</title>
-<link>https://xsatorilabs.net/blog/arizona-data-breach-law-for-software/</link>
-<guid isPermaLink="true">https://xsatorilabs.net/blog/arizona-data-breach-law-for-software/</guid>
-<description>A plain-English look at Arizona's data breach notification law, what counts as personal information, and how to design software to limit a breach.</description>
-<pubDate>Wed, 18 Nov 2026 13:00:00 +0000</pubDate>
 </item></channel></rss>
