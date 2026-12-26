@@ -3,8 +3,13 @@
 <title>Xsatori Labs — Insights</title>
 <link>https://xsatorilabs.net/blog/</link>
 <description>How we scope, price, and ship software — from the team behind Hookah Royale, Build My Boo, Flat OS, Xsatori, NMWWD, and Credit4Vets.</description>
-<language>en-us</language><lastBuildDate>Fri, 25 Dec 2026 23:46:07 +0000</lastBuildDate>
-<item><title>Your support inbox is your best product roadmap</title>
+<language>en-us</language><lastBuildDate>Sat, 26 Dec 2026 17:53:40 +0000</lastBuildDate>
+<item><title>Refunds, returns, and chargebacks: what your app should handle after the holidays</title>
+<link>https://xsatorilabs.net/blog/refunds-and-chargebacks-in-your-app/</link>
+<guid isPermaLink="true">https://xsatorilabs.net/blog/refunds-and-chargebacks-in-your-app/</guid>
+<description>The difference between a refund and a chargeback, how dispute deadlines and evidence work, and the records your business software should keep to respond well.</description>
+<pubDate>Sat, 26 Dec 2026 13:00:00 +0000</pubDate>
+</item><item><title>Your support inbox is your best product roadmap</title>
 <link>https://xsatorilabs.net/blog/turning-support-requests-into-your-next-feature/</link>
 <guid isPermaLink="true">https://xsatorilabs.net/blog/turning-support-requests-into-your-next-feature/</guid>
 <description>How to tag and count a year of support requests and complaints to find the software features worth building next, and the ones that only need better onboarding.</description>
@@ -149,9 +154,4 @@
 <guid isPermaLink="true">https://xsatorilabs.net/blog/user-acceptance-testing-for-owners/</guid>
 <description>A plain-English guide to acceptance testing for business owners: how to check that new software does what you paid for before you sign off and launch.</description>
 <pubDate>Mon, 23 Nov 2026 13:00:00 +0000</pubDate>
-</item><item><title>Adding text messaging to your software: registration, consent, and costs</title>
-<link>https://xsatorilabs.net/blog/adding-text-messaging-to-your-software/</link>
-<guid isPermaLink="true">https://xsatorilabs.net/blog/adding-text-messaging-to-your-software/</guid>
-<description>Adding SMS reminders or alerts to your business software? Here is what to know about carrier registration, customer consent, opt-outs, and per-message costs first.</description>
-<pubDate>Fri, 20 Nov 2026 13:00:00 +0000</pubDate>
 </item></channel></rss>
