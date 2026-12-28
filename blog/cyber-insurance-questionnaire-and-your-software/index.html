@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The cyber insurance questionnaire: what insurers ask about your systems — Xsatori Labs</title>
+<meta name="description" content="The security controls cyber insurance applications tend to ask about, from MFA to offline backups, what each means for your software, and why your answers matter." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/cyber-insurance-questionnaire-and-your-software/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The cyber insurance questionnaire: what insurers ask about your systems — Xsatori Labs" />
+<meta property="og:description" content="The security controls cyber insurance applications tend to ask about, from MFA to offline backups, what each means for your software, and why your answers matter." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/cyber-insurance-questionnaire-and-your-software/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="The cyber insurance questionnaire: what insurers ask about your systems — Xsatori Labs" />
+<meta name="twitter:description" content="The security controls cyber insurance applications tend to ask about, from MFA to offline backups, what each means for your software, and why your answers matter." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "The cyber insurance questionnaire: what insurers ask about your systems", "description": "The security controls cyber insurance applications tend to ask about, from MFA to offline backups, what each means for your software, and why your answers matter.", "datePublished": "2026-12-28", "dateModified": "2026-12-28", "url": "https://xsatorilabs.net/blog/cyber-insurance-questionnaire-and-your-software/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/cyber-insurance-questionnaire-and-your-software/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Security, Insurance, Small Business", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "The cyber insurance questionnaire: what insurers ask about your systems", "item": "https://xsatorilabs.net/blog/cyber-insurance-questionnaire-and-your-software/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Security</span>
+  <h1>The cyber insurance questionnaire: what insurers ask about your systems</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-28">December 28, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>For owners with a cyber insurance policy, the application or renewal often comes with a questionnaire, and for businesses whose policies run on the calendar year, that paperwork lands right about now. It asks a series of yes-or-no questions about your systems: do you use multi-factor authentication, how are backups stored, how quickly do you apply updates. The person filling it out is often the owner or office manager, not the person who actually set up the systems.</p>
+<p>Those answers matter. They can affect whether you get coverage, what it costs, and, depending on the policy, whether a claim is paid. This post walks through the kinds of controls the questionnaires tend to ask about, what they mean in practice, and how your business software fits in.</p>
+<p>This is general information, not insurance or legal advice. Every carrier's application and policy is different. Read your own policy, and talk to your agent or broker about what your answers commit you to.</p>
+<h2>Why the questions look the way they do</h2>
+<p>Insurers are asking, in effect, how likely you are to have a costly incident and how bad it would be. The controls they focus on are mostly the same ones that free government guidance recommends to small businesses.</p>
+<p>Two resources are worth having open while you fill out the form:</p>
+<ul><li><strong><a href="https://www.cisa.gov/sites/default/files/publications/19_1106_cisa_CISA_Cyber_Essentials_S508C_0.pdf">CISA's Cyber Essentials</a></strong>, a guide written for organization leaders, organized around six elements: yourself as the leader, your digital workplace, your staff, your data, your systems, and your actions under stress.</li><li><strong><a href="https://www.ftc.gov/business-guidance/small-businesses/cybersecurity">The FTC's Cybersecurity for Small Business</a></strong> pages, which cover basics, secure remote access, email authentication, vendor security, common attacks, and cyber insurance itself.</li></ul>
+<p>If your answers line up with what those resources recommend, you are usually in good shape for the questionnaire too.</p>
+<h2>The controls that tend to come up</h2>
+<p>Applications vary, but the questions usually cluster around a handful of areas.</p>
+<h3>Multi-factor authentication on email and remote access</h3>
+<p>Expect questions about whether MFA is required for email, for remote access to your network or systems, and for administrator accounts. CISA's guidance is to "require multi-factor authentication (MFA) for accessing your systems whenever possible."</p>
+<p>For your software, that means asking: does our business app support MFA, is it turned on for everyone or just available, and does it cover the admin accounts? Also check the accounts around the app: the hosting provider, the code repository, the domain registrar, and the payment processor. An app with MFA on its login screen but none on the cloud account it runs on has a gap.</p>
+<h3>Backups that an attacker cannot reach</h3>
+<p>Questions here usually ask whether backups exist, how often they run, whether they are kept separate from your main systems, and whether you have tested restoring them. The concern is ransomware, which often tries to encrypt or delete backups along with everything else.</p>
+<p>CISA's guidance describes backups that run automatically and continuously, protected with "physical security, encryption and offline copies." Many cloud services also offer immutable backups, which cannot be changed or deleted for a set period, even by an administrator.</p>
+<p>For your software, find out where the database backups go, whether they are in the same account as the live system, and when someone last restored one to check it works.</p>
+<h3>Endpoint protection</h3>
+<p>This means security software on the computers and devices your staff use. CISA lists malware protection among its recommendations. The questionnaire may ask whether it is installed on all devices and whether someone monitors its alerts.</p>
+<h3>Patching</h3>
+<p>Expect a question about how quickly you apply security updates. CISA's guidance is to "enable automatic updates whenever possible" and to "test and deploy patches quickly."</p>
+<p>For custom software, patching also covers the code's own building blocks: the frameworks and libraries it depends on. Ask your developer how those are kept current and how quickly a critical security fix would be applied. A <a href="/blog/why-your-software-needs-a-staging-environment/">staging environment</a> makes this faster, because updates can be tested before they go live.</p>
+<h3>Payment verification procedures</h3>
+<p>Many applications ask whether you verify requests to change vendor bank details or send wire transfers, for example by calling back a known phone number. The FTC's small-business guidance covers business email imposters, where criminals pose as a vendor or executive to redirect payments.</p>
+<p>Your software can enforce this: holds on bank-detail changes, approvals for large payments, and alerts when payee details change. We covered those controls in <a href="/blog/payment-fraud-controls-in-business-software/">stopping fake invoices and payment-change fraud</a>.</p>
+<h3>Incident response planning</h3>
+<p>Some applications ask whether you have a written plan. CISA's Cyber Essentials calls for an incident response and disaster recovery plan that outlines roles and responsibilities, and says to test it often. If you do not have one, we laid out <a href="/blog/incident-response-plan-small-business/">a one-page incident response plan</a> that can be written in an afternoon.</p>
+<h2>Answer accurately, not optimistically</h2>
+<p>The most important advice about the questionnaire is to answer what is true today, not what you intend to do or what you think is probably set up.</p>
+<p>If you are not sure whether MFA is enforced on every email account, check before you answer. If backups exist but have never been tested, say so, or test them first. An application is a statement you are making to your insurer, and your agent can explain how your particular policy treats it.</p>
+<p>A practical approach is to send the questionnaire to whoever runs your systems, including your software studio or IT provider, and ask them to confirm or correct each answer in writing. That also tends to surface gaps worth fixing before renewal.</p>
+<h2>Know what your policy covers</h2>
+<p>The FTC's cyber insurance guidance suggests understanding the details, including whether a policy covers defense in a lawsuit or regulatory investigation (look for "duty to defend" wording), whether it covers cyber extortion, and whether the carrier offers a breach hotline available at all times, every day of the year. It also explains the difference between first-party coverage, for your own losses, and third-party coverage, for claims made against you. Read those sections before you need them.</p>
+<h2>A short pre-renewal checklist</h2>
+<ol><li>Confirm MFA is enforced on email, remote access, admin accounts, and the accounts your software runs on.</li><li>Find out where backups are stored, whether a copy is offline or immutable, and when a restore was last tested.</li><li>Confirm endpoint protection is on every work device.</li><li>Ask your developer how quickly security updates are applied to your app and its dependencies.</li><li>Write down your payment-change verification procedure.</li><li>Have your plan for incidents on paper.</li><li>Have whoever runs your systems review the questionnaire before you sign it.</li></ol>
+<p>If you are filling out a renewal and are not sure how your business software would answer some of these questions, <a href="mailto:hello@xsatorilabs.net">send us the list</a> and we will help you find out what is true and fix what is not.</p></article>
+<div class="tags"><span class="tag">Security</span><span class="tag">Insurance</span><span class="tag">Small Business</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
