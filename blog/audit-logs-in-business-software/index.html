@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Audit logs: why your software should record who changed what — Xsatori Labs</title>
+<meta name="description" content="What an audit trail in business software should capture, how long to keep it, how to protect it from editing, and how it helps with disputes, fraud, and audits." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/audit-logs-in-business-software/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Audit logs: why your software should record who changed what — Xsatori Labs" />
+<meta property="og:description" content="What an audit trail in business software should capture, how long to keep it, how to protect it from editing, and how it helps with disputes, fraud, and audits." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/audit-logs-in-business-software/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="Audit logs: why your software should record who changed what — Xsatori Labs" />
+<meta name="twitter:description" content="What an audit trail in business software should capture, how long to keep it, how to protect it from editing, and how it helps with disputes, fraud, and audits." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Audit logs: why your software should record who changed what", "description": "What an audit trail in business software should capture, how long to keep it, how to protect it from editing, and how it helps with disputes, fraud, and audits.", "datePublished": "2026-12-29", "dateModified": "2026-12-29", "url": "https://xsatorilabs.net/blog/audit-logs-in-business-software/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/audit-logs-in-business-software/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Architecture, Security, Internal Tools", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "Audit logs: why your software should record who changed what", "item": "https://xsatorilabs.net/blog/audit-logs-in-business-software/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Architecture</span>
+  <h1>Audit logs: why your software should record who changed what</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-29">December 29, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>Sooner or later, every business has a moment where someone asks a simple question the software cannot answer. Who changed this customer's bank details? When was this invoice discounted, and by whom? Was this order cancelled by the customer or by one of our staff? Why does this record say something different from what it said last week?</p>
+<p>If your software keeps a proper audit log, those questions take a minute. If it does not, they take a day of guessing, and sometimes they never get answered at all.</p>
+<p>An audit log is a record of important actions in your system: who did what, to which record, and when. It is one of the least glamorous features in business software and one of the most useful.</p>
+<h2>Two kinds of logs</h2>
+<p>It helps to separate two things that both get called logs.</p>
+<p><strong>Technical logs</strong> record what the system itself is doing: errors, requests, performance, server events. Developers use them to find and fix problems.</p>
+<p><strong>Audit logs</strong> record what people do in the system: logins, changes to records, approvals, exports, deletions, permission changes. Owners, managers, and auditors use them to understand what happened.</p>
+<p>Both matter. This post is about the second kind, because it is the one most often missing from custom business software.</p>
+<h2>What an audit entry should capture</h2>
+<p>The federal government's main catalog of security controls, <a href="https://csrc.nist.gov/pubs/sp/800/53/r5/upd1/final">NIST SP 800-53</a>, has an entire family of controls for this, called Audit and Accountability (AU). Its control on the content of audit records, AU-3, says records should establish the type of event, when and where it occurred, its source, its outcome, and the identity of anyone associated with it. You do not need to follow a federal standard to run a small business, but it is a good checklist.</p>
+<p>In plain terms, every audit entry in business software should answer:</p>
+<ul><li><strong>Who.</strong> The user account that took the action, or the automated process if no person was involved.</li><li><strong>What.</strong> The action: created, edited, deleted, approved, exported, logged in, changed permissions.</li><li><strong>Which record.</strong> The specific invoice, customer, order, or employee affected.</li><li><strong>When.</strong> An accurate timestamp. NIST's control on time stamps, AU-8, calls for using system clocks and recording time in Coordinated Universal Time or with a fixed offset, so entries from different systems line up.</li><li><strong>Before and after.</strong> For edits, the old value and the new value. "Payment terms changed" is useful. "Payment terms changed from Net 30 to Net 90" is far more useful.</li><li><strong>From where.</strong> The device, browser, or IP address, when that is relevant.</li></ul>
+<h2>Which actions to log</h2>
+<p>Not every click needs an entry. Focus on the actions that matter if something goes wrong:</p>
+<ul><li>Logins, failed logins, and password or MFA changes</li><li>Changes to bank details, payment information, and payees</li><li>Price changes, discounts, refunds, and credits</li><li>Approvals and rejections</li><li>Deletions of any kind</li><li>Changes to user roles and permissions</li><li>Bulk exports of customer or employee data</li><li>Changes to system settings</li></ul>
+<p>The permissions side of this connects closely to who is allowed to do what in the first place, which we covered in <a href="/blog/role-based-permissions-in-business-software/">designing roles and permissions in business software</a>.</p>
+<h2>Protect the log from editing</h2>
+<p>An audit log that anyone can change is not worth much. NIST's control AU-9 calls for protecting audit information and logging tools from unauthorized access, modification, and deletion. In practice:</p>
+<ul><li><strong>Nobody edits audit entries,</strong> including administrators. The software should only ever add entries, never change or remove them.</li><li><strong>Store the log separately</strong> from the records it describes, with tighter access, so someone who can change an invoice cannot also erase the record that they did.</li><li><strong>Restrict who can read it.</strong> Audit logs can contain sensitive details. Give access to the people who need it.</li><li><strong>Watch for gaps.</strong> If logging stops, someone should find out.</li></ul>
+<p>NIST's <a href="https://csrc.nist.gov/pubs/sp/800/92/final">Guide to Computer Security Log Management, SP 800-92</a>, makes the same point more broadly: logging works best as an organization-wide process, with a deliberate plan for how logs are generated, stored, protected, reviewed, and eventually disposed of, rather than whatever each system happens to do by default.</p>
+<h2>How long to keep it</h2>
+<p>There is no single answer. NIST's control on retention, AU-11, simply says to keep audit records for a period the organization defines, which is the honest answer: it depends on your industry, your contracts, and the laws that apply to your records.</p>
+<p>When deciding, consider:</p>
+<ul><li>How long after a transaction a dispute or claim could realistically arise</li><li>Any record-keeping requirements in your industry or in customer contracts</li><li>What your accountant, attorney, or auditor recommends</li><li>Storage cost, which for text-based logs is usually small</li></ul>
+<p>Older entries can be moved to cheaper archive storage rather than deleted. Write the policy down so it is a decision, not an accident. Confirm the right period for your business with your attorney or accountant.</p>
+<h2>How audit logs pay for themselves</h2>
+<p><strong>Disputes.</strong> When a customer says they never agreed to a change, or a staff member says they never approved a refund, the log settles it. It also helps with payment disputes, where you need to show what a customer did and when.</p>
+<p><strong>Fraud.</strong> Payment-change scams and internal fraud both leave traces in a good log. Alerts on certain entries, like a payee's bank account changing, can catch problems before money moves.</p>
+<p><strong>Security incidents.</strong> After an incident, the first question is what the attacker touched. Without logs, the answer is often unknowable, which can make notification decisions much harder. Our <a href="/blog/incident-response-plan-small-business/">one-page incident response plan</a> relies on having them.</p>
+<p><strong>Audits and customer reviews.</strong> Auditors, larger customers, and compliance reviews routinely ask how you track changes to important data. A working audit log makes that a short conversation.</p>
+<h2>Questions to ask about your software</h2>
+<ol><li>Does our system record who changed what, with before and after values?</li><li>Which actions are logged, and which are not?</li><li>Can anyone, including an administrator, edit or delete log entries?</li><li>Who can view the log?</li><li>How long are entries kept, and who decided that?</li><li>Can we search the log quickly by user, record, or date?</li></ol>
+<p>Audit logging is far easier to design in from the start than to add later. If your current system cannot tell you who changed a record, or you are planning a new one, <a href="mailto:hello@xsatorilabs.net">tell us what you need to track</a> and we will help you build it in properly.</p></article>
+<div class="tags"><span class="tag">Architecture</span><span class="tag">Security</span><span class="tag">Internal Tools</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
