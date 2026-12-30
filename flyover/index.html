@@ -1,5 +1,9 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="en" href="https://xsatorilabs.net/flyover/">
+<link rel="alternate" hreflang="es" href="https://xsatorilabs.net/es/flyover/">
+<link rel="alternate" hreflang="x-default" href="https://xsatorilabs.net/flyover/">
+<link rel="canonical" href="https://xsatorilabs.net/flyover/">
 <title>Xsatori Labs · Downtown Phoenix 3D flyover</title>
 <script>window.MAPS_KEY="AIzaSyAZfC0XX-49P-eIKSSAdkyClhULEO3Kv_8";</script>
 <script src="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Cesium.js"></script>
@@ -31,8 +35,10 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,system-ui,sans-
 #ov-end .u{margin-top:2.4vh;background:#7c5cff;border-radius:999px;padding:.6em 1.3em;font-weight:700;font-size:clamp(18px,2.8vh,32px)}
 #promo{position:absolute;top:1.6vh;right:2vh;z-index:21;color:#fff;font-size:clamp(11px,1.5vh,15px);background:rgba(0,0,0,.45);padding:.35em .8em;border-radius:6px;letter-spacing:.04em}
 #replay{position:absolute;bottom:60px;right:16px;z-index:21;display:none;background:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 14px Inter;cursor:pointer}
+#lsw{position:absolute;top:1.6vh;left:2vh;z-index:21;display:flex;gap:2px;background:rgba(0,0,0,.45);border-radius:999px;padding:3px;font:700 12px Inter,system-ui,sans-serif}#lsw a{color:#ddd;text-decoration:none;padding:4px 9px;border-radius:999px}#lsw a.on{background:#7c5cff;color:#fff}#promo{max-width:calc(100% - 140px);text-align:right}
 </style></head><body>
 <div id="sky"></div><div id="c"></div>
+<nav id="lsw" aria-label="Language / Idioma"><a href="/flyover/" hreflang="en" lang="en" class="on" aria-current="true">EN</a><a href="/es/flyover/" hreflang="es" lang="es">ES</a></nav>
 <div id="promo">For promotional purposes only</div>
 <div class="ov" id="ov-title"><div class="k">Downtown Phoenix</div><div class="t">Xsatori Labs</div></div>
 <div class="ov" id="ov-bldg"><div class="t">One Renaissance Square</div><div class="s">2 N Central Ave · Downtown Phoenix</div></div>
