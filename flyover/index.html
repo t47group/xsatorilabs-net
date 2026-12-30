@@ -85,7 +85,7 @@ window.ready=(async()=>{
  if(MODE==='record')ts.maximumScreenSpaceError=12;
  v.scene.primitives.add(ts);
  setCam(0);overlays(0);
- if(MODE==='live'){await new Promise(r=>{const f=()=>{if(ts.tilesLoaded)r();else setTimeout(f,150)};f()});document.getElementById('loading').remove();
+ if(MODE==='live'){ts.maximumScreenSpaceError=20;await new Promise(r=>{const t0=performance.now();const f=()=>{if(ts.tilesLoaded||performance.now()-t0>3000)r();else setTimeout(f,150)};f()});document.getElementById('loading').remove();
   const go=()=>{if(t0===null)play()};
   if('IntersectionObserver' in window){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.4}).observe(document.body)}else go();}
  return true})();
