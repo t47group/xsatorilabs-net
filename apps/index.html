@@ -5,6 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Our Apps on the App Store and Google Play | Xsatori Labs</title>
 <meta name="description" content="See every app built and published by Xsatori Labs LLC, with direct download links for iPhone (App Store) and Android (Google Play)." />
+<link rel="alternate" hreflang="en" href="https://xsatorilabs.net/apps/" />
+<link rel="alternate" hreflang="es" href="https://xsatorilabs.net/es/apps/" />
+<link rel="alternate" hreflang="x-default" href="https://xsatorilabs.net/apps/" />
 <link rel="canonical" href="https://xsatorilabs.net/apps/" />
 <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
@@ -175,6 +178,11 @@
   .dev .di{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.06);border:1px solid var(--line);flex:none}
   .dev h3{font-size:17px;font-weight:800}
   .dev p{color:var(--muted);font-size:13.8px}
+  .lang-sw{display:inline-flex;gap:2px;border:1px solid var(--line);border-radius:999px;padding:3px;font-size:12px;font-weight:700}
+  .lang-sw a{padding:4px 9px;border-radius:999px;color:var(--muted)}
+  .lang-sw.m{display:none}
+  @media(max-width:640px){.lang-sw.m{display:inline-flex}}
+  .lang-sw a.on{background:var(--a1);color:#fff}
 </style>
 </head>
 <body>
@@ -184,6 +192,7 @@
       <div class="logo">X</div>
       <div>Xsatori Labs <br><small>Software Studio</small></div>
     </a>
+    <span class="lang-sw m" role="group" aria-label="Language / Idioma"><a href="/apps/" hreflang="en" lang="en" class="on" aria-current="true">EN</a><a href="/es/apps/" hreflang="es" lang="es">ES</a></span>
     <nav class="links">
       <a href="/#products">Products</a>
       <a href="/apps/">Apps</a>
@@ -191,6 +200,7 @@
       <a href="/partners/">Venture Partnerships</a>
       <a href="/#contact">Contact</a>
       <a href="/blog/">Insights</a>
+      <span class="lang-sw" role="group" aria-label="Language / Idioma"><a href="/apps/" hreflang="en" lang="en" class="on" aria-current="true">EN</a><a href="/es/apps/" hreflang="es" lang="es">ES</a></span>
       <a class="btn" href="/#contact">Start a Project</a>
     </nav>
   </div>
