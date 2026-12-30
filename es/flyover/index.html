@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="alternate" hreflang="en" href="https://xsatorilabs.net/flyover/">
+<link rel="alternate" hreflang="es" href="https://xsatorilabs.net/es/flyover/">
+<link rel="alternate" hreflang="x-default" href="https://xsatorilabs.net/flyover/">
+<link rel="canonical" href="https://xsatorilabs.net/es/flyover/">
+<title>Xsatori Labs · Vuelo 3D del centro de Phoenix</title>
+<script>window.MAPS_KEY="AIzaSyAZfC0XX-49P-eIKSSAdkyClhULEO3Kv_8";</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Cesium.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,system-ui,sans-serif;background:#0b0d12}
+#sky{position:absolute;inset:0;background:linear-gradient(#6e8fbf 0%,#e9b98a 46%,#f2c99c 60%,#d9a57c 100%)}
+#c{position:absolute;inset:0}
+.cesium-viewer-bottom{z-index:20}
+.ov{position:absolute;left:0;right:0;z-index:10;pointer-events:none;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.55);opacity:0;transition:none}
+#ov-title{top:9%;text-align:center}
+#ov-title .k{font-size:clamp(14px,2.2vh,22px);letter-spacing:.32em;text-transform:uppercase;font-weight:700;opacity:.9}
+#ov-title .t{font-size:clamp(40px,7vh,84px);font-weight:800;letter-spacing:-.02em;margin-top:.2em}
+#ov-bldg{top:9%;text-align:center}
+#ov-bldg .t{font-size:clamp(26px,4.2vh,48px);font-weight:800}
+#ov-bldg .s{font-size:clamp(15px,2.2vh,24px);opacity:.9;margin-top:.3em}
+#ov-floor{top:0;left:0;right:0;bottom:0}#ov-floor .pill{position:absolute}#fdot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#7c5cff;box-shadow:0 0 0 6px rgba(124,92,255,.35),0 0 18px rgba(124,92,255,.8)}#ov-floor .pill i{display:none}
+#ov-floor .pill{display:inline-flex;align-items:center;gap:.6em;background:rgba(255,255,255,.95);color:#111;text-shadow:none;border-radius:999px;padding:.55em 1.1em;font-weight:700;font-size:clamp(16px,2.4vh,26px);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#ov-floor .pill{white-space:nowrap;line-height:1.15}#ov-floor .pill small{display:block;font-weight:500;font-size:.72em;color:#555}#ov-floor .pill i{flex:0 0 auto;width:.8em;height:.8em;border-radius:50%;background:#7c5cff;box-shadow:0 0 0 .35em rgba(124,92,255,.35)}
+#ov-svc{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1.4vh;background:linear-gradient(rgba(10,10,20,.15),rgba(10,10,20,.72))}
+#ov-svc .h{font-size:clamp(22px,3.4vh,40px);font-weight:800;margin-bottom:1vh;text-align:center;padding:0 6%}
+.card{background:rgba(255,255,255,.96);color:#111;text-shadow:none;border-radius:20px;padding:2vh 3vh;width:min(78%,560px);display:flex;gap:2vh;align-items:center;box-shadow:0 16px 40px rgba(0,0,0,.3);font-size:clamp(16px,2.3vh,26px);font-weight:700;opacity:0;transform:translateY(20px)}
+.card span{font-size:1.5em}
+.card small{display:block;font-weight:500;font-size:.68em;color:#555;margin-top:.15em}
+#ov-end{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgba(10,10,20,.78)}
+#ov-end .t{font-size:clamp(40px,6.5vh,80px);font-weight:800;letter-spacing:-.02em}
+#ov-end .s{font-size:clamp(17px,2.6vh,30px);opacity:.92;margin-top:.6em}
+#ov-end .u{margin-top:2.4vh;background:#7c5cff;border-radius:999px;padding:.6em 1.3em;font-weight:700;font-size:clamp(18px,2.8vh,32px)}
+#promo{position:absolute;top:1.6vh;right:2vh;z-index:21;color:#fff;font-size:clamp(11px,1.5vh,15px);background:rgba(0,0,0,.45);padding:.35em .8em;border-radius:6px;letter-spacing:.04em}
+#replay{position:absolute;bottom:60px;right:16px;z-index:21;display:none;background:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 14px Inter;cursor:pointer}
+#lsw{position:absolute;top:1.6vh;left:2vh;z-index:21;display:flex;gap:2px;background:rgba(0,0,0,.45);border-radius:999px;padding:3px;font:700 12px Inter,system-ui,sans-serif}#lsw a{color:#ddd;text-decoration:none;padding:4px 9px;border-radius:999px}#lsw a.on{background:#7c5cff;color:#fff}#promo{max-width:calc(100% - 140px);text-align:right}
+</style></head><body>
+<div id="sky"></div><div id="c"></div>
+<nav id="lsw" aria-label="Language / Idioma"><a href="/flyover/" hreflang="en" lang="en">EN</a><a href="/es/flyover/" hreflang="es" lang="es" class="on" aria-current="true">ES</a></nav>
+<div id="promo">For promotional purposes only · Solo con fines promocionales</div>
+<div class="ov" id="ov-title"><div class="k">Centro de Phoenix</div><div class="t">Xsatori Labs</div></div>
+<div class="ov" id="ov-bldg"><div class="t">One Renaissance Square</div><div class="s">2 N Central Ave · Centro de Phoenix</div></div>
+<div class="ov" id="ov-floor"><div id="fdot"></div><div class="pill"><i></i><div><b>Piso 18 · Suite 1805</b><small>Xsatori Labs</small></div></div></div>
+<div class="ov" id="ov-svc"><div class="h">Hecho aquí, para negocios de Phoenix</div>
+ <div class="card" data-i="0"><span>🌐</span><div>Sitios web y pedidos en línea<small>Seguros, para celular, hechos para vender</small></div></div>
+ <div class="card" data-i="1"><span>📱</span><div>Apps para iOS y Android<small>De la idea a la App Store</small></div></div>
+ <div class="card" data-i="2"><span>🤖</span><div>Recepcionistas con IA<small>Contestan y agendan 24/7</small></div></div>
+ <div class="card" data-i="3"><span>🛰️</span><div>Vuelos 3D como este<small>Tu edificio en tu página web</small></div></div>
+</div>
+<div class="ov" id="ov-end"><div class="t">Xsatori Labs</div><div class="s">Tu estudio de tecnología local · Centro de Phoenix</div><div class="u">xsatorilabs.net/es · Oficina 602-899-4006</div></div>
+<div id="loading" style="position:absolute;inset:0;z-index:30;display:grid;place-items:center;color:#fff;font:600 16px Inter;background:rgba(11,13,18,.55)">Cargando el centro de Phoenix en 3D…</div>
+<button id="replay" onclick="play()">↻ Repetir vuelo</button>
+<script>
+const Q=new URLSearchParams(location.search);
+const KEY=window.MAPS_KEY;
+const MODE=Q.get('mode')||'live';
+const DUR=17;
+Cesium.GoogleMaps.defaultApiKey=KEY;
+// Keyframes: [t, lng, lat, height(m, ellipsoid), heading(deg), pitch(deg)]. Tower: One Renaissance Square, ground ~301 m, 18th floor ~377 m.
+const K=[
+ [0,  -112.0560,33.4400,1150, -61,-22],
+ [2.4,-112.0625,33.4428, 900, -60,-23],
+ [4.6,-112.0688,33.4460, 640, -62,-24],
+ [6.1,-112.0716,33.4478, 500, -72,-22],
+ [7.4,-112.0722,33.44840,470, -86,-21],
+ [9.0,-112.07296,33.44852,424, -90,-15],
+ [17, -112.07312,33.44852,418, -90,-14]
+];
+function cr(p0,p1,p2,p3,u){const u2=u*u,u3=u2*u;return 0.5*((2*p1)+(-p0+p2)*u+(2*p0-5*p1+4*p2-p3)*u2+(-p0+3*p1-3*p2+p3)*u3)}
+function pose(t){t=Math.max(0,Math.min(DUR,t));let i=0;while(i<K.length-2&&t>K[i+1][0])i++;
+ const a=K[Math.max(0,i-1)],b=K[i],c=K[i+1],d=K[Math.min(K.length-1,i+2)];
+ let u=(t-b[0])/(c[0]-b[0]);u=u*u*(3-2*u)*0.35+u*0.65; // gentle ease
+ return [1,2,3,4,5].map(j=>cr(a[j],b[j],c[j],d[j],u))}
+function vis(id,t,a,b,f=0.6){const e=document.getElementById(id);let o=0;if(t>=a&&t<=b)o=Math.min(1,(t-a)/f,(b-t)/f);e.style.opacity=Math.max(0,o)}
+const FLOOR=Cesium.Cartesian3.fromDegrees(-112.07398,33.44852,377);
+function pinFloor(){const e=document.getElementById('ov-floor');const w=Cesium.SceneTransforms.worldToWindowCoordinates?Cesium.SceneTransforms.worldToWindowCoordinates(v.scene,FLOOR):Cesium.SceneTransforms.wgs84ToWindowCoordinates(v.scene,FLOOR);if(w){const d=document.getElementById('fdot'),pl=e.querySelector('.pill');d.style.left=w.x+'px';d.style.top=w.y+'px';const W=innerWidth,pw=pl.offsetWidth,ph=pl.offsetHeight;pl.style.left=Math.max(12,Math.min(W-pw-12,w.x-pw/2))+'px';pl.style.top=(w.y-ph-22)+'px'}}
+function overlays(t){if(v)pinFloor();
+ vis('ov-title',t,0.25,2.7,.45);vis('ov-bldg',t,3.4,6.4,.45);vis('ov-floor',t,7.9,10.8,.4);vis('ov-svc',t,10.6,14.6,0.45);vis('ov-end',t,14.4,DUR+1,0.45);
+ document.querySelectorAll('.card').forEach(c=>{const s=10.9+0.45*(+c.dataset.i);const o=Math.max(0,Math.min(1,(t-s)/0.45));c.style.opacity=o;c.style.transform=`translateY(${(1-o)*20}px)`});
+}
+let v,ts;
+function setCam(t){const p=pose(t);v.camera.setView({destination:Cesium.Cartesian3.fromDegrees(p[0],p[1],p[2]),orientation:{heading:Cesium.Math.toRadians(p[3]),pitch:Cesium.Math.toRadians(p[4]),roll:0}})}
+window.ready=(async()=>{
+ v=new Cesium.Viewer('c',{baseLayer:false,globe:false,timeline:false,animation:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,skyBox:false,skyAtmosphere:false,
+   contextOptions:{webgl:{alpha:true,preserveDrawingBuffer:MODE==='record'}},requestRenderMode:MODE==='record'});
+ v.scene.backgroundColor=Cesium.Color.TRANSPARENT;
+ if(v.scene.sun)v.scene.sun.show=false; if(v.scene.moon)v.scene.moon.show=false;
+ ts=await Cesium.createGooglePhotorealistic3DTileset();
+ if(MODE==='record')ts.maximumScreenSpaceError=12;
+ v.scene.primitives.add(ts);
+ setCam(0);overlays(0);
+ if(MODE==='live'){ts.maximumScreenSpaceError=20;await new Promise(r=>{const t0=performance.now();const f=()=>{if(ts.tilesLoaded||performance.now()-t0>3000)r();else setTimeout(f,150)};f()});document.getElementById('loading').remove();
+  const go=()=>{if(t0===null)play()};
+  if('IntersectionObserver' in window){new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){go();o.disconnect()}},{threshold:.4}).observe(document.body)}else go();}
+ return true})();
+let t0=null;
+function play(){document.getElementById('replay').style.display='none';t0=performance.now();requestAnimationFrame(tick)}
+function tick(now){const t=(now-t0)/1000;setCam(t);overlays(t);if(t<DUR)requestAnimationFrame(tick);else document.getElementById('replay').style.display='block'}
+// record mode: deterministic frame stepping
+window.frame=(t)=>new Promise(r=>{setCam(t);overlays(t);let n=0;const f=()=>{v.scene.requestRender();v.scene.render();if(ts.tilesLoaded){if(++n>2)return r(true)}else n=0;setTimeout(f,60)};f()});
+</script></body></html>
