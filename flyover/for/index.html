@@ -44,12 +44,12 @@ html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,system-ui,sans-
 <script>
 // [lng, lat, ground (m, ellipsoid), target height above ground, final range, start heading]
 const B={
- 'sugar-sugar':{n:'Sugar Sugar Cake Studio',a:'387 N 2nd Ave · Phoenix',p:[-112.0760012,33.4545532,300,8,230,200],s:'A flyover like this, plus a fresh, mobile-friendly site with online ordering, built by your neighbors on Central.'},
- 'pena-law':{n:'Pena Law Firm, PLLC',a:'420 W Roosevelt St · Phoenix',p:[-112.0799248,33.4589922,301,8,230,200],s:'A flyover like this, plus a secure, mobile-friendly site for the firm, built a few blocks away on Central.'},
- 'buse-printing':{n:'Buse Printing & Packaging',a:'1616 E Harvard St · Phoenix',p:[-112.0466492,33.4741741,302,8,280,200],s:'A flyover like this, plus a secure, mobile-friendly site that shows off everything you print in-house.'},
- 'garfield-galleria':{n:'Garfield Galleria',a:'316 W McDowell Rd · Phoenix',p:[-112.0788987,33.4660213,302,8,230,200],s:'A flyover like this, plus a mobile-friendly site that fills your studios and pulls in the First Friday crowd.'},
- 'ferragut-law':{n:'Ferragut Law',a:'201 E Washington St, Suite 500 · Phoenix',p:[-112.0706451,33.4480163,300,55,540,200],s:'A flyover like this, plus a fresh site for the firm, built two blocks away at 2 N Central.'},
- 'cunningham-law':{n:'The Cunningham Law Firm',a:'330 N 2nd Ave · Phoenix',p:[-112.0767464,33.4524159,300,8,230,200],s:'A flyover like this, plus a fresh, mobile-friendly site for the firm, built a few blocks away on Central.'}
+ 'sugar-sugar':{n:'Sugar Sugar Cake Studio',a:'387 N 2nd Ave · Phoenix',p:[-112.0760012,33.4545532,300,8,260,200],s:'A flyover like this, plus a fresh, mobile-friendly site with online ordering, built by your neighbors on Central.'},
+ 'pena-law':{n:'Pena Law Firm, PLLC',a:'420 W Roosevelt St · Phoenix',p:[-112.0799248,33.4589922,301,8,260,200],s:'A flyover like this, plus a secure, mobile-friendly site for the firm, built a few blocks away on Central.'},
+ 'buse-printing':{n:'Buse Printing & Packaging',a:'1616 E Harvard St · Phoenix',p:[-112.0466492,33.4741741,302,8,300,200],s:'A flyover like this, plus a secure, mobile-friendly site that shows off everything you print in-house.'},
+ 'garfield-galleria':{n:'Garfield Galleria',a:'316 W McDowell Rd · Phoenix',p:[-112.0788987,33.4660213,302,8,260,200],s:'A flyover like this, plus a mobile-friendly site that fills your studios and pulls in the First Friday crowd.'},
+ 'ferragut-law':{n:'Ferragut Law',a:'201 E Washington St, Suite 500 · Phoenix',p:[-112.0706451,33.4480163,300,55,560,200],s:'A flyover like this, plus a fresh site for the firm, built two blocks away at 2 N Central.'},
+ 'cunningham-law':{n:'The Cunningham Law Firm',a:'330 N 2nd Ave · Phoenix',p:[-112.0767464,33.4524159,300,8,260,200],s:'A flyover like this, plus a fresh, mobile-friendly site for the firm, built a few blocks away on Central.'}
 };
 const Q=new URLSearchParams(location.search);const KEY=Q.get('k')||window.MAPS_KEY;const MODE=Q.get('mode')||'live';
 const slug=(Q.get('b')||'').toLowerCase();const D=B[slug]||{n:'Downtown Phoenix',a:'Phoenix, Arizona',p:[-112.0740,33.4484,300,30,900,200],s:'A flyover like this on your homepage, built by a local studio in downtown Phoenix.'};
@@ -57,31 +57,38 @@ document.querySelector('#ov-title .k').textContent=B[slug]?'Made for '+D.n:'Down
 document.getElementById('pn').textContent=D.n;document.getElementById('pa').textContent=D.a;document.getElementById('es').textContent=D.s;
 document.getElementById('mail').href='mailto:hello@xsatorilabs.net?subject='+encodeURIComponent('Re: '+D.n+' flyover');
 document.title=D.n+' in 3D · Xsatori Labs';
-const [LNG,LAT,G,TH,RF,H0]=D.p;const DUR=16;
+const [LNG,LAT,G,TH,RF,H0]=D.p;const DUR=22;const TALL=TH>20;
 // keyframes: [t, heading, pitch, range]
-const K=[[0,H0-75,-46,4200],[6,H0-15,-28,RF*1.6],[14,H0+35,-23,RF],[DUR,H0+42,-23,RF*0.97]];
+const K=[[0,H0-60,-32,1600],[7,H0-15,-21,RF*2],[15,H0+25,TALL?-12:-17,RF],[DUR,H0+42,TALL?-12:-16,RF*0.94]];
 const sm=u=>u*u*(3-2*u);
 function pose(t){t=Math.max(0,Math.min(DUR,t));let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];const u=sm((t-a[0])/(b[0]-a[0]));
  return [a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u,Math.exp(Math.log(a[3])+(Math.log(b[3])-Math.log(a[3]))*u)]}
 let v,ts;const TGT=Cesium.Cartesian3.fromDegrees(LNG,LAT,G+TH);const PIN=Cesium.Cartesian3.fromDegrees(LNG,LAT,G+TH+(TH>20?25:18));
 function setCam(t){const [h,p,r]=pose(t);v.camera.lookAt(TGT,new Cesium.HeadingPitchRange(Cesium.Math.toRadians(h),Cesium.Math.toRadians(p),r));v.camera.lookAtTransform(Cesium.Matrix4.IDENTITY)}
 function vis(id,t,a,b,f=.5){const e=document.getElementById(id);let o=0;if(t>=a&&t<=b)o=Math.min(1,(t-a)/f,(b-t)/f);e.style.opacity=Math.max(0,o);return o}
-function overlays(t){vis('ov-title',t,0.3,3.4);
- if(vis('ov-pin',t,5.6,13.0,.4)>0&&v){const w=(Cesium.SceneTransforms.worldToWindowCoordinates||Cesium.SceneTransforms.wgs84ToWindowCoordinates)(v.scene,PIN);
+function overlays(t){vis('ov-title',t,0.3,3.8);
+ if(vis('ov-pin',t,6.5,17.6,.4)>0&&v){const w=(Cesium.SceneTransforms.worldToWindowCoordinates||Cesium.SceneTransforms.wgs84ToWindowCoordinates)(v.scene,PIN);
   if(w){const d=document.getElementById('dot'),pl=document.getElementById('pill');d.style.left=w.x+'px';d.style.top=w.y+'px';const W=innerWidth,pw=pl.offsetWidth,ph=pl.offsetHeight;pl.style.left=Math.max(12,Math.min(W-pw-12,w.x-pw/2))+'px';pl.style.top=Math.max(60,w.y-ph-22)+'px'}}
- vis('ov-end',t,12.8,DUR+99,.5)}
+ vis('ov-end',t,17.6,DUR+99,.6)}
 window.ready=(async()=>{
  v=new Cesium.Viewer('c',{baseLayer:false,globe:false,timeline:false,animation:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,skyBox:false,skyAtmosphere:false,
   contextOptions:{webgl:{alpha:true,preserveDrawingBuffer:MODE==='record'}},requestRenderMode:MODE==='record'});
  v.scene.backgroundColor=Cesium.Color.TRANSPARENT;if(v.scene.sun)v.scene.sun.show=false;if(v.scene.moon)v.scene.moon.show=false;
  Cesium.GoogleMaps.defaultApiKey=KEY;ts=await Cesium.createGooglePhotorealistic3DTileset();v.scene.primitives.add(ts);
+ const BL=Cesium.Color.fromCssColorString('#2f8bff');const BH=TALL?230:150,RR=TALL?45:26;
+ const beam=Cesium.Cartesian3.fromDegreesArrayHeights([LNG,LAT,G-2,LNG,LAT,G+BH]);
+ v.entities.add({polyline:{positions:new Cesium.CallbackProperty(()=>beam,false),width:24,arcType:Cesium.ArcType.NONE,material:new Cesium.PolylineGlowMaterialProperty({glowPower:0.22,taperPower:0.7,color:BL})}});
+ const ring=[];const mLat=111320,mLng=111320*Math.cos(LAT*Math.PI/180);for(let i=0;i<=64;i++){const a=i/64*2*Math.PI;ring.push(LNG+RR*Math.cos(a)/mLng,LAT+RR*Math.sin(a)/mLat,G+2)}
+ const ringP=Cesium.Cartesian3.fromDegreesArrayHeights(ring);
+ v.entities.add({polyline:{positions:new Cesium.CallbackProperty(()=>ringP,false),width:10,arcType:Cesium.ArcType.NONE,material:new Cesium.PolylineGlowMaterialProperty({glowPower:0.3,color:BL})}});
  setCam(0);overlays(0);
- if(MODE==='live'){ts.maximumScreenSpaceError=20;const wait=ms=>new Promise(r=>{const s=performance.now();const f=()=>{if((ts.tilesLoaded&&performance.now()-s>400)||performance.now()-s>ms)r();else setTimeout(f,150)};f()});
-  setCam(10);await wait(5000);setCam(3);await wait(2500);setCam(0);await wait(3000);document.getElementById('loading').remove();play()}
- else{ts.maximumScreenSpaceError=12;document.getElementById('loading').remove()}
+ if(MODE==='live'){ts.maximumScreenSpaceError=14;const L=document.getElementById('loading');L.textContent='Loading '+D.n+' in 3D…';
+  const wait=ms=>new Promise(r=>{const s=performance.now();let ok=0;const f=()=>{if(ts.tilesLoaded){if(++ok>2)return r()}else ok=0;if(performance.now()-s>ms)return r();setTimeout(f,200)};f()});
+  setCam(15);await wait(9000);setCam(7);await wait(5000);setCam(0);await wait(9000);L.remove();play()}
+ else{ts.maximumScreenSpaceError=10;document.getElementById('loading').remove()}
  return true})();
-let t0=null;
-function play(){document.getElementById('replay').style.display='none';t0=performance.now();requestAnimationFrame(tick)}
-function tick(now){const t=(now-t0)/1000;setCam(t);overlays(t);if(t<DUR)requestAnimationFrame(tick);else document.getElementById('replay').style.display='block'}
-window.frame=(t)=>new Promise(r=>{setCam(t);overlays(t);let n=0;const f=()=>{v.scene.requestRender();v.scene.render();if(ts.tilesLoaded){if(++n>2)return r(true)}else n=0;setTimeout(f,60)};f()});
+let T=0,last=null;
+function play(){document.getElementById('replay').style.display='none';T=0;last=null;requestAnimationFrame(tick)}
+function tick(now){if(last!==null){let dt=(now-last)/1000;dt=Math.min(dt,1/24);if(!ts.tilesLoaded&&T>0.2)dt*=0.35;T+=dt}last=now;setCam(T);overlays(T);if(T<DUR)requestAnimationFrame(tick);else document.getElementById('replay').style.display='block'}
+window.frame=(t)=>new Promise(r=>{setCam(t);overlays(t);let n=0;const f=()=>{v.scene.requestRender();v.render();if(ts.tilesLoaded){if(++n>2)return r(true)}else n=0;setTimeout(f,60)};f()});
 </script></body></html>
