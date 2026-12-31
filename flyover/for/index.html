@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Your building in 3D · Xsatori Labs</title>
+<script>window.MAPS_KEY="AIzaSyAZfC0XX-49P-eIKSSAdkyClhULEO3Kv_8";</script>
+<script src="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Cesium.js"></script>
+<link href="https://cdn.jsdelivr.net/npm/cesium@1.124.0/Build/Cesium/Widgets/widgets.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+html,body{margin:0;height:100%;overflow:hidden;font-family:Inter,system-ui,sans-serif;background:#0b0d12}
+#sky{position:absolute;inset:0;background:linear-gradient(#6e8fbf 0%,#e9b98a 46%,#f2c99c 60%,#d9a57c 100%)}
+#c{position:absolute;inset:0}
+.cesium-viewer-bottom{z-index:20}
+.ov{position:absolute;left:0;right:0;z-index:10;pointer-events:none;color:#fff;text-shadow:0 2px 18px rgba(0,0,0,.6);opacity:0}
+#ov-title{top:9%;text-align:center;padding:0 6%}
+#ov-title .k{font-size:clamp(13px,2vh,20px);letter-spacing:.28em;text-transform:uppercase;font-weight:700;opacity:.92}
+#ov-title .t{font-size:clamp(34px,6.4vh,78px);font-weight:800;letter-spacing:-.02em;margin-top:.2em;line-height:1.05}
+#ov-pin{top:0;bottom:0}
+#dot{position:absolute;width:16px;height:16px;margin:-8px 0 0 -8px;border-radius:50%;background:#7c5cff;box-shadow:0 0 0 6px rgba(124,92,255,.35),0 0 18px rgba(124,92,255,.85)}
+#pill{position:absolute;background:rgba(255,255,255,.96);color:#111;text-shadow:none;border-radius:16px;padding:.6em 1.1em;font-weight:800;font-size:clamp(16px,2.4vh,26px);box-shadow:0 10px 30px rgba(0,0,0,.35);white-space:nowrap;line-height:1.2;border-left:5px solid #7c5cff}
+#pill small{display:block;font-weight:500;font-size:.68em;color:#555}
+#ov-end{top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:rgba(10,10,22,.8);padding:0 7%}
+#ov-end .k{font-size:clamp(12px,1.8vh,18px);letter-spacing:.28em;text-transform:uppercase;font-weight:700;color:#b9a8ff}
+#ov-end .t{font-size:clamp(30px,5.4vh,64px);font-weight:800;letter-spacing:-.02em;margin-top:.3em;line-height:1.08}
+#ov-end .s{font-size:clamp(16px,2.3vh,26px);opacity:.9;margin-top:.7em;max-width:30em;line-height:1.45}
+#ov-end .b{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:3vh}
+#ov-end .b a{pointer-events:auto;text-decoration:none;color:#fff;border-radius:999px;padding:.7em 1.4em;font-weight:700;font-size:clamp(16px,2.3vh,24px);text-shadow:none}
+#ov-end .b a.p{background:#7c5cff}#ov-end .b a.o{border:2px solid rgba(255,255,255,.85)}
+#ov-end .a{margin-top:2.6vh;font-size:clamp(12px,1.6vh,16px);opacity:.7}
+#promo{position:absolute;top:1.6vh;right:2vh;z-index:21;color:#fff;font-size:clamp(11px,1.5vh,15px);background:rgba(0,0,0,.45);padding:.35em .8em;border-radius:6px}
+#replay{position:absolute;bottom:60px;right:16px;z-index:22;display:none;background:#fff;border:0;border-radius:999px;padding:10px 16px;font:600 14px Inter;cursor:pointer}
+#loading{position:absolute;inset:0;z-index:30;display:grid;place-items:center;color:#fff;font:600 16px Inter;background:rgba(11,13,18,.55)}
+</style></head><body>
+<div id="sky"></div><div id="c"></div>
+<div id="promo">For promotional purposes only</div>
+<div class="ov" id="ov-title"><div class="k"></div><div class="t">Your building, in 3D</div></div>
+<div class="ov" id="ov-pin"><div id="dot"></div><div id="pill"><span id="pn"></span><small id="pa"></small></div></div>
+<div class="ov" id="ov-end"><div class="k">Made for you by Xsatori Labs</div><div class="t">Imagine this on your homepage.</div>
+ <div class="s" id="es"></div>
+ <div class="b"><a class="p" id="mail" href="mailto:hello@xsatorilabs.net">Reply to Nino</a><a class="o" href="tel:+16028994006">Call 602-899-4006</a></div>
+ <div class="a">Xsatori Labs · 2 N Central Ave, Suite 1805, Phoenix · xsatorilabs.net</div></div>
+<div id="loading">Loading 3D Phoenix…</div>
+<button id="replay" onclick="play()">↻ Replay</button>
+<script>
+// [lng, lat, ground (m, ellipsoid), target height above ground, final range, start heading]
+const B={
+ 'sugar-sugar':{n:'Sugar Sugar Cake Studio',a:'387 N 2nd Ave · Phoenix',p:[-112.0760012,33.4545532,300,8,230,200],s:'A flyover like this, plus a fresh, mobile-friendly site with online ordering, built by your neighbors on Central.'},
+ 'pena-law':{n:'Pena Law Firm, PLLC',a:'420 W Roosevelt St · Phoenix',p:[-112.0799248,33.4589922,301,8,230,200],s:'A flyover like this, plus a secure, mobile-friendly site for the firm, built a few blocks away on Central.'},
+ 'buse-printing':{n:'Buse Printing & Packaging',a:'1616 E Harvard St · Phoenix',p:[-112.0466492,33.4741741,302,8,280,200],s:'A flyover like this, plus a secure, mobile-friendly site that shows off everything you print in-house.'},
+ 'garfield-galleria':{n:'Garfield Galleria',a:'316 W McDowell Rd · Phoenix',p:[-112.0788987,33.4660213,302,8,230,200],s:'A flyover like this, plus a mobile-friendly site that fills your studios and pulls in the First Friday crowd.'},
+ 'ferragut-law':{n:'Ferragut Law',a:'201 E Washington St, Suite 500 · Phoenix',p:[-112.0706451,33.4480163,300,55,540,200],s:'A flyover like this, plus a fresh site for the firm, built two blocks away at 2 N Central.'},
+ 'cunningham-law':{n:'The Cunningham Law Firm',a:'330 N 2nd Ave · Phoenix',p:[-112.0767464,33.4524159,300,8,230,200],s:'A flyover like this, plus a fresh, mobile-friendly site for the firm, built a few blocks away on Central.'}
+};
+const Q=new URLSearchParams(location.search);const KEY=Q.get('k')||window.MAPS_KEY;const MODE=Q.get('mode')||'live';
+const slug=(Q.get('b')||'').toLowerCase();const D=B[slug]||{n:'Downtown Phoenix',a:'Phoenix, Arizona',p:[-112.0740,33.4484,300,30,900,200],s:'A flyover like this on your homepage, built by a local studio in downtown Phoenix.'};
+document.querySelector('#ov-title .k').textContent=B[slug]?'Made for '+D.n:'Downtown Phoenix';
+document.getElementById('pn').textContent=D.n;document.getElementById('pa').textContent=D.a;document.getElementById('es').textContent=D.s;
+document.getElementById('mail').href='mailto:hello@xsatorilabs.net?subject='+encodeURIComponent('Re: '+D.n+' flyover');
+document.title=D.n+' in 3D · Xsatori Labs';
+const [LNG,LAT,G,TH,RF,H0]=D.p;const DUR=16;
+// keyframes: [t, heading, pitch, range]
+const K=[[0,H0-75,-46,4200],[6,H0-15,-28,RF*1.6],[14,H0+35,-23,RF],[DUR,H0+42,-23,RF*0.97]];
+const sm=u=>u*u*(3-2*u);
+function pose(t){t=Math.max(0,Math.min(DUR,t));let i=0;while(i<K.length-2&&t>K[i+1][0])i++;const a=K[i],b=K[i+1];const u=sm((t-a[0])/(b[0]-a[0]));
+ return [a[1]+(b[1]-a[1])*u,a[2]+(b[2]-a[2])*u,Math.exp(Math.log(a[3])+(Math.log(b[3])-Math.log(a[3]))*u)]}
+let v,ts;const TGT=Cesium.Cartesian3.fromDegrees(LNG,LAT,G+TH);const PIN=Cesium.Cartesian3.fromDegrees(LNG,LAT,G+TH+(TH>20?25:18));
+function setCam(t){const [h,p,r]=pose(t);v.camera.lookAt(TGT,new Cesium.HeadingPitchRange(Cesium.Math.toRadians(h),Cesium.Math.toRadians(p),r));v.camera.lookAtTransform(Cesium.Matrix4.IDENTITY)}
+function vis(id,t,a,b,f=.5){const e=document.getElementById(id);let o=0;if(t>=a&&t<=b)o=Math.min(1,(t-a)/f,(b-t)/f);e.style.opacity=Math.max(0,o);return o}
+function overlays(t){vis('ov-title',t,0.3,3.4);
+ if(vis('ov-pin',t,5.6,13.0,.4)>0&&v){const w=(Cesium.SceneTransforms.worldToWindowCoordinates||Cesium.SceneTransforms.wgs84ToWindowCoordinates)(v.scene,PIN);
+  if(w){const d=document.getElementById('dot'),pl=document.getElementById('pill');d.style.left=w.x+'px';d.style.top=w.y+'px';const W=innerWidth,pw=pl.offsetWidth,ph=pl.offsetHeight;pl.style.left=Math.max(12,Math.min(W-pw-12,w.x-pw/2))+'px';pl.style.top=Math.max(60,w.y-ph-22)+'px'}}
+ vis('ov-end',t,12.8,DUR+99,.5)}
+window.ready=(async()=>{
+ v=new Cesium.Viewer('c',{baseLayer:false,globe:false,timeline:false,animation:false,baseLayerPicker:false,geocoder:false,homeButton:false,sceneModePicker:false,navigationHelpButton:false,fullscreenButton:false,infoBox:false,selectionIndicator:false,skyBox:false,skyAtmosphere:false,
+  contextOptions:{webgl:{alpha:true,preserveDrawingBuffer:MODE==='record'}},requestRenderMode:MODE==='record'});
+ v.scene.backgroundColor=Cesium.Color.TRANSPARENT;if(v.scene.sun)v.scene.sun.show=false;if(v.scene.moon)v.scene.moon.show=false;
+ Cesium.GoogleMaps.defaultApiKey=KEY;ts=await Cesium.createGooglePhotorealistic3DTileset();v.scene.primitives.add(ts);
+ setCam(0);overlays(0);
+ if(MODE==='live'){ts.maximumScreenSpaceError=20;await new Promise(r=>{const s=performance.now();const f=()=>{if(ts.tilesLoaded||performance.now()-s>3500)r();else setTimeout(f,150)};f()});document.getElementById('loading').remove();play()}
+ else{ts.maximumScreenSpaceError=12;document.getElementById('loading').remove()}
+ return true})();
+let t0=null;
+function play(){document.getElementById('replay').style.display='none';t0=performance.now();requestAnimationFrame(tick)}
+function tick(now){const t=(now-t0)/1000;setCam(t);overlays(t);if(t<DUR)requestAnimationFrame(tick);else document.getElementById('replay').style.display='block'}
+window.frame=(t)=>new Promise(r=>{setCam(t);overlays(t);let n=0;const f=()=>{v.scene.requestRender();v.scene.render();if(ts.tilesLoaded){if(++n>2)return r(true)}else n=0;setTimeout(f,60)};f()});
+</script></body></html>
