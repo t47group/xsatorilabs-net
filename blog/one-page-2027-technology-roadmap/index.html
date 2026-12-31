@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Your 2027 technology roadmap on one page — Xsatori Labs</title>
+<meta name="description" content="Turn your year-end checklist and 2027 software budget into a one-page, quarter-by-quarter technology roadmap, ranked by impact and effort, with owners and reviews." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/one-page-2027-technology-roadmap/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Your 2027 technology roadmap on one page — Xsatori Labs" />
+<meta property="og:description" content="Turn your year-end checklist and 2027 software budget into a one-page, quarter-by-quarter technology roadmap, ranked by impact and effort, with owners and reviews." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/one-page-2027-technology-roadmap/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="Your 2027 technology roadmap on one page — Xsatori Labs" />
+<meta name="twitter:description" content="Turn your year-end checklist and 2027 software budget into a one-page, quarter-by-quarter technology roadmap, ranked by impact and effort, with owners and reviews." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Your 2027 technology roadmap on one page", "description": "Turn your year-end checklist and 2027 software budget into a one-page, quarter-by-quarter technology roadmap, ranked by impact and effort, with owners and reviews.", "datePublished": "2026-12-31", "dateModified": "2026-12-31", "url": "https://xsatorilabs.net/blog/one-page-2027-technology-roadmap/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/one-page-2027-technology-roadmap/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Planning, Product Strategy, Small Business", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "Your 2027 technology roadmap on one page", "item": "https://xsatorilabs.net/blog/one-page-2027-technology-roadmap/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Planning</span>
+  <h1>Your 2027 technology roadmap on one page</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2026-12-31">December 31, 2026</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>It is New Year's Eve. By now you may have worked through a year-end tech checklist, set a software budget, and collected a list of things the business wants to fix. What most businesses do not have is the piece that ties those together: a short plan that says what happens first, who is responsible, and when you will check on it.</p>
+<p>That is a technology roadmap. It does not need to be a slide deck or a forty-page document. For a small or mid-sized business, one page is better, because one page gets read.</p>
+<p>Here is how to build it in an hour or two.</p>
+<h2>Start with what you already have</h2>
+<p>You do not need to start from scratch. Pull together:</p>
+<ul><li><strong>Your year-end checklist.</strong> If you worked through our <a href="/blog/year-end-tech-housekeeping-checklist/">year-end tech housekeeping checklist</a>, you probably found a few things that need more than an afternoon: an old system to retire, a backup arrangement to fix, accounts to consolidate.</li><li><strong>Your budget.</strong> If you set a software line using <a href="/blog/budgeting-for-2027-software-projects/">our Q4 budgeting approach</a>, you already have a ranked problem list and a phase-one project.</li><li><strong>What people have asked for.</strong> Support requests, staff complaints, and customer feedback. We walked through sorting those in <a href="/blog/turning-support-requests-into-your-next-feature/">your support inbox is your best product roadmap</a>.</li><li><strong>Anything with a fixed date.</strong> Contract renewals, software that is being discontinued, renewal questionnaires, regulatory deadlines that apply to your industry.</li></ul>
+<p>Put every item on one list. Do not filter yet.</p>
+<h2>Score each item on impact and effort</h2>
+<p>For each item, give two rough scores from 1 to 3.</p>
+<p><strong>Impact:</strong> how much does this matter?</p>
+<ul><li>3: affects revenue, customer experience, or a serious risk</li><li>2: saves meaningful staff time or removes a regular frustration</li><li>1: nice to have</li></ul>
+<p><strong>Effort:</strong> how much will it take?</p>
+<ul><li>3: a real project, with outside help or weeks of staff time</li><li>2: a few days of work</li><li>1: an afternoon or a phone call</li></ul>
+<p>You do not need precision. You need a way to compare. Ask your developer or IT provider to sanity-check the effort scores, since those are the ones owners most often guess low.</p>
+<h2>Sort into four groups</h2>
+<p>With both scores, each item falls into one of four groups:</p>
+<ul><li><strong>High impact, low effort.</strong> Do these first. They are the quick wins.</li><li><strong>High impact, high effort.</strong> Your main projects. Pick one or two for the year, not five.</li><li><strong>Low impact, low effort.</strong> Fill-in work for slow weeks. Batch them.</li><li><strong>Low impact, high effort.</strong> Drop them, or write them down for next year. Saying no to these is what makes room for the rest.</li></ul>
+<p>Most businesses find their list is far longer than they can do. That is normal, and it is the point of the exercise.</p>
+<h2>Lay it out by quarter</h2>
+<p>Now put the items you are keeping into four columns, one per quarter. A few guidelines:</p>
+<ul><li><strong>Q1: quick wins and the start of your main project.</strong> Early wins build momentum, and starting the big project early gives it room to slip without wrecking the year.</li><li><strong>Respect fixed dates.</strong> Anything tied to a renewal or deadline goes in the quarter before it is due, not the quarter it is due.</li><li><strong>Leave slack.</strong> Fill no more than about three-quarters of each quarter. Something unexpected will need attention, and it is better to have room than to bump the plan.</li><li><strong>Mind your busy season.</strong> Avoid scheduling big changes during your busiest months. Plan them for the quieter stretches.</li></ul>
+<h2>Name an owner for every line</h2>
+<p>Every item on the page gets one name. Not a department, not "IT," not "us." One person who is responsible for making sure it happens, even if others do the work.</p>
+<p>For outside work, the owner is the person at your business who manages the vendor or studio, makes decisions, and answers questions. That internal time is real, and leaving it unassigned is one of the most common reasons projects stall.</p>
+<h2>What the page looks like</h2>
+<p>At the top, one sentence on what technology should do for the business this year. Something like "spend less time on scheduling and billing, and stop losing jobs between systems."</p>
+<p>Below it, one line per item, grouped by quarter. Each line has the item, its impact and effort scores, its owner, and what done looks like. For example:</p>
+<ul><li><strong>Q1:</strong> Turn on MFA for every business account. Impact 3, effort 1. Owner: operations manager. Done: every account confirmed.</li><li><strong>Q1:</strong> Discovery for a new scheduling system. Impact 3, effort 2. Owner: the owner. Done: a scoped plan and estimate.</li><li><strong>Q2:</strong> Build the scheduling system, phase one. Impact 3, effort 3. Owner: the owner. Done: the team is using it daily.</li><li><strong>Q3:</strong> Retire the old spreadsheet tracker. Impact 2, effort 1. Owner: office manager. Done: spreadsheet archived.</li></ul>
+<p>The "done" part matters. "Improve scheduling" is never finished. "Team using the new scheduler daily" can be checked.</p>
+<h2>Review it every quarter</h2>
+<p>A roadmap made on December 31 and not opened again until next December is a wish list. Put a one-hour review on the calendar for the first week of each quarter. In that hour:</p>
+<ol><li>Mark what was finished.</li><li>Talk honestly about what slipped and why.</li><li>Move items between quarters if needed.</li><li>Add anything new that has come up, and score it the same way.</li><li>Drop anything that no longer matters.</li></ol>
+<p>Changing the plan is not a failure. The point of reviewing it is to change it based on what you learned.</p>
+<h2>A short version of the whole process</h2>
+<ol><li>List everything from your checklist, budget, requests, and fixed dates.</li><li>Score each item for impact and effort.</li><li>Keep the high-impact items and the cheap wins; drop the rest.</li><li>Spread the keepers across four quarters, leaving slack.</li><li>Give every line one owner and a clear definition of done.</li><li>Review it at the start of each quarter.</li></ol>
+<p>From all of us at Xsatori Labs, happy New Year. If you want help turning your list into a realistic plan, or pressure-testing the effort scores on the big projects, <a href="mailto:hello@xsatorilabs.net">send us your page</a> and we will go through it with you.</p></article>
+<div class="tags"><span class="tag">Planning</span><span class="tag">Product Strategy</span><span class="tag">Small Business</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
