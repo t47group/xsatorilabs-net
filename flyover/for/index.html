@@ -76,7 +76,8 @@ window.ready=(async()=>{
  v.scene.backgroundColor=Cesium.Color.TRANSPARENT;if(v.scene.sun)v.scene.sun.show=false;if(v.scene.moon)v.scene.moon.show=false;
  Cesium.GoogleMaps.defaultApiKey=KEY;ts=await Cesium.createGooglePhotorealistic3DTileset();v.scene.primitives.add(ts);
  setCam(0);overlays(0);
- if(MODE==='live'){ts.maximumScreenSpaceError=20;await new Promise(r=>{const s=performance.now();const f=()=>{if(ts.tilesLoaded||performance.now()-s>3500)r();else setTimeout(f,150)};f()});document.getElementById('loading').remove();play()}
+ if(MODE==='live'){ts.maximumScreenSpaceError=20;const wait=ms=>new Promise(r=>{const s=performance.now();const f=()=>{if((ts.tilesLoaded&&performance.now()-s>400)||performance.now()-s>ms)r();else setTimeout(f,150)};f()});
+  setCam(10);await wait(5000);setCam(3);await wait(2500);setCam(0);await wait(3000);document.getElementById('loading').remove();play()}
  else{ts.maximumScreenSpaceError=12;document.getElementById('loading').remove()}
  return true})();
 let t0=null;
