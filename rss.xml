@@ -3,8 +3,13 @@
 <title>Xsatori Labs — Insights</title>
 <link>https://xsatorilabs.net/blog/</link>
 <description>How we scope, price, and ship software — from the team behind Hookah Royale, Build My Boo, Flat OS, Xsatori, NMWWD, and Credit4Vets.</description>
-<language>en-us</language><lastBuildDate>Thu, 31 Dec 2026 20:21:03 +0000</lastBuildDate>
-<item><title>Your 2027 technology roadmap on one page</title>
+<language>en-us</language><lastBuildDate>Fri, 01 Jan 2027 01:16:17 +0000</lastBuildDate>
+<item><title>Getting W-2 and 1099 data out of your own software before the February 1 deadline</title>
+<link>https://xsatorilabs.net/blog/pulling-w2-and-1099-data-from-your-software/</link>
+<guid isPermaLink="true">https://xsatorilabs.net/blog/pulling-w2-and-1099-data-from-your-software/</guid>
+<description>A practical guide to pulling clean W-2 and 1099-NEC data out of custom or mixed systems, fixing common gaps, and e-filing before February 1, 2027.</description>
+<pubDate>Fri, 01 Jan 2027 13:00:00 +0000</pubDate>
+</item><item><title>Your 2027 technology roadmap on one page</title>
 <link>https://xsatorilabs.net/blog/one-page-2027-technology-roadmap/</link>
 <guid isPermaLink="true">https://xsatorilabs.net/blog/one-page-2027-technology-roadmap/</guid>
 <description>Turn your year-end checklist and 2027 software budget into a one-page, quarter-by-quarter technology roadmap, ranked by impact and effort, with owners and reviews.</description>
@@ -149,9 +154,4 @@
 <guid isPermaLink="true">https://xsatorilabs.net/blog/when-a-customer-asks-for-a-soc-2-report/</guid>
 <description>A customer asked for your SOC 2 report. Here is what SOC 2 Type I and Type II mean, the five Trust Services Criteria, and what a smaller vendor can offer first.</description>
 <pubDate>Thu, 03 Dec 2026 13:00:00 +0000</pubDate>
-</item><item><title>Passkeys: should your business app replace passwords?</title>
-<link>https://xsatorilabs.net/blog/passkeys-for-business-apps/</link>
-<guid isPermaLink="true">https://xsatorilabs.net/blog/passkeys-for-business-apps/</guid>
-<description>What passkeys are, why they resist phishing, and what it takes to add them to a custom business app, including account recovery and a password fallback.</description>
-<pubDate>Wed, 02 Dec 2026 13:00:00 +0000</pubDate>
 </item></channel></rss>

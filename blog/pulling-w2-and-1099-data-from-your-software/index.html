@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Getting W-2 and 1099 data out of your own software before the February 1 deadline — Xsatori Labs</title>
+<meta name="description" content="A practical guide to pulling clean W-2 and 1099-NEC data out of custom or mixed systems, fixing common gaps, and e-filing before February 1, 2027." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/pulling-w2-and-1099-data-from-your-software/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Getting W-2 and 1099 data out of your own software before the February 1 deadline — Xsatori Labs" />
+<meta property="og:description" content="A practical guide to pulling clean W-2 and 1099-NEC data out of custom or mixed systems, fixing common gaps, and e-filing before February 1, 2027." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/pulling-w2-and-1099-data-from-your-software/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="Getting W-2 and 1099 data out of your own software before the February 1 deadline — Xsatori Labs" />
+<meta name="twitter:description" content="A practical guide to pulling clean W-2 and 1099-NEC data out of custom or mixed systems, fixing common gaps, and e-filing before February 1, 2027." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "Getting W-2 and 1099 data out of your own software before the February 1 deadline", "description": "A practical guide to pulling clean W-2 and 1099-NEC data out of custom or mixed systems, fixing common gaps, and e-filing before February 1, 2027.", "datePublished": "2027-01-01", "dateModified": "2027-01-01", "url": "https://xsatorilabs.net/blog/pulling-w2-and-1099-data-from-your-software/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/pulling-w2-and-1099-data-from-your-software/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Compliance, Payroll, Data, Integrations", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "Getting W-2 and 1099 data out of your own software before the February 1 deadline", "item": "https://xsatorilabs.net/blog/pulling-w2-and-1099-data-from-your-software/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Compliance</span>
+  <h1>Getting W-2 and 1099 data out of your own software before the February 1 deadline</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2027-01-01">January 1, 2027</time>
+  <span class="dot">·</span><span>6 min read</span></div>
+</div>
+<div class="wrap"><article><p>Every January, the same scramble happens in businesses whose payroll, contractor payments, or job records live in more than one place. Someone exports a spreadsheet from the scheduling system, someone else pulls payments from the bank, and the accountant asks why three contractors have no tax ID on file.</p>
+<p>This year the deadline lands a day later than usual. January 31, 2027 falls on a Sunday, and the IRS rule is that when a due date falls on a Saturday, Sunday, or legal holiday, you file by the next business day. That makes <strong>Monday, February 1, 2027</strong> the practical due date for W-2s and Forms 1099-NEC, both to workers and to the government.</p>
+<p>This post is about the data side: what the forms need, where the gaps usually are, and how to get clean files out of your own software. It is not tax advice. Your accountant or payroll provider should make the calls on who gets which form.</p>
+<h2>What is due, and to whom</h2>
+<p>The IRS <a href="https://www.irs.gov/instructions/i1099gi">General Instructions for Certain Information Returns</a> set out the due dates and the weekend rule. The current published version is for 2025 returns, which were due February 2, 2026 for the same reason this year's are due February 1. Check the 2026 edition when it posts.</p>
+<ul><li><strong>Form W-2</strong> goes to each employee and to the Social Security Administration. The SSA's <a href="https://www.ssa.gov/employer/filingDeadlines.htm">W-2 deadline page</a> lists January 31 as the deadline both to file through Business Services Online and to give employees their copies.</li><li><strong>Form 1099-NEC</strong> goes to each contractor and to the IRS, on the same schedule.</li></ul>
+<p>One change matters for this filing season. Under the 2025 tax law, the reporting threshold for nonemployee compensation rose from $600 to $2,000 for payments made after December 31, 2025, according to the Treasury and IRS <a href="https://www.federalregister.gov/documents/2026/04/17/2026-07519/increase-in-threshold-for-requiring-information-reporting-with-respect-to-certain-payees-extension">notice in the Federal Register</a>. That threshold is indexed for inflation starting in 2027. If your software has $600 hardcoded anywhere in a 1099 report, it now needs updating. Confirm with your accountant how the new threshold applies to your payees.</p>
+<h2>The fields the forms actually need</h2>
+<p>Most of the work is making sure a short list of fields is complete and correct for every person.</p>
+<p><strong>For each worker or contractor:</strong></p>
+<ul><li>Legal name, exactly as it appears with their tax ID</li><li>Taxpayer identification number (SSN or EIN)</li><li>Current mailing address</li><li>Whether they are an employee or a contractor, and whether that changed during the year</li></ul>
+<p><strong>For your business:</strong></p>
+<ul><li>Legal name, EIN, and address as the IRS has them</li></ul>
+<p><strong>Amounts:</strong></p>
+<ul><li>For W-2s, wages and the withholding and benefit amounts your payroll system tracks</li><li>For 1099-NECs, total nonemployee compensation for the year, plus any federal tax withheld</li></ul>
+<p>If your payroll runs through a provider, the W-2 amounts usually come from there. The 1099 side is where custom systems tend to hold the real data, because contractor payments often flow through job tracking, invoicing, or a marketplace app rather than payroll.</p>
+<h2>Where the data usually breaks</h2>
+<p><strong>Missing W-9s.</strong> The contractor got paid all year, but nobody collected a Form W-9. Now you are chasing tax IDs in the last week of January. The IRS <a href="https://www.irs.gov/instructions/iw9">instructions for requesters of Form W-9</a> explain what to ask for and when backup withholding can apply when a TIN is missing.</p>
+<p><strong>Names that do not match the TIN.</strong> The system stores a nickname or a DBA, while the IRS record is under a legal name.</p>
+<p><strong>Old addresses.</strong> People move. If your software only keeps the address entered at signup, forms go to the wrong place.</p>
+<p><strong>One person, two records.</strong> The same contractor appears twice because they were entered once by name and once by business name. Their payments are split across records and neither total is right.</p>
+<p><strong>Mid-year changes.</strong> Someone moved from contractor to employee, or the reverse. Their payments need to be split correctly between the two forms.</p>
+<p><strong>Payments outside the system.</strong> Checks written by hand or reimbursements paid through a card do not show up in the export at all.</p>
+<p><strong>Refunds and reversals.</strong> A payment that was voided or reversed still sits in the totals unless the report excludes it.</p>
+<h2>Exporting a clean file</h2>
+<p>Whether the data goes to a payroll provider, a filing service, or your accountant, the goal is one file per form type that someone can review before it is filed.</p>
+<p>A good export:</p>
+<ul><li>Has one row per payee, with totals already summed for the calendar year</li><li>Uses payment date, not invoice date, to decide which year a payment belongs to, unless your accountant says otherwise</li><li>Includes the payee's internal ID so questions can be traced back to the source records</li><li>Comes with a second, detailed file listing every payment behind each total</li><li>Flags rows with missing TINs, missing addresses, or totals near the reporting threshold</li></ul>
+<p>Run it, have someone review the flagged rows, fix the source data, and run it again. Do not fix the spreadsheet and leave the system wrong, or you will repeat the work next year.</p>
+<h2>E-filing: IRIS replaces FIRE</h2>
+<p>Two rules shape how you file.</p>
+<p>First, the e-file threshold. Since 2024, if you file <strong>10 or more information returns in total</strong>, counting all types together including W-2s, you must file electronically. The <a href="https://irs.gov/filing/e-file-information-returns-with-iris">IRIS page on IRS.gov</a> and the General Instructions both describe the 10-return rule.</p>
+<p>Second, the system. The IRS says it <a href="https://www.irs.gov/node/880">no longer accepts information returns through FIRE</a>, its older filing system, and that starting January 1, 2027, all electronic information returns go through the <strong>Information Returns Intake System (IRIS)</strong>. IRIS has a web portal for smaller batches and an application-to-application option for software. Either way you need an IRIS Transmitter Control Code, and a FIRE code will not work. If your in-house software or a vendor still generated FIRE-format files, that process needs to change this season.</p>
+<p>W-2s are filed separately with the SSA through <a href="https://www.ssa.gov/employer/bsohbnew.htm">Business Services Online</a>, unless your payroll provider files them for you.</p>
+<h2>Corrections</h2>
+<p>Mistakes happen. The General Instructions explain that corrected returns are marked "CORRECTED," that recipients get corrected copies, and that if the original was e-filed, the correction must be e-filed too. Your software should make it easy to reissue one person's form without regenerating everyone's.</p>
+<h2>Build W-9 collection into the software</h2>
+<p>The best fix is to stop the January scramble from happening:</p>
+<ul><li><strong>Require a W-9 before the first payment.</strong> Make it part of contractor onboarding, not an afterthought.</li><li><strong>Store the legal name and TIN separately</strong> from the display name, and encrypt the TIN.</li><li><strong>Track address history</strong> with dates, so you know which address was current at year end.</li><li><strong>Run a mid-year check</strong> in July for missing tax IDs and contractors approaching the threshold.</li><li><strong>Consider TIN validation.</strong> The IRS offers <a href="https://www.irs.gov/government-entities/federal-state-local-governments/taxpayer-identification-number-tin-matching-tools">TIN matching tools</a> for eligible payers to check name and TIN combinations before filing.</li><li><strong>Keep a year-end report ready</strong> in the exact format your accountant or provider wants.</li></ul>
+<p>If your W-2 or 1099 data lives in more than one system and this January is harder than it should be, <a href="mailto:hello@xsatorilabs.net">tell us where your payment data lives</a> and we will help you get a clean export now and build collection in for next year.</p>
+<hr />
+<p><strong>Sources:</strong> <a href="https://www.irs.gov/instructions/i1099gi">IRS General Instructions for Certain Information Returns</a> · <a href="https://irs.gov/filing/e-file-information-returns-with-iris">IRS: E-file information returns with IRIS</a> · <a href="https://www.irs.gov/node/880">IRS: FIRE system retirement</a> · <a href="https://www.federalregister.gov/documents/2026/04/17/2026-07519/increase-in-threshold-for-requiring-information-reporting-with-respect-to-certain-payees-extension">Federal Register: Increase in threshold for information reporting</a> · <a href="https://www.ssa.gov/employer/filingDeadlines.htm">SSA: Deadline dates to file W-2s</a> · <a href="https://www.ssa.gov/employer/bsohbnew.htm">SSA: Electronic W-2 Filing User Handbook</a> · <a href="https://www.irs.gov/instructions/iw9">IRS: Instructions for the Requester of Form W-9</a> · <a href="https://www.irs.gov/government-entities/federal-state-local-governments/taxpayer-identification-number-tin-matching-tools">IRS: TIN matching tools</a></p></article>
+<div class="tags"><span class="tag">Compliance</span><span class="tag">Payroll</span><span class="tag">Data</span><span class="tag">Integrations</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
