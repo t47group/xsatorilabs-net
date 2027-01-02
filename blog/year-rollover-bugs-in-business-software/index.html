@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>The first week of the year is when date bugs show up — Xsatori Labs</title>
+<meta name="description" content="Why January exposes hidden date bugs in business software, from invoice numbers and week 53 to empty reports and expiring certificates, plus a checklist to run." />
+<link rel="canonical" href="https://xsatorilabs.net/blog/year-rollover-bugs-in-business-software/" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="The first week of the year is when date bugs show up — Xsatori Labs" />
+<meta property="og:description" content="Why January exposes hidden date bugs in business software, from invoice numbers and week 53 to empty reports and expiring certificates, plus a checklist to run." />
+<meta property="og:url" content="https://xsatorilabs.net/blog/year-rollover-bugs-in-business-software/" />
+<meta property="og:site_name" content="Xsatori Labs" />
+<meta property="og:image" content="https://xsatorilabs.net/og-image.png" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://xsatorilabs.net/og-image.png" />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+<meta name="twitter:title" content="The first week of the year is when date bugs show up — Xsatori Labs" />
+<meta name="twitter:description" content="Why January exposes hidden date bugs in business software, from invoice numbers and week 53 to empty reports and expiring certificates, plus a checklist to run." />
+<link rel="alternate" type="application/rss+xml" title="Xsatori Labs — Insights" href="https://xsatorilabs.net/rss.xml" />
+<style>:root{--bg:#0a0b10;--bg2:#0f1119;--ink:#eef0f6;--muted:#9aa0b4;--faint:#6a7086;--line:rgba(255,255,255,.08);--card:rgba(255,255,255,.035);--accent:#7c5cff;--accent2:#31d0c6;--prose:#c9cddb;--serif:ui-sans-serif,-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Inter,Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased;
+background-image:radial-gradient(880px 520px at 84% -10%, rgba(124,92,255,.16), transparent 60%),radial-gradient(720px 500px at -6% 10%, rgba(49,208,198,.10), transparent 58%);background-attachment:fixed}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:760px;margin:0 auto;padding:0 26px}
+header{position:sticky;top:0;z-index:10;backdrop-filter:blur(10px);background:rgba(10,11,16,.76);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px;max-width:1120px;margin:0 auto;padding:0 26px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.3px;font-size:17px}
+.logo{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;font-family:var(--serif);font-weight:700;font-size:15px;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+.brand small{display:block;color:var(--muted);font-weight:600;font-size:11px;letter-spacing:1.4px;text-transform:uppercase;margin-top:2px}
+nav.links{display:flex;gap:28px;align-items:center}
+nav.links a{color:var(--muted);font-size:14.5px;font-weight:600;transition:color .15s}
+nav.links a:hover{color:var(--ink)}
+nav.links a.on{color:var(--ink)}
+nav.links a.btn,nav.links a.btn:hover{color:#0a0b10}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;font-weight:700;font-size:14px;background:linear-gradient(135deg,#7c5cff,#31d0c6);color:#0a0b10;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 30px rgba(124,92,255,.34)}
+@media(max-width:760px){nav.links a:not(.btn){display:none}}
+.phead{padding:74px 0 34px;border-bottom:1px solid var(--line)}
+.kicker{font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;color:var(--accent2);margin-bottom:18px;display:block}
+h1{font-family:var(--serif);font-size:clamp(30px,5vw,48px);line-height:1.1;font-weight:700;letter-spacing:-.5px;margin-bottom:18px}
+.meta{color:var(--faint);font-size:13.5px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.meta .dot{opacity:.5}
+article{padding:38px 0 20px;font-size:17px}
+article p{margin-bottom:22px;color:var(--prose)}
+article h2{font-family:var(--serif);font-size:clamp(22px,3.4vw,29px);font-weight:700;letter-spacing:-.3px;margin:42px 0 16px}
+article h3{font-size:19px;font-weight:800;margin:30px 0 12px}
+article ul,article ol{margin:0 0 22px 22px;color:var(--prose)}
+article li{margin-bottom:9px}
+article a{color:var(--accent2);border-bottom:1px solid var(--line)}
+article a:hover{border-bottom-color:var(--accent2)}
+article blockquote{border-left:3px solid var(--accent);padding:4px 0 4px 20px;margin:0 0 22px;color:var(--muted);font-style:italic}
+article code{background:var(--card);border:1px solid var(--line);border-radius:5px;padding:2px 6px;font-size:14.5px}
+article hr{border:none;border-top:1px solid var(--line);margin:34px 0}
+article strong{color:var(--ink)}
+.tags{display:flex;gap:8px;flex-wrap:wrap;margin:34px 0 0}
+.tag{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--accent2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;background:var(--card)}
+.bio{display:flex;gap:16px;align-items:flex-start;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin:38px 0 0}
+.bio .av{width:46px;height:46px;border-radius:50%;flex:none;display:grid;place-items:center;font-family:var(--serif);font-weight:700;color:#0a0b10;background:linear-gradient(135deg,#7c5cff,#31d0c6)}
+.bio b{font-size:15px}
+.bio p{color:var(--muted);font-size:14px;margin:5px 0 0}
+.bio a{color:var(--accent2)}
+.postlist{padding:14px 0 40px}
+.item{display:block;border-bottom:1px solid var(--line);padding:26px 0;transition:opacity .15s}
+.item:hover{opacity:.82}
+.item .d{font-size:12.5px;color:var(--faint);letter-spacing:.4px;margin-bottom:9px}
+.item h2{font-family:var(--serif);font-size:clamp(20px,3vw,26px);font-weight:700;letter-spacing:-.3px;margin-bottom:9px}
+.item p{color:var(--muted);font-size:15px}
+.item .more{display:inline-block;margin-top:12px;font-size:13.5px;font-weight:700;color:var(--accent2)}
+.cta{text-align:center;background:linear-gradient(180deg,rgba(124,92,255,.12),transparent);border:1px solid var(--line);border-radius:22px;padding:46px 28px;margin:46px 0}
+.cta h2{font-family:var(--serif);font-size:clamp(23px,3.6vw,31px);font-weight:700;margin-bottom:11px}
+.cta p{color:var(--muted);max-width:52ch;margin:0 auto 22px}
+footer{border-top:1px solid var(--line);margin-top:40px;padding:32px 0}
+.foot{display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--faint);font-size:13.5px;max-width:1120px;margin:0 auto;padding:0 26px}
+.foot a{color:var(--muted)} .foot a:hover{color:var(--ink)}
+.backlink{display:inline-block;margin:26px 0 0;font-size:14px;color:var(--muted);font-weight:600}</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "BlogPosting", "headline": "The first week of the year is when date bugs show up", "description": "Why January exposes hidden date bugs in business software, from invoice numbers and week 53 to empty reports and expiring certificates, plus a checklist to run.", "datePublished": "2027-01-02", "dateModified": "2027-01-02", "url": "https://xsatorilabs.net/blog/year-rollover-bugs-in-business-software/", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://xsatorilabs.net/blog/year-rollover-bugs-in-business-software/"}, "author": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}, "publisher": {"@type": "Organization", "@id": "https://xsatorilabs.net/#org", "name": "Xsatori Labs", "url": "https://xsatorilabs.net/", "logo": "https://xsatorilabs.net/apple-touch-icon.png", "sameAs": ["https://t47group.com"], "founder": {"@type": "Person", "@id": "https://www.ninomihilli.com/#person", "name": "Nino Mihilli", "url": "https://www.ninomihilli.com", "jobTitle": "Founder, Xsatori Labs", "sameAs": ["https://www.ninomihilli.com/", "https://www.linkedin.com/in/ninomihilli", "https://www.instagram.com/ninomihilli/", "https://www.facebook.com/ninomihilli/", "https://www.facebook.com/ninomihilli10/", "https://x.com/NinoMihilli", "https://medium.com/@nino.mihilli_12552", "https://www.amazon.com/stores/author/B005E3OCH0", "https://about.me/ninomihilli", "https://500px.com/ninomihillientrepreur", "https://theorg.com/org/front-line-all-temps-llc/person/nino-mihilli", "https://krocphoenix.org/kroc-phoenix/advisory-board-members/", "https://t47group.com/", "https://xsatorilabs.net/", "https://nmwwd.org/", "https://www.flatstaffing.com/", "https://www.youtube.com/@ninomihilli", "https://ninomihilli.substack.com/"], "memberOf": {"@type": "OrganizationRole", "roleName": "Advisory Council Vice-Chairperson", "memberOf": {"@type": "Organization", "name": "The Salvation Army Kroc Center Phoenix", "url": "https://krocphoenix.org/"}}}}, "keywords": "Reliability, Testing, Maintenance", "inLanguage": "en-US"}, {"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://xsatorilabs.net/"}, {"@type": "ListItem", "position": 2, "name": "Insights", "item": "https://xsatorilabs.net/blog/"}, {"@type": "ListItem", "position": 3, "name": "The first week of the year is when date bugs show up", "item": "https://xsatorilabs.net/blog/year-rollover-bugs-in-business-software/"}]}]}</script>
+</head>
+<body>
+<header><div class="nav">
+  <a class="brand" href="https://xsatorilabs.net/">
+    <div class="logo">XL</div>
+    <div>Xsatori Labs <small>Software Studio</small></div>
+  </a>
+  <nav class="links">
+    <a href="https://xsatorilabs.net/#products">Products</a><a href="https://xsatorilabs.net/apps/">Apps</a><a href="https://xsatorilabs.net/#capabilities">Capabilities</a><a href="https://xsatorilabs.net/partners/">Venture Partnerships</a><a href="https://xsatorilabs.net/#about">About</a>
+    <a class="on" href="https://xsatorilabs.net/blog/">Insights</a>
+    <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a>
+  </nav>
+</div></header>
+<main>
+<div class="wrap phead">
+  <span class="kicker">Reliability</span>
+  <h1>The first week of the year is when date bugs show up</h1>
+  <div class="meta"><span>Nino Mihilli</span><span class="dot">·</span>
+  <time datetime="2027-01-02">January 2, 2027</time>
+  <span class="dot">·</span><span>5 min read</span></div>
+</div>
+<div class="wrap"><article><p>Most software bugs show up when someone changes the code. Date bugs are different. The code has not changed in months, and then the calendar flips and something breaks anyway.</p>
+<p>The first business week of January is when a year's worth of assumptions about dates get tested all at once. Reports go blank. Invoice numbers collide. A dashboard insists nothing happened this week. None of it is dramatic, but all of it costs time in a week when people are already catching up.</p>
+<p>Here is what tends to break, why, and a short checklist you can run on Monday.</p>
+<h2>Hardcoded years</h2>
+<p>The simplest version: somewhere in the code, a query, or a configuration file, someone typed 2026. It might be a default filter, a tax table, a holiday list, a pricing rule, or a report title. It worked all year and stops working on January 1.</p>
+<p>Hardcoded values also hide in places that are not code: spreadsheet formulas that feed an import, saved filters in a reporting tool, scheduled exports with a fixed date range, and email templates that say "2026 rates."</p>
+<p>The fix is to calculate years from the current date, or to keep year-specific values in a table that someone updates on purpose, with a reminder before January.</p>
+<h2>Invoice and PO numbers that reset or collide</h2>
+<p>Many businesses use numbers like INV-2026-0412. That format is fine if the software builds it correctly. Problems show up when:</p>
+<ul><li>The counter resets to 0001 on January 1, but the year portion does not change because it was set once and cached, so the new invoice duplicates an old one.</li><li>The counter does not reset when your accountant expects it to.</li><li>Two systems generate numbers independently, and both start over at the same moment.</li><li>The number is built from the invoice date, and someone back-dates an invoice into the prior year, producing a number that already exists.</li></ul>
+<p>The database should enforce that invoice and PO numbers are unique, so a collision fails loudly instead of quietly creating two records with the same number.</p>
+<h2>Fiscal year vs. calendar year</h2>
+<p>If your fiscal year does not match the calendar year, every report that says "this year" has to decide which year it means. Software often gets this half right: the profit and loss report uses the fiscal year, while the sales dashboard uses the calendar year, and nobody notices until the numbers disagree in a meeting.</p>
+<p>Decide what each report should use, label it on the screen, and keep the fiscal year start in one setting rather than scattered across reports.</p>
+<h2>Week numbers and week 53</h2>
+<p>This one is timely. Under the ISO 8601 week-numbering system, weeks start on Monday and week 1 is the week that contains the year's first Thursday. Some years end up with 53 weeks, and 2026 is one of them.</p>
+<p>That means Friday, January 1 through Sunday, January 3, 2027 belong to <strong>week 53 of 2026</strong>, not week 1 of 2027. ISO week 1 of 2027 starts Monday, January 4. You can confirm this with Python's <a href="https://docs.python.org/3/library/datetime.html"><code>date.isocalendar()</code></a>, which returns the ISO year, week, and weekday.</p>
+<p>Software gets this wrong in a few ways:</p>
+<ul><li>It pairs the ISO week number with the calendar year, labeling January 1, 2027 as "2027 week 53," which sorts after the rest of 2027.</li><li>It assumes every year has 52 weeks, so week 53 data is dropped or merged into week 1.</li><li>Different parts of the system use different week rules. Python's own <code>strftime</code> offers <code>%U</code> (weeks starting Sunday) and <code>%W</code> (weeks starting Monday) as well as ISO weeks, and they give different answers for the same date.</li></ul>
+<p>If your scheduling, payroll, or reporting groups by week, ask which week rule it uses and check how it handles the first days of January.</p>
+<h2>Filters that default to "this year"</h2>
+<p>On December 31, a dashboard defaulting to "this year" shows twelve months of data. On January 2, it shows almost nothing. That is technically correct and practically alarming, especially for the person who opens it first thing in the morning and thinks the data is gone.</p>
+<p>Better defaults for the first weeks of the year include "last 12 months," "year to date compared with the same period last year," or a clear note that the period just started.</p>
+<h2>Expiring certificates and annual renewals</h2>
+<p>January is also when annual things come due: domain renewals, software licenses, API keys with yearly expiry, and app store developer memberships.</p>
+<p>TLS certificates, which put the padlock on your website, deserve extra attention this year. Under a <a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/">CA/Browser Forum ballot</a> passed in 2025, the maximum lifetime of public TLS certificates is shrinking in steps from 398 days down to 47 days by 2029. According to <a href="https://www.digicert.com/faq/tls-ssl-certificate-validity">DigiCert's summary of the schedule</a>, certificates issued from March 15, 2026 are capped at 200 days, and those issued from March 15, 2027 are capped at 100 days. If anyone on your team renews certificates by hand once a year, that process will not survive. Automated renewal is now the only practical approach.</p>
+<h2>A first-week checklist</h2>
+<p>Run this in the first business week of the year:</p>
+<ol><li>Create a test invoice, quote, and PO. Check that the numbers are new and unique.</li><li>Open every dashboard and report people use daily. Note anything that is blank or looks wrong.</li><li>Run a report that spans December and January and confirm the totals match the source.</li><li>Check any weekly view for the first days of January and the week 53 edge.</li><li>Confirm your fiscal year setting is still correct.</li><li>Review scheduled exports and integrations that run on date ranges.</li><li>List every certificate, domain, license, and key that expires in the next 90 days.</li><li>Check that tax tables, rate tables, and holiday calendars have been updated for the new year.</li></ol>
+<h2>How to ask a developer to test date logic</h2>
+<p>Date bugs are easy to prevent once tests can control time. The key idea is a <strong>fixed clock</strong>: instead of code reading the real system time directly, it asks a clock that tests can set to any moment.</p>
+<p>When you talk to your developer, ask:</p>
+<ul><li>Can our tests run as if today were December 31, January 1, or the first day of our fiscal year?</li><li>Do we test the week 53 case and a leap day?</li><li>Are years, thresholds, and rates ever hardcoded, or do they come from settings?</li><li>Does the database prevent duplicate document numbers?</li><li>What renews our certificates, and who gets alerted if renewal fails?</li></ul>
+<p>A good answer includes a short list of tests that run on every change, not a promise to check manually next December.</p>
+<p>If January turned up surprises in your software, or you want the date logic tested before the next rollover, <a href="mailto:hello@xsatorilabs.net">tell us what broke</a> and we will help you find the rest before it finds you.</p>
+<hr />
+<p><strong>Sources:</strong> <a href="https://docs.python.org/3/library/datetime.html">Python documentation: datetime</a> · <a href="https://cabforum.org/2025/04/11/ballot-sc081v3-introduce-schedule-of-reducing-validity-and-data-reuse-periods/">CA/Browser Forum: Ballot SC-081v3</a> · <a href="https://www.digicert.com/faq/tls-ssl-certificate-validity">DigiCert: TLS/SSL certificate validity FAQ</a></p></article>
+<div class="tags"><span class="tag">Reliability</span><span class="tag">Testing</span><span class="tag">Maintenance</span></div>
+<div class="bio"><div class="av">NM</div>
+        <div><b>Nino Mihilli</b><p>Founder of Xsatori Labs and T47 Group. Twenty years building and scaling businesses, now shipping software for clients out of Phoenix, Arizona. <a href="https://www.ninomihilli.com">www.ninomihilli.com</a></p></div></div>
+<div class="cta"><h2>Have something you need built?</h2><p>Tell us what you're trying to ship and we'll tell you straight whether we're the right studio for it.</p>
+      <a class="btn" href="mailto:hello@xsatorilabs.net">Start a project</a></div>
+      <a class="backlink" href="https://xsatorilabs.net/blog/">← All insights</a></div>
+</main>
+<footer><div class="foot">
+  <div>© 2026 Xsatori Labs · Phoenix, AZ · Part of the T47 Group family of companies.</div>
+  <div><a href="https://xsatorilabs.net/#products">Products</a> · <a href="https://xsatorilabs.net/apps/">Apps</a> · <a href="https://xsatorilabs.net/partners/">Venture Partnerships</a> · <a href="https://xsatorilabs.net/blog/">Insights</a> · <a href="https://t47group.com">T47 Group</a> · <a href="mailto:hello@xsatorilabs.net">Contact</a></div>
+</div></footer>
+</body>
+</html>
